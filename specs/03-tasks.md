@@ -77,3 +77,4 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-44 `about.html` with features, sources, licences; short intro on the game page — R-42, R-60 · `tests/seo.test.ts`, `tests/licenses.test.ts`
 - [x] T-45 Step-by-step feedback tutorial in the help dialog — R-61, R-62 · `tests/tutorial.test.ts`
 - [x] T-46 Browser check and deploy
+- [x] T-47 Intro moved into How to play; game page footer of links — R-42, R-63, R-64 · `tests/seo.test.ts`

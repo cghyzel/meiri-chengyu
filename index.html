@@ -84,15 +84,14 @@
       <button id="show-result" class="link hidden" type="button">查看结果 · See result</button>
     </main>
 
-    <!-- R-42: short static introduction; the full description, sources and licences are on about.html (R-60) -->
-    <footer id="intro" class="intro">
-      <p>每天一个四字成语，六次机会。反馈不只看字，也看部件：猜的字和答案的字有共同部件（如「清」和「晴」都有「青」）时也会提示。</p>
-      <p lang="en">A free daily game for advanced learners (HSK 5+) of written Simplified Chinese: guess the day's
-        four-character idiom (成语) in six tries. Feedback shows when a character shares a component with the answer's.</p>
-      <p class="intro-links">
-        <button type="button" class="link-btn" data-open="help">玩法 · How to play</button> ·
-        <a href="about.html">关于、数据来源与许可 · About, sources &amp; licences</a>
-      </p>
+    <!-- R-64: compact footer of links -->
+    <footer class="site-footer">
+      <nav aria-label="链接 Links">
+        <button type="button" class="link-btn" data-open="help">玩法 How to play</button>
+        <a href="about.html">关于 About</a>
+        <a href="licenses/">许可 Licences</a>
+        <a href="https://github.com/cghyzel/meiri-chengyu" rel="noopener">GitHub</a>
+      </nav>
     </footer>
 
     <dialog id="result"><div class="dialog-body"></div></dialog>
@@ -100,7 +99,16 @@
     <dialog id="journal"><div class="dialog-body"></div></dialog>
     <dialog id="stats"><div class="dialog-body"></div></dialog>
     <dialog id="settings"><div class="dialog-body"></div></dialog>
-    <dialog id="help"><div class="dialog-body"></div></dialog>
+    <dialog id="help">
+      <div class="dialog-body"></div>
+      <!-- R-42, R-63: static introduction; openHelp moves it above the tutorial -->
+      <section id="intro" class="intro">
+        <p>每天一个四字成语，六次机会，给高级中文学习者（HSK 5+）。反馈不只看字，也看部件：猜的字和答案的字有共同部件（如「清」和「晴」都有「青」）时也会提示。</p>
+        <p lang="en" class="muted">A free daily game for advanced learners (HSK 5+) of written Simplified Chinese: guess
+          the day's four-character idiom (成语) in six tries. Feedback also shows when a character shares a component with
+          the answer's.</p>
+      </section>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

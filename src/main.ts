@@ -365,10 +365,13 @@ function openSettings() {
   );
 }
 
+// R-63: the static intro lives in <dialog id="help"> and is moved above the tutorial each time.
+let intro: HTMLElement | null = null;
 function openHelp() { // R-61
   const dlg = document.getElementById("help") as HTMLDialogElement;
+  intro ??= $("#intro");
   const view = tutorialView(() => { dlg.close(); ($("#guess-input") as HTMLInputElement).focus(); });
-  dialogShell("help", "玩法 · How to play", view.el,
+  dialogShell("help", "玩法 · How to play", intro, h("hr", { class: "sep" }), view.el,
     h("p", { class: "muted small" }, h("a", { href: "about.html" }, "更多：功能、数据来源与许可 · More: features, sources & licences")));
   dlg.onkeydown = view.onKey;
 }

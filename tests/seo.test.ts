@@ -69,6 +69,26 @@ describe("discoverability", () => {
     expect(readFileSync("vite.config.ts", "utf8")).toMatch(/navigateFallbackDenylist:.*about/);
   });
 
+  it("R-63: the static introduction sits in the How to play dialog and opens above the tutorial", () => {
+    const help = /<dialog id="help">([\s\S]*?)<\/dialog>/.exec(html)?.[1] ?? "";
+    expect(help).toMatch(/<section id="intro"/);
+    expect(help).toMatch(/HSK 5\+/);
+    expect(help).toMatch(/shares a component/);
+    const main = readFileSync("src/main.ts", "utf8");
+    expect(main).toMatch(/dialogShell\("help", [^,]+, intro,[^\n]*view\.el/);
+  });
+
+  it("R-64: the game page ends with a footer of links and no other text", () => {
+    const body = html.slice(html.indexOf("</main>"), html.indexOf("<dialog"));
+    const footer = /<footer class="site-footer">([\s\S]*?)<\/footer>/.exec(body)?.[1] ?? "";
+    for (const href of ['href="about.html"', 'href="licenses/"', 'href="https://github.com/cghyzel/meiri-chengyu"'])
+      expect(footer).toContain(href);
+    expect(footer).toContain('data-open="help"');
+    expect(footer).not.toMatch(/<p\b/);
+    const outside = body.replace(/<footer[\s\S]*?<\/footer>/, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "").trim();
+    expect(outside).toBe("");
+  });
+
   it("R-43: sitemap and llms.txt point at the site", () => {
     expect(sitemap).toContain(`<loc>${SITE}</loc>`);
     expect(llms.startsWith("# ")).toBe(true);

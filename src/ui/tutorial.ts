@@ -23,8 +23,8 @@ export const TUTORIAL = {
     {
       rows: [{ word: GUESS.word }],
       focus: [],
-      zh: "每天猜一个四字成语，有六次机会。用你自己的输入法输入一个真实的成语，比如「一门心思」，然后按「猜」。",
-      en: "Guess today's four-character idiom in six tries. Type any real idiom with your own input method, then press 猜.",
+      zh: "用你自己的输入法输入一个真实的成语，比如「一门心思」，然后按「猜」。",
+      en: "Type any real idiom with your own input method, for example 一门心思, then press 猜.",
     },
     {
       rows: [GUESS], focus: [0],

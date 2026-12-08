@@ -128,10 +128,15 @@ ul.history { list-style: none; padding: 0; margin: 0; }
   .top nav button { width: 32px; height: 34px; font-size: 1rem; }
 }
 
-/* game-page intro and About page (R-42, R-60) */
-.intro { margin: 32px 0 24px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-.intro p { margin: 6px 0; }
-.intro a, .intro .link-btn { color: var(--seal); font-size: .88rem; }
+/* intro in How to play, footer, About page (R-42, R-60, R-63, R-64) */
+.intro p { margin: 0 0 6px; }
+.intro p.muted { font-size: .9rem; }
+.sep { border: none; border-top: 1px solid var(--line); margin: 10px 0; }
+.site-footer { margin: 28px 0 20px; padding-top: 12px; border-top: 1px solid var(--line); }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
+.site-footer a, .site-footer .link-btn { color: var(--muted); font-size: .85rem; text-decoration: none; padding: 4px 10px; }
+.site-footer nav > * + * { border-left: 1px solid var(--line); }
+.site-footer a:hover, .site-footer .link-btn:hover { color: var(--seal); text-decoration: underline; }
 .about.page { margin-top: 8px; border-top: none; color: var(--ink); }
 .about.page .legend-list { padding-left: 1.2em; }
 .about.page .legend-list li { margin: 4px 0; }

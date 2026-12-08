@@ -81,8 +81,8 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   card tags with absolute URLs and a 1200×630 preview image.
 - **R-41** THE SYSTEM SHALL describe itself with schema.org JSON-LD (`WebApplication`, free, educational, languages).
 - **R-42** THE SYSTEM SHALL include a static description of the game, its feedback rules and data sources in HTML,
-  readable without JavaScript, in Chinese and English: a short introduction on the game page and the full text on the
-  About page.
+  readable without JavaScript, in Chinese and English: a short introduction in the page's How to play dialog and the
+  full text on the About page.
 - **R-43** THE SYSTEM SHALL publish `sitemap.xml` and `llms.txt` next to the page.
 - **R-44** THE SYSTEM SHALL not reveal any answer idiom in metadata, static text, `llms.txt` or the preview image.
 
@@ -128,5 +128,8 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-61** THE SYSTEM SHALL teach the feedback as a step-by-step tutorial: one worked example guess, one tile state per
   step with that tile highlighted, back and next controls (buttons and arrow keys), shown on the first visit and from
   the "?" button.
+- **R-63** THE SYSTEM SHALL open How to play with the short introduction, followed by the tutorial.
+- **R-64** THE SYSTEM SHALL end the game page with a compact footer of links (How to play, About, licences, source
+  code) and no other text.
 - **R-62** THE SYSTEM SHALL compute the tutorial's tiles with the real scoring rules, and its example answer SHALL
   never be a daily answer (nor its example guess, R-44).

@@ -93,3 +93,9 @@ ul.legend li { margin: 6px 0; }
 .bar { background: var(--absent); color: #fff; text-align: right; padding: 0 6px; border-radius: 3px; font-size: .85rem; }
 .bar.now { background: var(--exact); }
 .switch { display: flex; gap: 8px; align-items: center; font-weight: 600; margin-top: 10px; }
+
+.about { margin: 40px 0 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+.about h2 { font-size: 1.05rem; color: var(--seal); margin: 18px 0 6px; }
+.about h3 { font-size: .95rem; }
+.about ul { padding-left: 1.2em; }
+.about a { color: var(--shared); }

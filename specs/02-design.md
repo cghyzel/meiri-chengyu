@@ -148,6 +148,20 @@ Single page, mobile first (R-37), max width 480 px.
 
 The UI layer only renders `Game` and calls `src/core`; it holds no game rules.
 
+## Discoverability (R-40 – R-44)
+- Site URL `https://cghyzel.github.io/meiri-chengyu/` is hard-coded in `index.html`, `sitemap.xml` and `llms.txt`
+  (link-preview tags must be absolute). Change all three if the repository is renamed.
+- `index.html` head: title, description (zh + en), `robots` meta, canonical, Open Graph + Twitter card, JSON-LD
+  `WebApplication`.
+- A static `<article id="about">` below the game holds the description, rules and sources, so crawlers that don't run
+  JavaScript (and most AI crawlers don't) still see real content.
+- `public/og-image.png` (1200×630) is rendered from `data/build/og-image.svg` by `data/build/og-image.mjs`. Its example
+  rows use 有天无日, a valid idiom that is **not** in `answers.json`, scored by the real scoring code.
+- **robots.txt:** crawlers only read `/robots.txt` at the domain root (`cghyzel.github.io`), which this project
+  repository doesn't control, so none is shipped. With no root robots.txt, all crawlers (search and AI) are allowed.
+- Spoilers (R-44): the answer is only ever in `answers.json`; a test checks that no answer appears in the HTML,
+  `llms.txt` or the preview image source.
+
 ## Share text (R-32)
 ```
 每日成语 #12 4/6 *H 💡

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source for public/og-image.png (render with: node data/build/og-image.mjs). Uses neutral example characters, never a real answer. -->
+  <rect width="1200" height="630" fill="#f7f2e8"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#7a1f1f"/>
+  <rect x="0" y="616" width="1200" height="14" fill="#7a1f1f"/>
+  <g font-family="KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif SC', serif">
+    <text x="80" y="200" font-size="128" fill="#7a1f1f" letter-spacing="12">每日成语</text>
+    <text x="84" y="280" font-size="44" fill="#231f1a">猜成语 · 看部件 · 写句子</text>
+  </g>
+  <text x="84" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#6b635a">Daily Chinese idiom game</text>
+  <text x="84" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#6b635a">Guess a chengyu in 6 tries</text>
+  <text x="84" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#6b635a">Learn the components of every character</text>
+  <text x="84" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#7a1f1f">cghyzel.github.io/meiri-chengyu</text>
+
+  <g font-family="KaiTi, STKaiti, 'Kaiti SC', 'Noto Serif SC', serif" font-size="78" fill="#fff" text-anchor="middle">
+    <!-- answer 有天无日 is a valid idiom but not in answers.json; rows scored by src/core/score.ts -->
+    <rect x="750" y="120" width="96" height="96" rx="10" fill="#b07800"/><text x="798" y="196">天</text>
+    <rect x="856" y="120" width="96" height="96" rx="10" fill="#78716c"/><text x="904" y="196">清</text>
+    <rect x="962" y="120" width="96" height="96" rx="10" fill="#b07800"/><text x="1010" y="196">日</text>
+    <rect x="1068" y="120" width="96" height="96" rx="10" fill="#1f5fa8"/><text x="1116" y="196">白</text>
+    <rect x="750" y="226" width="96" height="96" rx="10" fill="#1f5fa8"/><text x="798" y="302">清</text>
+    <rect x="856" y="226" width="96" height="96" rx="10" fill="#2e7d32"/><text x="904" y="302">天</text>
+    <rect x="962" y="226" width="96" height="96" rx="10" fill="#78716c"/><text x="1010" y="302">白</text>
+    <rect x="1068" y="226" width="96" height="96" rx="10" fill="#2e7d32"/><text x="1116" y="302">日</text>
+    <rect x="750" y="332" width="96" height="96" rx="10" fill="#2e7d32"/><text x="798" y="408">有</text>
+    <rect x="856" y="332" width="96" height="96" rx="10" fill="#2e7d32"/><text x="904" y="408">天</text>
+    <rect x="962" y="332" width="96" height="96" rx="10" fill="#2e7d32"/><text x="1010" y="408">无</text>
+    <rect x="1068" y="332" width="96" height="96" rx="10" fill="#2e7d32"/><text x="1116" y="408">日</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#fff" text-anchor="end">
+    <text x="840" y="142">↔</text><text x="1052" y="142">↔</text><text x="1158" y="142">◐</text><text x="840" y="248">◐</text><text x="946" y="248">✓</text><text x="1158" y="248">✓</text><text x="840" y="354">✓</text><text x="946" y="354">✓</text><text x="1052" y="354">✓</text><text x="1158" y="354">✓</text>
+  </g>
+</svg>

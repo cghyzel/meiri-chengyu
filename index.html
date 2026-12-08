@@ -4,10 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#7a1f1f" />
-    <meta name="description" content="每天一个成语：猜字、看部件、写句子。" />
+    <title>每日成语 · Daily Chinese Idiom Game — guess a 成语, learn its components</title>
+    <meta name="description" content="每天一个四字成语，六次机会：猜字、看部件、写句子。A free daily game for advanced learners of written Chinese: guess the day's chengyu in six tries, with feedback on characters and their components, then write your own sentence." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://cghyzel.github.io/meiri-chengyu/" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
-    <title>每日成语</title>
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+
+    <!-- R-40: link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="每日成语" />
+    <meta property="og:title" content="每日成语 · Daily Chinese Idiom Game" />
+    <meta property="og:description" content="Guess today's four-character idiom in six tries. Feedback on characters and their components (部件), then write your own sentence." />
+    <meta property="og:url" content="https://cghyzel.github.io/meiri-chengyu/" />
+    <meta property="og:image" content="https://cghyzel.github.io/meiri-chengyu/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="每日成语: a grid of character tiles in green, amber, blue and grey" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="每日成语 · Daily Chinese Idiom Game" />
+    <meta name="twitter:description" content="Guess today's 成语 in six tries; learn the components of each character." />
+    <meta name="twitter:image" content="https://cghyzel.github.io/meiri-chengyu/og-image.png" />
+
+    <!-- R-41: structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "每日成语 · Daily Chinese Idiom Game",
+      "alternateName": ["Meiri Chengyu", "Daily Chengyu"],
+      "url": "https://cghyzel.github.io/meiri-chengyu/",
+      "description": "A free daily puzzle for advanced learners of written Simplified Chinese: guess a four-character idiom (chengyu) in six tries, with feedback on characters and their shared components, hints, and a sentence-writing journal.",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Language learning game",
+      "operatingSystem": "Any (web browser, installable PWA)",
+      "inLanguage": ["zh-CN", "en"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "educationalLevel": "Advanced (HSK 5+)",
+      "teaches": ["Chinese idioms (成语)", "Simplified Chinese characters", "Character components (部件) and radicals", "Written Chinese"],
+      "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+      "image": "https://cghyzel.github.io/meiri-chengyu/og-image.png",
+      "codeRepository": "https://github.com/cghyzel/meiri-chengyu",
+      "author": { "@type": "Person", "name": "cghyzel", "url": "https://github.com/cghyzel" }
+    }
+    </script>
   </head>
   <body>
     <header class="top">
@@ -33,6 +77,40 @@
       <section id="hints" class="hints" aria-label="提示 Hints"></section>
       <button id="show-result" class="link hidden" type="button">查看结果 · See result</button>
     </main>
+
+    <!-- R-42: static description, readable without JavaScript (search engines, AI crawlers, screen readers) -->
+    <article id="about" class="about">
+      <h2>每日成语是什么？</h2>
+      <p>每天一个四字成语，六次机会。每次输入一个真实的成语，用你自己的中文输入法。反馈不只看字，也看部件：如果你猜的字和答案在同一位置的字有共同部件（比如「清」和「晴」都有「青」），格子会变成蓝色。结束后，用这个成语写一个自己的句子，保存在句子日记里。</p>
+
+      <h2 lang="en">What is 每日成语?</h2>
+      <p lang="en">A free daily game for advanced learners (HSK 5+) of written Simplified Chinese. Each day there is one
+        four-character idiom (成语, chengyu) to guess in six tries. Every guess must be a real idiom, typed with your own
+        Chinese input method.</p>
+
+      <h3 lang="en">How the feedback works</h3>
+      <ul lang="en">
+        <li><b>Green ✓</b>: right character, right position.</li>
+        <li><b>Amber ↔</b>: the character is in the idiom, in another position.</li>
+        <li><b>Blue ◐</b>: a different character that shares a component (部件) with the answer's character in that
+          position, e.g. 清 and 晴 share 青. This trains how characters are built and written.</li>
+        <li><b>Grey</b>: none of the above.</li>
+      </ul>
+
+      <h3 lang="en">Features</h3>
+      <ul lang="en">
+        <li>Same puzzle for everyone each day; new idiom at midnight Beijing time. Common idioms tend to come first.</li>
+        <li>Hints: the English meaning after guess 3, a radical (部首) after guess 5.</li>
+        <li>After each game: pinyin, English and Chinese meaning, a classical or modern example sentence, and a box to write your own sentence.</li>
+        <li>Streaks, statistics, a spoiler-free share grid, and a hard mode.</li>
+        <li>Works offline and installs to your phone's home screen. No account, no tracking; everything stays in your browser.</li>
+      </ul>
+
+      <h3 lang="en">Data sources</h3>
+      <p lang="en">Idioms and examples: chinese-xinhua (MIT). English meanings: CC-CEDICT (CC BY-SA 4.0). Character
+        components: Make Me a Hanzi (LGPL-3.0). Word frequency: jieba (MIT).
+        Source code: <a href="https://github.com/cghyzel/meiri-chengyu">github.com/cghyzel/meiri-chengyu</a>.</p>
+    </article>
 
     <dialog id="result"><div class="dialog-body"></div></dialog>
     <dialog id="journal"><div class="dialog-body"></div></dialog>

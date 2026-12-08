@@ -40,6 +40,13 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [ ] T-23 (not started) Playwright smoke test: play a seeded puzzle to a win, reload mid-game, check stats — R-28, R-22
 - [ ] T-24 `spec:coverage` shows every R-ID covered; Lighthouse PWA check passes
 - [x] T-25 GitHub Actions workflow: test, build, deploy to GitHub Pages
+- [x] T-26 Update workflow to Node 24 action versions (checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5); build on Node 24
+
+## Milestone 7 — Discoverability
+- [x] T-27 Meta tags, Open Graph/Twitter, canonical, JSON-LD — R-40, R-41 · `tests/seo.test.ts`
+- [x] T-28 Static bilingual about section — R-42 · `tests/seo.test.ts`
+- [x] T-29 `sitemap.xml`, `llms.txt`, 1200×630 preview image; spoiler check — R-43, R-44 · `tests/seo.test.ts`
+- [ ] T-30 Submit the sitemap in Google Search Console and Bing Webmaster Tools (needs the owner's accounts)
 
 ## Decisions (T-02, 2026-12-08)
 1. **Launch date:** puzzle #1 is 2026-12-09 in Beijing time, which is the morning of 2026-12-08 in Pacific time (the player's timezone), so it can be played today. Puzzles change at Beijing midnight = 08:00 PST.

@@ -1,0 +1,31 @@
+# 每日成语 · Daily Chinese Idiom Game
+
+> A free daily web game for advanced learners (HSK 5+) of written Simplified Chinese. Players guess one four-character
+> idiom (成语, chengyu) per day in six tries, get feedback on characters and on shared character components (部件),
+> and finish by writing their own sentence with the idiom. Runs in the browser, works offline, no account.
+
+- Play: https://cghyzel.github.io/meiri-chengyu/
+- Source code: https://github.com/cghyzel/meiri-chengyu
+
+## How it works
+
+- Each guess must be a real four-character idiom from a dictionary of about 29,500 idioms, typed with the player's own Chinese input method.
+- Tile feedback: green = right character, right position; amber = character is elsewhere in the idiom; blue = a different character that shares a component with the answer's character in that position (for example 清 and 晴 share 青); grey = none of these.
+- Hints: English meaning after the third guess, the radical (部首) of one unsolved character after the fifth.
+- After the game: pinyin, English and Chinese meanings, an example sentence, and a sentence journal kept in the browser.
+- One puzzle per day for everyone, changing at midnight Beijing time (UTC+8). About 4,000 answer idioms, ordered so that more frequently used idioms tend to come first.
+- Streaks, statistics, a spoiler-free emoji share grid, and a hard mode.
+
+## Documentation
+
+- [README](https://github.com/cghyzel/meiri-chengyu/blob/main/README.md): running, testing, deployment, data sources
+- [Vision](https://github.com/cghyzel/meiri-chengyu/blob/main/specs/00-vision.md): goals and non-goals
+- [Requirements](https://github.com/cghyzel/meiri-chengyu/blob/main/specs/01-requirements.md): numbered requirements R-01…
+- [Design](https://github.com/cghyzel/meiri-chengyu/blob/main/specs/02-design.md): data, scoring algorithm, daily selection, storage, UI
+
+## Data sources and licences
+
+- Idioms, pinyin, Chinese explanations, examples: chinese-xinhua (MIT)
+- English meanings: CC-CEDICT (CC BY-SA 4.0)
+- Character components and radicals: Make Me a Hanzi dictionary.txt (LGPL-3.0)
+- Word frequency: jieba dict.txt (MIT)

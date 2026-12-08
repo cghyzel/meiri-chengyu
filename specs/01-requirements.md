@@ -75,3 +75,12 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-36** THE SYSTEM SHALL work offline after the first visit and be installable as a PWA.
 - **R-37** THE SYSTEM SHALL be usable on a 360 px wide phone screen and on desktop.
 - **R-38** THE SYSTEM SHALL show an About screen crediting the data sources and their licences.
+
+## Discoverability (search engines and AI crawlers)
+- **R-40** THE SYSTEM SHALL give the page a descriptive title, meta description, canonical URL, and Open Graph / Twitter
+  card tags with absolute URLs and a 1200×630 preview image.
+- **R-41** THE SYSTEM SHALL describe itself with schema.org JSON-LD (`WebApplication`, free, educational, languages).
+- **R-42** THE SYSTEM SHALL include a static description of the game, its feedback rules and data sources in the HTML,
+  readable without JavaScript, in Chinese and English.
+- **R-43** THE SYSTEM SHALL publish `sitemap.xml` and `llms.txt` next to the page.
+- **R-44** THE SYSTEM SHALL not reveal any answer idiom in metadata, static text, `llms.txt` or the preview image.

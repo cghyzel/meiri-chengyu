@@ -235,3 +235,18 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
   R-44 holds), and steps (goal → 一 exact → 心 elsewhere → 思 shared via 心 → 门 absent → solved, hints and journal). Each step names the tiles
   to highlight; the rest are dimmed. `tutorialView(onDone)` renders the stepper with dots, ← / → keys, "开始 Start" on
   the last step. Tile states are stored in the module and checked against `score()` in `tests/tutorial.test.ts`.
+
+## Hosting decision (2026-12-08): stay on `cghyzel.github.io`
+- Decided to keep every game on GitHub Pages under `https://cghyzel.github.io/<game>/`, with no custom domain.
+- **Why:** the games are mainly a portfolio piece, so a free github.io address fits. Also, a player's progress lives in browser storage, which belongs to one origin (`https://cghyzel.github.io`).
+  Moving to another domain later would lose every player's streaks, stats, history and journal. All repos published
+  under this account share that origin.
+- **Consequences for future games:**
+  - every storage key starts with the game's own prefix and a version, as this game's `chengyu:v1:` does, so games
+    never read or overwrite each other's data;
+  - a future gallery at `cghyzel.github.io/` (the `cghyzel.github.io` repo) can read each game's saved progress
+    for a daily check-in row, reading only and through each game's documented keys;
+  - the shared origin also means one game's bug could corrupt another's data, so writes stay behind each game's
+    own `storage.ts` validation.
+- The colour-blind setting is per game for now (`chengyu:v1:settings`). A shared setting across games would need a
+  common key such as `shared:v1:settings`; decide that when the second game exists.

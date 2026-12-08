@@ -1,5 +1,6 @@
 import { addDays, LAUNCH_DATE, puzzleNumber } from "./daily";
 import type { JournalEntry } from "./journal";
+import type { PaletteId } from "./palette";
 import { emojiGrid, resultText } from "./share";
 import type { Game, GameMode, Hint } from "./types";
 
@@ -30,7 +31,11 @@ export type HistoryRow = {
 export const isFinished = (g: Game) => g.status !== "playing";
 
 /** R-55: one row per started game (at least one guess, or finished), newest date first. */
-export function historyRows(games: Record<string, Game>, journal: readonly JournalEntry[]): HistoryRow[] {
+export function historyRows(
+  games: Record<string, Game>,
+  journal: readonly JournalEntry[],
+  palette: PaletteId = "default",
+): HistoryRow[] {
   return Object.values(games)
     .filter((g) => g.guesses.length > 0 || isFinished(g))
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -43,7 +48,7 @@ export function historyRows(games: Record<string, Game>, journal: readonly Journ
         status: g.status,
         gaveUp: g.gaveUp === true,
         result: resultText(g),
-        grid: emojiGrid(g),
+        grid: emojiGrid(g, palette),
         hints: g.hintsOpened,
         idiom: finished ? g.answer : undefined,
         journalEntryId: finished ? journal.find((e) => e.date === g.date && e.idiom === g.answer)?.id : undefined,

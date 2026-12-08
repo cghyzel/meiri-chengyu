@@ -15,6 +15,8 @@
 @media (prefers-color-scheme: dark) {
   :root { --paper: #1b1916; --ink: #eee6d8; --muted: #a59b8d; --line: #3a352e; --card: #24211d; --absent: #57534e; --seal: #c0504d; }
 }
+/* R-57: colour-blind palette (src/core/palette.ts). */
+:root[data-palette="cb"] { --exact: #b34d00; --elsewhere: #56b4e9; --shared: #7a3e9d; --on-elsewhere: #231f1a; --warn: #b34d00; }
 
 * { box-sizing: border-box; }
 body {
@@ -42,6 +44,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   font-family: var(--kai); font-size: clamp(2rem, 11vw, 2.8rem); line-height: 1;
 }
 .tile.exact, .tile.elsewhere, .tile.shared, .tile.absent { color: #fff; border-color: transparent; animation: flip .35s ease both; }
+.tile.elsewhere { color: var(--on-elsewhere, #fff); }
 .tile.exact { background: var(--exact); }
 .tile.elsewhere { background: var(--elsewhere); }
 .tile.shared { background: var(--shared); }
@@ -78,7 +81,7 @@ blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--line
 textarea { width: 100%; font-family: var(--kai); font-size: 1.15rem; padding: 8px; border: 2px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); resize: vertical; }
 .actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
 .actions .secondary { margin-left: auto; }
-.warn { color: var(--elsewhere); font-size: .9rem; margin: 6px 0 0; }
+.warn { color: var(--warn, var(--elsewhere)); font-size: .9rem; margin: 6px 0 0; }
 ul.shared, ul.legend, ul.journal { list-style: none; padding: 0; margin: 0; }
 ul.shared li { font-family: var(--kai); font-size: 1.15rem; }
 ul.legend li { margin: 6px 0; }

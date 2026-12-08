@@ -13,7 +13,8 @@ export const KEYS = {
   settings: "chengyu:v1:settings",
 } as const;
 
-export type Settings = { hardMode: boolean };
+/** R-59: colorBlind is optional so settings saved before it existed still load. */
+export type Settings = { hardMode: boolean; colorBlind?: boolean };
 export type KV = Pick<Storage, "getItem" | "setItem">;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -96,8 +97,11 @@ export function createStore(kv: KV) {
       return (list ?? []).filter(isEntry);
     },
     saveJournal: (j: JournalEntry[]) => write(KEYS.journal, j),
-    loadSettings: (): Settings =>
-      read(kv, KEYS.settings, (v): v is Settings => isObj(v) && typeof v.hardMode === "boolean") ?? { hardMode: false },
+    loadSettings: (): Required<Settings> => {
+      const s = read(kv, KEYS.settings, (v): v is Settings =>
+        isObj(v) && typeof v.hardMode === "boolean" && (v.colorBlind === undefined || typeof v.colorBlind === "boolean"));
+      return { hardMode: s?.hardMode ?? false, colorBlind: s?.colorBlind ?? false };
+    },
     saveSettings: (s: Settings) => write(KEYS.settings, s),
   };
 }

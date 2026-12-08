@@ -24,3 +24,11 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-48 | Result dialog shows 出处 《孟子·公孙丑下》 with the quotation | pass |
 | R-55 | My-history tab: 3 rows with idiom/？？？？, result chip, daily/archive badge, grid; ✎ link opens the journal at that sentence | pass |
 | R-56 | A save in the old single-game format (#1) appears in both tabs after loading | pass |
+
+### Colour-blind mode (2026-12-08, production preview)
+
+| Req | Check | Result |
+|---|---|---|
+| R-57 | Settings toggle switches board and help legend to orange / sky blue (dark text) / purple / grey; off restores default | pass |
+| R-58 | My-history grid shows 🟪 for a shared tile while the mode is on | pass |
+| R-59 | Setting survives a reload and applies before the board is drawn; can be changed mid-game | pass |

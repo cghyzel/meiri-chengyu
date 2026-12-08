@@ -1,17 +1,18 @@
 import { MAX_GUESSES } from "./game";
+import { PALETTES, type PaletteId } from "./palette";
 import type { Game, TileState } from "./types";
 
-export const EMOJI: Record<TileState, string> = { exact: "🟩", elsewhere: "🟨", shared: "🟦", absent: "⬜" };
+export const EMOJI: Record<TileState, string> = PALETTES.default.emoji;
 
 /** R-32: puzzle number, score, archive/hard-mode/hint markers, emoji grid; never any character. */
-export function shareText(game: Game): string {
+export function shareText(game: Game, palette: PaletteId = "default"): string {
   const markers = [
     game.mode === "archive" ? "(往期)" : "",
     game.hardMode ? "*H" : "",
     "💡".repeat(game.hintsOpened.length),
   ].filter(Boolean);
   const header = [`每日成语 #${game.puzzleNo}`, resultText(game), ...markers].join(" ");
-  const rows = emojiGrid(game);
+  const rows = emojiGrid(game, palette);
   return rows ? `${header}\n${rows}` : header;
 }
 
@@ -23,6 +24,8 @@ export function resultText(game: Game): string {
   return `${game.guesses.length}/${MAX_GUESSES}…`;
 }
 
-export function emojiGrid(game: Game): string {
-  return game.guesses.map((g) => g.tiles.map((t) => EMOJI[t]).join("")).join("\n");
+/** R-58: emoji follow the active palette. */
+export function emojiGrid(game: Game, palette: PaletteId = "default"): string {
+  const emoji = PALETTES[palette].emoji;
+  return game.guesses.map((g) => g.tiles.map((t) => emoji[t]).join("")).join("\n");
 }

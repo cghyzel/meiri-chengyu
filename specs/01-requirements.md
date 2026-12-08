@@ -111,3 +111,12 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   finished), result (n/6, X/6 or given up), emoji grid, hints used, daily or archive, and a link to its journal sentence.
 - **R-56** THE SYSTEM SHALL store games per date and, on first load after this change, move a game saved in the old
   single-game format into the new store without loss.
+
+## Accessibility — colour
+- **R-57** WHERE the player turns on colour-blind mode, THE SYSTEM SHALL colour tiles with a palette whose four states
+  stay distinguishable (minimum pairwise ΔE76 ≥ 18) under simulated protanopia, deuteranopia and tritanopia, in light
+  and dark themes, with tile text contrast ≥ 4.5:1.
+- **R-58** WHILE colour-blind mode is on, THE SYSTEM SHALL use matching emoji (🟧 exact, 🟦 elsewhere, 🟪 shared,
+  ⬜ absent) in the share text and history grids.
+- **R-59** THE SYSTEM SHALL save the colour-blind setting, apply it before the board is drawn, and let the player change
+  it at any time; settings saved before this change load with it off.

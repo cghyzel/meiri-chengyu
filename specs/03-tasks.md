@@ -66,3 +66,9 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-37 Per-date game storage + legacy migration — R-52, R-56 · `tests/storage.test.ts`
 - [x] T-38 History dialog, archive play/resume/back to today, give-up button, origin block — R-48, R-50 – R-55
 - [x] T-39 Browser check and deploy
+
+## Milestone 10 — Colour-blind mode
+- [x] T-40 Palette module, chosen by CVD simulation; CSS overrides — R-57 · `tests/palette.test.ts`
+- [x] T-41 Palette-aware emoji in share text and history — R-58 · `tests/palette.test.ts`
+- [x] T-42 `colorBlind` setting, settings toggle, applied at boot — R-59 · `tests/storage.test.ts`
+- [x] T-43 Browser check and deploy

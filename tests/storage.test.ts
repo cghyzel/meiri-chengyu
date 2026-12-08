@@ -23,7 +23,17 @@ describe("storage", () => {
     const store = createStore(kv);
     expect(store.loadGame("2026-12-08")).toBeNull();
     expect(store.loadStats().played).toBe(0);
-    expect(store.loadSettings()).toEqual({ hardMode: false });
+    expect(store.loadSettings()).toEqual({ hardMode: false, colorBlind: false });
+  });
+
+  it("R-59: the colour-blind setting persists; older settings load with it off", () => {
+    const old = memoryKV({ [KEYS.settings]: JSON.stringify({ hardMode: true }) });
+    expect(createStore(old).loadSettings()).toEqual({ hardMode: true, colorBlind: false });
+    const kv = memoryKV({});
+    createStore(kv).saveSettings({ hardMode: false, colorBlind: true });
+    expect(createStore(kv).loadSettings()).toEqual({ hardMode: false, colorBlind: true });
+    const bad = memoryKV({ [KEYS.settings]: JSON.stringify({ hardMode: true, colorBlind: "yes" }) });
+    expect(createStore(bad).loadSettings()).toEqual({ hardMode: false, colorBlind: false });
   });
 
   it("R-31: readable journal entries survive alongside bad ones", () => {

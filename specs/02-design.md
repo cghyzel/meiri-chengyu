@@ -210,3 +210,14 @@ newest first, idiom only when finished, grid, hints, journal link). The History 
 🟩🟩🟩🟩
 ```
 `*H` = hard mode, one 💡 per hint opened, `X/6` on a loss.
+
+## Colour-blind mode (R-57 – R-59)
+`src/core/palette.ts` holds both palettes (tile colours, dark-theme absent colour, text colour per state, emoji).
+Chosen by simulating colour vision deficiency (Machado et al. 2009, severity 1.0, linear RGB) and measuring CIELAB ΔE76
+between every pair of states. Default palette minimum ΔE: protan 17, deutan 26, tritan 15. Colour-blind palette
+(Okabe–Ito based): exact `#b34d00` orange, elsewhere `#56b4e9` sky blue (dark text), shared `#7a3e9d` purple, absent
+grey: minimum ΔE protan 39, deutan 29, tritan 20. `tests/palette.test.ts` runs the same simulation.
+
+The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html data-palette="cb">` at boot and on change;
+`style.css` overrides `--exact/--elsewhere/--shared/--absent` and `--on-*` text colours under that attribute.
+`shareText`, `emojiGrid` and `historyRows` take the palette id and use its emoji.

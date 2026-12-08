@@ -1,6 +1,7 @@
 import "./style.css";
 import { answerIndex, beijingDate, puzzleNumber } from "./core/daily";
 import { availableHints, giveUp, isArchive, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
+import type { PaletteId } from "./core/palette";
 import { archiveList, historyRows, isFinished, modeFor } from "./core/history";
 import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "./core/journal";
 import { resultText, shareText } from "./core/share";
@@ -11,6 +12,14 @@ import { $, fill, h } from "./ui/dom";
 import { TILE } from "./ui/labels";
 
 const store = createStore(localStorage);
+
+// R-57, R-59: colour-blind palette, applied before anything is drawn.
+const palette = (): PaletteId => (store.loadSettings().colorBlind ? "cb" : "default");
+const applyPalette = () => {
+  if (palette() === "cb") document.documentElement.dataset.palette = "cb";
+  else delete document.documentElement.dataset.palette;
+};
+applyPalette();
 let dict: Dictionary;
 let answers: AnswerIdiom[];
 let game: Game;
@@ -202,7 +211,7 @@ function openResult() {
   };
 
   const share = async () => { // R-33
-    const text = shareText(game);
+    const text = shareText(game, palette());
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text });
       else { await navigator.clipboard.writeText(text); toast("已复制 · Copied"); }
@@ -267,7 +276,7 @@ function miniGrid(grid: string): HTMLElement | null {
 function openHistory(tab: "archive" | "mine" = "archive") {
   const games = store.loadGames();
   const journal = store.loadJournal();
-  const rows = historyRows(games, journal);
+  const rows = historyRows(games, journal, palette());
   const go = (date: string) => () => {
     (document.getElementById("history") as HTMLDialogElement).close();
     openPuzzle(date);
@@ -338,12 +347,19 @@ function openSettings() {
   box.addEventListener("change", () => {
     game = setHardMode(game, box.checked);
     store.saveGame(game);
-    store.saveSettings({ hardMode: box.checked });
+    store.saveSettings({ ...store.loadSettings(), hardMode: box.checked });
+  });
+  const cb = h("input", { type: "checkbox", id: "colorblind", checked: palette() === "cb" }) as HTMLInputElement;
+  cb.addEventListener("change", () => {
+    store.saveSettings({ ...store.loadSettings(), colorBlind: cb.checked });
+    applyPalette();
   });
   dialogShell("settings", "⚙ 设置 · Settings",
     h("label", { class: "switch" }, box, " 困难模式 Hard mode"),
-    h("p", { class: "muted" }, "确定的字必须保留：绿色的字留在原位，黄色的字必须用上。 Green characters must stay in place; amber ones must be reused."),
+    h("p", { class: "muted" }, "确定的字必须保留：位置对的字留在原位，位置不对的字必须用上。 Characters in the right place must stay there; ones found elsewhere must be reused."),
     locked ? h("p", { class: "muted" }, "只能在第一次猜之前更改。 Can only be changed before the first guess.") : null,
+    h("label", { class: "switch" }, cb, " 色盲模式 Colour-blind mode"),
+    h("p", { class: "muted" }, "换用橙、天蓝、紫、灰，红绿色盲和蓝黄色盲都容易分辨，分享的表情也随之改变。 Uses orange, sky blue, purple and grey, which stay distinct for red-green and blue-yellow colour blindness; shared emoji change to match."),
     h("h3", {}, "关于 · About"),
     h("p", {}, "成语和例句：chinese-xinhua © 2018 PWXCOO (MIT) · 英文释义：CC-CEDICT，MDBG 发布，基于 CEDICT © 1997–1998 Paul Andrew Denisowski (CC BY-SA 4.0，有改动) · 部件：Make Me a Hanzi (LGPL-3.0，有改动) · 词频：jieba © 2013 Sun Junyi (MIT)"),
     h("p", { class: "muted" }, "Idioms & examples: chinese-xinhua © 2018 PWXCOO (MIT). English: CC-CEDICT, published by MDBG, based on CEDICT © 1997–1998 Paul Andrew Denisowski (CC BY-SA 4.0, adapted). Components: Make Me a Hanzi (LGPL-3.0, modified). Frequency: jieba © 2013 Sun Junyi (MIT)."),

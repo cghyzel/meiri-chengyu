@@ -27,14 +27,14 @@ describe("licensing", () => {
     expect(lic.trimEnd().endsWith("SOFTWARE.")).toBe(true);
   });
 
-  it("R-45: full licence texts are in LICENSES/", () => {
+  it("R-45: full license texts are in LICENSES/", () => {
     for (const [file, marker] of Object.entries(REQUIRED_TEXTS)) {
       expect(existsSync(file), file).toBe(true);
       expect(read(file), file).toMatch(marker);
     }
   });
 
-  it("R-45: NOTICE credits every source with copyright, licence and changes", () => {
+  it("R-45: NOTICE credits every source with copyright, license and changes", () => {
     for (const s of [
       "MDBG", "Paul Andrew Denisowski", "https://creativecommons.org/licenses/by-sa/4.0/",
       "Shaunak Kishore", "LGPL-3.0", "GPL-3.0.txt", "Copyright (c) 2018 PWXCOO", "Copyright (c) 2013 Sun Junyi",
@@ -57,7 +57,7 @@ describe("licensing", () => {
     expect(index).toContain('href="NOTICE.txt"');
   });
 
-  it("R-46: every data file carries its licence, attribution, changes and notice link", () => {
+  it("R-46: every data file carries its license, attribution, changes and notice link", () => {
     const expected = { "words.json": "MIT", "answers.json": "CC-BY-SA-4.0", "chars.json": "LGPL-3.0-or-later" };
     for (const [file, spdx] of Object.entries(expected)) {
       const { license, data } = loadFile<unknown>(file);
@@ -70,7 +70,7 @@ describe("licensing", () => {
     expect(loadFile("answers.json").license.attribution.join(" ")).toMatch(/MDBG.*Denisowski/);
   });
 
-  it("R-47: About page and llms.txt credit authors, link licences and say modified", () => {
+  it("R-47: About page and llms.txt credit authors, link licenses and say modified", () => {
     expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/4.0/"');
     expect(html).toContain('href="https://www.gnu.org/licenses/lgpl-3.0.html"');
     expect(html).toMatch(/Paul Andrew Denisowski/);

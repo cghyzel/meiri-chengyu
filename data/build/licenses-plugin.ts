@@ -3,7 +3,7 @@ import type { Plugin } from "vite";
 
 /**
  * R-45: publishes the project LICENSE, NOTICE and every file in LICENSES/ under /licenses/ in the built site,
- * with an index page, so the deployed data and bundled code always travel with their licence texts.
+ * with an index page, so the deployed data and bundled code always travel with their license texts.
  */
 export function licensesPlugin(): Plugin {
   return {
@@ -23,12 +23,12 @@ export function licensesPlugin(): Plugin {
         fileName: "licenses/index.html",
         source: `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Licences · 每日成语</title>
+<title>Licenses · 每日成语</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}</style></head>
 <body>
-<h1>Licences · 每日成语</h1>
+<h1>Licenses · 每日成语</h1>
 <p>The game's code is under the <a href="LICENSE.txt">MIT License</a>. Data and bundled software come from third parties;
-<a href="NOTICE.txt">NOTICE.txt</a> lists each source, its copyright, licence and what was changed.</p>
+<a href="NOTICE.txt">NOTICE.txt</a> lists each source, its copyright, license and what was changed.</p>
 <ul>
 ${items}
 </ul>

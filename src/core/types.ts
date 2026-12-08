@@ -48,7 +48,7 @@ export type Dictionary = {
   chars: Chars;
 };
 
-/** R-45: shape of every file in public/data — licence and attribution travel with the data. */
+/** R-45: shape of every file in public/data — license and attribution travel with the data. */
 export type DataLicense = {
   spdx: string;
   url?: string;

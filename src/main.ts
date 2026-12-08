@@ -31,7 +31,7 @@ let today: string;
 async function loadJson<T>(name: string): Promise<T> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/${name}`);
   if (!res.ok) throw new Error(`${name}: ${res.status}`);
-  const file = (await res.json()) as DataFile<T>; // R-45: data files carry their licence
+  const file = (await res.json()) as DataFile<T>; // R-45: data files carry their license
   return file.data;
 }
 
@@ -438,7 +438,7 @@ function openSettings() {
     h("label", { class: "switch" }, cb, " 色盲模式 Colour-blind mode"),
     h("p", { class: "muted" }, "换用橙、天蓝、紫、灰，红绿色盲和蓝黄色盲都容易分辨，分享的表情也随之改变。 Uses orange, sky blue, purple and grey, which stay distinct for red-green and blue-yellow colour blindness; shared emoji change to match."),
     h("h3", {}, "关于 · About"),
-    h("p", {}, h("a", { href: "about.html" }, "玩法例子、功能、数据来源与许可 · Rules, features, sources & licences"), " · ",
+    h("p", {}, h("a", { href: "about.html" }, "玩法例子、功能、数据来源与许可 · Rules, features, sources & licenses"), " · ",
       h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub")),
   );
 }

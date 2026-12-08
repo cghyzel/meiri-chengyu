@@ -121,7 +121,7 @@ for (const w of words)
 
 const answers = weightedShuffle(candidates, (a) => idiomWeight(a.word), SHUFFLE_SEED);
 
-// R-45: every data file carries its own licence and attribution, so a copy of one file on its own is still compliant.
+// R-45: every data file carries its own license and attribution, so a copy of one file on its own is still compliant.
 const NOTICE_URL = "https://cghyzel.github.io/meiri-chengyu/licenses/NOTICE.txt";
 const XINHUA = "chinese-xinhua data/idiom.json, Copyright (c) 2018 PWXCOO, MIT License, https://github.com/pwxcoo/chinese-xinhua";
 

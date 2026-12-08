@@ -33,7 +33,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,json}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        // R-60: the About and licence pages are real pages, never replaced by the game shell.
+        // R-60: the About and license pages are real pages, never replaced by the game shell.
         navigateFallbackDenylist: [/about\.html$/, /\/licenses\//],
       },
     }),

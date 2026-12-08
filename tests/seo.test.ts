@@ -56,7 +56,7 @@ describe("discoverability", () => {
     expect(aboutText).toMatch(/CC-CEDICT/);
   });
 
-  it("R-60: features, sources and licences live on the About page, linked from the game page", () => {
+  it("R-60: features, sources and licenses live on the About page, linked from the game page", () => {
     expect(visibleText).not.toMatch(/CC-CEDICT|Data sources|Features/);
     expect(html).toContain('href="about.html"');
     expect(aboutText).toMatch(/Features/);

@@ -132,3 +132,7 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   code) and no other text.
 - **R-62** THE SYSTEM SHALL compute the tutorial's tiles with the real scoring rules, and its example answer SHALL
   never be a daily answer (nor its example guess, R-44).
+
+## Sharing
+- **R-65** THE SYSTEM SHALL end the share text with the game's canonical URL on its own line, the same for daily and
+  archive puzzles, so a shared result leads new players to the game.

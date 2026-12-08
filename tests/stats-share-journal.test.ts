@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "../src/core/journal";
 import { shareText } from "../src/core/share";
+import { SITE_URL } from "../src/core/site";
 import { displayedStreak, emptyStats, recordResult, winPercent } from "../src/core/stats";
 import type { Game } from "../src/core/types";
 
@@ -45,13 +47,24 @@ describe("stats", () => {
 describe("share", () => {
   it("R-32: number, score and grid, no characters", () => {
     const t = shareText(game("2026-12-08", "won", 2));
-    expect(t).toBe("每日成语 #5 2/6\n🟦⬜🟨🟩\n🟩🟩🟩🟩");
+    expect(t).toBe("每日成语 #5 2/6\n🟦⬜🟨🟩\n🟩🟩🟩🟩\nhttps://cghyzel.github.io/meiri-chengyu/");
     expect(t).not.toMatch(/一|心|意/);
   });
 
   it("R-32: X/6 on a loss; R-21: hard-mode and hint markers", () => {
     const t = shareText(game("2026-12-08", "lost", 6, { hardMode: true, hintsOpened: ["meaning", "radical"] }));
     expect(t.split("\n")[0]).toBe("每日成语 #5 X/6 *H 💡💡");
+  });
+
+  it("R-65: the share text ends with the canonical URL, for daily and archive games", () => {
+    const canonical = /<link rel="canonical" href="([^"]+)"/.exec(readFileSync("index.html", "utf8"))?.[1];
+    expect(SITE_URL).toBe(canonical);
+    const archive: Game = { ...game("2026-12-08", "lost", 6), mode: "archive", gaveUp: true };
+    for (const g of [game("2026-12-08", "won", 2), archive]) {
+      const lines = shareText(g).split("\n");
+      expect(lines.at(-1)).toBe(SITE_URL);
+      expect(lines.filter((l) => l.includes("http"))).toHaveLength(1);
+    }
   });
 });
 

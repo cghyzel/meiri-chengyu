@@ -208,8 +208,11 @@ newest first, idiom only when finished, grid, hints, journal link). The History 
 🟩🟦⬜⬜
 🟩🟩🟦🟩
 🟩🟩🟩🟩
+https://cghyzel.github.io/meiri-chengyu/
 ```
-`*H` = hard mode, one 💡 per hint opened, `X/6` on a loss.
+`*H` = hard mode, one 💡 per hint opened, `X/6` on a loss. The last line is `SITE_URL` from `src/core/site.ts`
+(R-65), checked against the canonical URL in `index.html`. The link is part of the text rather than the separate
+`url` field of `navigator.share`, so it survives copy-paste and apps that drop that field.
 
 ## Colour-blind mode (R-57 – R-59)
 `src/core/palette.ts` holds both palettes (tile colours, dark-theme absent colour, text colour per state, emoji).

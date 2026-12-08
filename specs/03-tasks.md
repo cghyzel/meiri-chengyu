@@ -79,3 +79,6 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-46 Browser check and deploy
 - [x] T-47 Intro moved into How to play; game page footer of links — R-42, R-63, R-64 · `tests/seo.test.ts`
 - [x] T-48 How to play reduced to the tutorial: intro and "更多" link removed; R-63 withdrawn — R-42, R-61 · `tests/seo.test.ts`
+
+## Milestone 12 — Growth
+- [x] T-49 Game link at the end of the share text — R-65 · `tests/stats-share-journal.test.ts`

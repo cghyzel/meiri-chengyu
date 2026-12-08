@@ -79,8 +79,8 @@ describe("R-58: emoji follow the palette", () => {
   };
 
   it("R-58: share text uses 🟧🟦🟪⬜ in colour-blind mode", () => {
-    expect(shareText(game, "cb").split("\n").slice(1)).toEqual(["⬜🟧🟪🟦", "🟧🟧🟧🟧"]);
-    expect(shareText(game).split("\n").slice(1)).toEqual(["⬜🟩🟦🟨", "🟩🟩🟩🟩"]);
+    expect(shareText(game, "cb").split("\n").slice(1, 3)).toEqual(["⬜🟧🟪🟦", "🟧🟧🟧🟧"]);
+    expect(shareText(game).split("\n").slice(1, 3)).toEqual(["⬜🟩🟦🟨", "🟩🟩🟩🟩"]);
   });
 
   it("R-58: history grids use the same emoji", () => {

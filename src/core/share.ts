@@ -1,10 +1,11 @@
 import { MAX_GUESSES } from "./game";
 import { PALETTES, type PaletteId } from "./palette";
+import { SITE_URL } from "./site";
 import type { Game, TileState } from "./types";
 
 export const EMOJI: Record<TileState, string> = PALETTES.default.emoji;
 
-/** R-32: puzzle number, score, archive/hard-mode/hint markers, emoji grid; never any character. */
+/** R-32: puzzle number, score, archive/hard-mode/hint markers, emoji grid; never any character. R-65: then the link. */
 export function shareText(game: Game, palette: PaletteId = "default"): string {
   const markers = [
     game.mode === "archive" ? "(往期)" : "",
@@ -13,7 +14,7 @@ export function shareText(game: Game, palette: PaletteId = "default"): string {
   ].filter(Boolean);
   const header = [`每日成语 #${game.puzzleNo}`, resultText(game), ...markers].join(" ");
   const rows = emojiGrid(game, palette);
-  return rows ? `${header}\n${rows}` : header;
+  return [header, rows, SITE_URL].filter(Boolean).join("\n");
 }
 
 /** "4/6", "X/6", 放弃 for a given-up archive game, or "2/6…" while playing (R-54, R-55). */

@@ -41,3 +41,13 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-60 | Game page shows only the board and a short intro with links; About page has rules, features, sources, licences; Settings links to it; the service worker serves about.html, not the game shell | pass |
 | R-61 | Tutorial opens on first visit and from "?"; arrow keys and buttons step through; the focused tile is highlighted and the rest dimmed; "开始 Start" closes it and focuses the guess box | pass |
 | R-64 | Below the hints the page shows only one line of links: 玩法 · 关于 · 许可 · GitHub | pass |
+
+### Endless mode (2026-12-08, production preview at 375 px; rollover in the dev server with `?today=`)
+
+| Req | Check | Result |
+|---|---|---|
+| R-66 | ∞ in the header starts endless mode; "下一题 Next idiom" in the result dialog and below the board starts the next one; the daily result dialog offers "∞ 无尽模式 Endless mode" | pass |
+| R-68 | An unfinished endless game survives a reload and resumes from ∞ or from the daily result; daily progress for the same date is untouched | pass |
+| R-69 | After a win, a give-up: endless stats 2 played, 50%, run 0, best 1 in a separate Stats block; daily stats unchanged by endless games | pass |
+| R-70 | Give-up button shows in endless, not in today's daily; it reveals the idiom | pass |
+| R-72 | Bar shows "∞ 无尽 #n · 连对 run" with "回到今天 Back to today"; header shows only ∞ so the 375 px header doesn't overflow; a new Beijing day during an endless game shows a toast, keeps the game and accepts the guess; Back to today then opens the new day's puzzle | pass |

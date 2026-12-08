@@ -12,9 +12,18 @@ export function isArchive(game: Game): boolean {
   return game.mode === "archive";
 }
 
-/** R-54: only an unfinished archive game can be given up; it ends and reveals the idiom. */
+export function isEndless(game: Game): boolean {
+  return game.mode === "endless";
+}
+
+/** R-54, R-70: an unfinished archive or endless game can be given up; today's daily cannot. */
+export function canGiveUp(game: Game): boolean {
+  return (isArchive(game) || isEndless(game)) && game.status === "playing";
+}
+
+/** R-54, R-70: ends the game and reveals the idiom. */
 export function giveUp(game: Game): Game {
-  if (!isArchive(game) || game.status !== "playing") return game;
+  if (!canGiveUp(game)) return game;
   return { ...game, status: "lost", gaveUp: true };
 }
 
@@ -23,7 +32,7 @@ export type SubmitResult = { ok: true; game: Game } | { ok: false; rejection: Re
 /** Pure: never mutates `game` (R-06 – R-09, R-22, R-23, R-34). */
 export function submit(game: Game, input: string, dict: Dictionary): SubmitResult {
   if (game.status !== "playing")
-    return { ok: false, rejection: { reason: "over", message: "今天的题已经结束 · Today's puzzle is over" } };
+    return { ok: false, rejection: { reason: "over", message: "这道题已经结束 · This puzzle is over" } };
   const word = normaliseInput(input);
   const rejection = validateGuess(word, game.guesses, dict, game.hardMode);
   if (rejection) return { ok: false, rejection };

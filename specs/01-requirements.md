@@ -137,3 +137,20 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 ## Sharing
 - **R-65** THE SYSTEM SHALL end the share text with the game's canonical URL on its own line, the same for daily and
   archive puzzles, so a shared result leads new players to the game.
+
+## Endless mode
+- **R-66** THE SYSTEM SHALL offer an endless mode, separate from the daily game and reached from the header and from
+  the result dialog, that serves one randomly chosen answer idiom after another without limit.
+- **R-67** WHEN choosing an endless idiom, THE SYSTEM SHALL never pick today's daily answer nor an idiom the player has
+  already seen (in a daily, archive or endless game); once every idiom has been seen it SHALL start over, still never
+  picking today's daily answer.
+- **R-68** THE SYSTEM SHALL save the endless game separately from daily and archive games, resume it when the player
+  returns to endless mode, and start a new one only after the current one is finished.
+- **R-69** THE SYSTEM SHALL keep endless results out of the daily stats and streak, and keep separate endless stats:
+  games played, won, guess distribution, current run of consecutive solves and best run. A loss or give-up ends the run.
+- **R-70** WHILE an endless game is unfinished, THE SYSTEM SHALL let the player give up; this ends it and reveals the
+  idiom as in R-54.
+- **R-71** THE SYSTEM SHALL mark an endless result in the share text as `无尽 #n` (n = the player's endless game number),
+  with no daily puzzle number, and still end it with the game's URL (R-65).
+- **R-72** WHILE in endless mode, THE SYSTEM SHALL show that the player is in endless mode with a way back to today's
+  puzzle, and a new Beijing day SHALL not interrupt the endless game.

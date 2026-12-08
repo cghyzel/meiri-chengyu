@@ -1,6 +1,7 @@
 import "./style.css";
 import { answerIndex, beijingDate, puzzleNumber } from "./core/daily";
-import { availableHints, giveUp, isArchive, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
+import { finishEndless, newEndlessGame, pickEndless } from "./core/endless";
+import { availableHints, canGiveUp, giveUp, isArchive, isEndless, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
 import type { PaletteId } from "./core/palette";
 import { archiveList, historyRows, isFinished, modeFor } from "./core/history";
 import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "./core/journal";
@@ -22,6 +23,7 @@ const applyPalette = () => setPalette(palette());
 applyPalette();
 let dict: Dictionary;
 let answers: AnswerIdiom[];
+let idiomByWord: Map<string, AnswerIdiom>;
 let game: Game;
 let today: string;
 
@@ -35,6 +37,17 @@ async function loadJson<T>(name: string): Promise<T> {
 
 function answerFor(date: string): AnswerIdiom {
   return answers[answerIndex(puzzleNumber(date), answers.length)];
+}
+
+/** The idiom record for whatever game is on screen (daily, archive or endless). */
+function idiomOf(g: Game): AnswerIdiom {
+  return idiomByWord.get(g.answer) ?? answerFor(g.date);
+}
+
+/** Saves the game where its mode belongs: per date, or the endless record with its own stats (R-68, R-69). */
+function persist(g: Game) {
+  if (isEndless(g)) store.saveEndless(finishEndless(store.loadEndless(), g));
+  else store.saveGame(g);
 }
 
 /** Today's Beijing date. In development, ?today=YYYY-MM-DD overrides it so the archive can be tested. */
@@ -56,6 +69,21 @@ function openPuzzle(date: string) {
   render();
 }
 
+/** R-66 – R-68: resume the unfinished endless game, or start a new one with an unseen idiom. */
+function openEndless() {
+  const state = store.loadEndless();
+  if (state.current?.status === "playing") {
+    game = state.current;
+  } else {
+    const seen = new Set([...state.seen, ...Object.values(store.loadGames()).map((g) => g.answer)]);
+    const word = pickEndless(answers.map((a) => a.word), answerFor(today).word, seen, Math.random);
+    game = newEndlessGame(state, word, today, store.loadSettings().hardMode);
+    persist(game); // a reload shows the same idiom
+  }
+  render();
+  ($("#guess-input") as HTMLInputElement).focus();
+}
+
 function startDay(date: string) {
   today = date;
   openPuzzle(date);
@@ -65,6 +93,11 @@ function startDay(date: string) {
 function checkRollover(): boolean {
   const now = currentDate();
   if (now === today) return false;
+  if (isEndless(game)) { // R-72: a new day doesn't interrupt endless mode
+    today = now;
+    toast("新的一天：今天的成语在「回到今天」 · A new daily idiom is waiting");
+    return false;
+  }
   startDay(now);
   render();
   toast("新的一天，新的成语 · A new day, a new idiom");
@@ -73,17 +106,21 @@ function checkRollover(): boolean {
 
 // ---------------------------------------------------------------- rendering
 function render() {
-  $("#puzzle-no").textContent = `#${game.puzzleNo}`;
-  // R-52: an archive puzzle is clearly marked, with a way back to today.
-  const archive = game.date !== today;
-  $("#archive-bar").classList.toggle("hidden", !archive);
-  if (archive) $("#archive-label").textContent = `往期 #${game.puzzleNo} · ${game.date}`;
+  const endless = isEndless(game);
+  $("#puzzle-no").textContent = endless ? "∞" : `#${game.puzzleNo}`; // the bar carries the endless number
+  // R-52, R-72: archive and endless puzzles are clearly marked, with a way back to today.
+  const away = endless || game.date !== today;
+  $("#archive-bar").classList.toggle("hidden", !away);
+  $("#archive-bar").classList.toggle("endless", endless);
+  if (endless) $("#archive-label").textContent = `∞ 无尽 #${game.puzzleNo} · 连对 ${store.loadEndless().stats.currentRun} run`;
+  else if (away) $("#archive-label").textContent = `往期 #${game.puzzleNo} · ${game.date}`;
   renderBoard();
   renderHints();
   const over = game.status !== "playing";
   ($("#guess-input") as HTMLInputElement).disabled = over;
   $("#guess-form").classList.toggle("hidden", over);
   $("#show-result").classList.toggle("hidden", !over);
+  $("#next-endless").classList.toggle("hidden", !(over && endless));
 }
 
 function renderBoard() {
@@ -106,7 +143,7 @@ function renderBoard() {
 
 function renderHints() {
   const unlocked = availableHints(game);
-  const idiom = answerFor(game.date);
+  const idiom = idiomOf(game);
   const meaning = game.hintsOpened.includes("meaning");
   const radical = game.hintsOpened.includes("radical");
   const rh = radicalHint(game, dict.chars);
@@ -114,7 +151,7 @@ function renderHints() {
     h("button", {
       type: "button", class: "hint-btn",
       disabled: !unlocked.includes(hint),
-      onclick: () => { game = openHint(game, hint); store.saveGame(game); render(); },
+      onclick: () => { game = openHint(game, hint); persist(game); render(); },
     }, unlocked.includes(hint) ? label : `${label}（第${after}次后 · after guess ${after}）`);
 
   fill($("#hints"),
@@ -122,17 +159,17 @@ function renderHints() {
     meaning ? h("p", { class: "hint" }, "💡 ", idiom.meaningEn) : null,
     game.status === "playing" && !radical ? btn("radical", "💡 部首 Radical", 5) : null,
     radical && rh ? h("p", { class: "hint" }, `💡 第${rh.position + 1}个字的部首是「${rh.radical}」 · radical of character ${rh.position + 1}`) : null,
-    isArchive(game) && game.status === "playing"
+    canGiveUp(game) // R-54, R-70
       ? h("button", { type: "button", class: "hint-btn give-up", onclick: onGiveUp }, "🏳 放弃并揭晓 · Give up & reveal")
       : null,
   );
 }
 
-/** R-54 */
+/** R-54, R-70 */
 function onGiveUp() {
   if (!confirm("放弃这道题并显示答案？ Give up and reveal the idiom?")) return;
   game = giveUp(game);
-  store.saveGame(game);
+  persist(game);
   render();
   openResult();
 }
@@ -161,9 +198,9 @@ function onSubmit(e: Event) {
     return;
   }
   game = r.game;
-  store.saveGame(game); // R-28, R-52 (per date)
+  persist(game); // R-28, R-52 (per date), R-68 (endless, with its own stats)
   input.value = "";
-  if (game.status !== "playing") store.saveStats(recordResult(store.loadStats(), game));
+  if (game.status !== "playing" && !isEndless(game)) store.saveStats(recordResult(store.loadStats(), game));
   render();
   if (game.status !== "playing") setTimeout(openResult, 500);
 }
@@ -190,7 +227,7 @@ function sharedNotes(): HTMLElement | null {
 }
 
 function openResult() {
-  const idiom = answerFor(game.date);
+  const idiom = idiomOf(game);
   const won = game.status === "won";
   const existing = store.loadJournal().find((e) => e.date === game.date && e.idiom === idiom.word);
   const area = h("textarea", { rows: 3, placeholder: `用「${idiom.word}」造一个句子…`, lang: "zh-CN" }) as HTMLTextAreaElement;
@@ -229,9 +266,16 @@ function openResult() {
     }
   };
 
+  const resultDlg = document.getElementById("result") as HTMLDialogElement;
+  const endlessStats = isEndless(game) ? store.loadEndless().stats : null;
+  // R-66: the next endless idiom from an endless result; a way into endless mode from the daily result.
+  const more = isEndless(game)
+    ? h("button", { class: "next-btn", onclick: () => { resultDlg.close(); openEndless(); } }, "下一题 → Next idiom")
+    : h("button", { class: "secondary", onclick: () => { resultDlg.close(); openEndless(); } }, "∞ 无尽模式 · Endless mode");
   const title = won ? `🎉 ${game.guesses.length}/${MAX_GUESSES}` : game.gaveUp ? "已揭晓 · Revealed" : "下次加油 · Next time";
   dialogShell("result", title,
     isArchive(game) ? h("p", { class: "muted center" }, `往期 #${game.puzzleNo} · ${game.date} · 不计入统计 · not counted in stats`) : null,
+    endlessStats ? h("p", { class: "muted center" }, `∞ 无尽 #${game.puzzleNo} · 连对 ${endlessStats.currentRun} run · 最长 ${endlessStats.bestRun} best`) : null,
     h("p", { class: "big-idiom" }, idiom.word),
     h("p", { class: "pinyin" }, idiom.pinyin),
     h("p", {}, idiom.meaningEn),
@@ -246,6 +290,7 @@ function openResult() {
       shareStatus,
       h("button", { class: "secondary", onclick: share }, "分享 Share")),
     manualBox,
+    h("div", { class: "actions more" }, more),
   );
 }
 
@@ -350,7 +395,26 @@ function openStats() {
     h("h3", {}, "猜中次数 · Guess distribution"),
     h("div", { class: "dist" }, ...s.dist.map((n, i) =>
       h("div", { class: "bar-row" }, h("span", {}, String(i + 1)),
-        h("div", { class: `bar ${game.status === "won" && game.guesses.length === i + 1 ? "now" : ""}`, style: `width:${Math.max(8, (100 * n) / max)}%` }, String(n))))),
+        h("div", { class: `bar ${!isEndless(game) && game.status === "won" && game.guesses.length === i + 1 ? "now" : ""}`, style: `width:${Math.max(8, (100 * n) / max)}%` }, String(n))))),
+    endlessStatsBlock(stat),
+  );
+}
+
+/** R-69: endless stats, shown apart from the daily ones. */
+function endlessStatsBlock(stat: (n: number | string, label: string) => HTMLElement): HTMLElement {
+  const e = store.loadEndless().stats;
+  const max = Math.max(1, ...e.dist);
+  return h("div", { class: "endless-stats" },
+    h("h3", {}, "∞ 无尽模式 · Endless mode"),
+    e.played === 0
+      ? h("p", { class: "muted" }, "还没玩过。点 ∞ 开始。 Not played yet: tap ∞ to start.")
+      : h("div", {},
+          h("div", { class: "stat-row" },
+            stat(e.played, "已玩 Played"), stat(`${Math.round((100 * e.won) / e.played)}%`, "胜率 Win %"),
+            stat(e.currentRun, "连对 Run"), stat(e.bestRun, "最长 Best")),
+          h("div", { class: "dist" }, ...e.dist.map((n, i) =>
+            h("div", { class: "bar-row" }, h("span", {}, String(i + 1)),
+              h("div", { class: `bar ${isEndless(game) && game.status === "won" && game.guesses.length === i + 1 ? "now" : ""}`, style: `width:${Math.max(8, (100 * n) / max)}%` }, String(n)))))),
   );
 }
 
@@ -359,7 +423,7 @@ function openSettings() {
   const box = h("input", { type: "checkbox", id: "hard", checked: game.hardMode, disabled: locked }) as HTMLInputElement;
   box.addEventListener("change", () => {
     game = setHardMode(game, box.checked);
-    store.saveGame(game);
+    persist(game);
     store.saveSettings({ ...store.loadSettings(), hardMode: box.checked });
   });
   const cb = h("input", { type: "checkbox", id: "colorblind", checked: palette() === "cb" }) as HTMLInputElement;
@@ -394,6 +458,7 @@ async function boot() {
     ]);
     dict = { words: new Set(words), chars };
     answers = ans;
+    idiomByWord = new Map(ans.map((a) => [a.word, a]));
   } catch (err) {
     fill($("main"), h("p", { class: "warn" }, `数据加载失败 · Could not load data: ${String(err)}`));
     return;
@@ -412,11 +477,13 @@ async function boot() {
 
   const open: Record<string, () => void> = {
     journal: () => openJournal(), stats: openStats, settings: openSettings, help: openHelp, history: () => openHistory(),
+    endless: openEndless,
   };
   $("#back-today").addEventListener("click", () => openPuzzle(today));
   document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) =>
     b.addEventListener("click", () => open[b.dataset.open!]()));
   $("#show-result").addEventListener("click", openResult);
+  $("#next-endless").addEventListener("click", openEndless);
   document.querySelectorAll("dialog").forEach((d) =>
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 

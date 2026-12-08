@@ -236,6 +236,23 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
   to highlight; the rest are dimmed. `tutorialView(onDone)` renders the stepper with dots, ← / → keys, "开始 Start" on
   the last step. Tile states are stored in the module and checked against `score()` in `tests/tutorial.test.ts`.
 
+## Endless mode (R-66 – R-72)
+- `Game.mode` gains `"endless"`. An endless game's `puzzleNo` is the player's endless game number (1, 2, …) and its
+  `date` is the Beijing date it started (the journal key). It is not stored in the per-date games map.
+- Storage: `chengyu:v1:endless` = `{ current: Game | null, stats: EndlessStats, seen: string[] }`, validated as a
+  whole; bad data falls back to an empty record (R-31).
+- `EndlessStats = { played, won, dist[6], currentRun, bestRun }`. `recordEndless` counts each finished game once
+  (`played` = its number); a win adds 1 to the run, a loss or give-up resets it. `recordResult` (daily stats) ignores
+  endless games.
+- Choice (`pickEndless`, pure, takes `rand`): uniform over answers minus today's daily answer, minus every answer in
+  the games map (daily and archive) and in `seen`. If nothing is left, it picks from all answers except today's.
+- **Decision (2026-12-08): endless shares the daily pool.** Endless draws from all 4,051 answers, so a future daily
+  idiom can turn up early (about 1 in 40 dailies after 100 endless games). The alternatives were to reserve part of
+  the pool for endless or to use only past dailies; the owner chose the shared pool.
+- UI: header button `∞` enters endless. A bar above the board shows `无尽 #n · 连对 run`, with "回到今天 Back to today".
+  When the game ends: result dialog with "下一题 Next idiom"; the daily result dialog offers "无尽模式 Endless mode".
+  Stats dialog: a second block for endless. A Beijing-day rollover updates `today` but keeps the endless game on screen.
+
 ## Hosting decision (2026-12-08): stay on `cghyzel.github.io`
 - Decided to keep every game on GitHub Pages under `https://cghyzel.github.io/<game>/`, with no custom domain.
 - **Why:** the games are mainly a portfolio piece, so a free github.io address fits. Also, a player's progress lives in browser storage, which belongs to one origin (`https://cghyzel.github.io`).

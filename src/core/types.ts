@@ -21,7 +21,7 @@ export type Guess = {
 
 export type Hint = "meaning" | "radical";
 
-export type GameMode = "daily" | "archive";
+export type GameMode = "daily" | "archive" | "endless";
 
 export type Game = {
   puzzleNo: number;
@@ -33,7 +33,7 @@ export type Game = {
   status: "playing" | "won" | "lost";
   /** R-52: "archive" when played after its own date. Missing in saves from before history existed → daily. */
   mode?: GameMode;
-  /** R-54: ended with "give up" (status is then "lost"). */
+  /** R-54, R-70: ended with "give up" (status is then "lost"). */
   gaveUp?: boolean;
 };
 

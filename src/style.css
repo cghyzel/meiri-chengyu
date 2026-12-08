@@ -162,3 +162,10 @@ ul.history { list-style: none; padding: 0; margin: 0; }
 .share-status:empty { display: none; }
 .share-status:not(:empty) + .secondary { margin-left: 0; }
 .share-manual textarea { width: 100%; font: 1rem/1.3 system-ui, sans-serif; resize: none; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+
+/* Endless mode (R-66 – R-72) */
+.archive-bar.endless { border-left-color: var(--seal); }
+.next-btn { display: block; margin: 12px auto; background: var(--seal); color: #fff; border: none; padding: 8px 18px; }
+.actions.more { justify-content: center; border-top: 1px solid var(--line, rgba(127,127,127,.25)); margin-top: 14px; padding-top: 12px; }
+.actions.more .secondary { margin-left: 0; }
+.endless-stats { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }

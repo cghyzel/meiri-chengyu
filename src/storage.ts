@@ -1,3 +1,4 @@
+import { emptyEndless, type EndlessState, type EndlessStats } from "./core/endless";
 import type { JournalEntry } from "./core/journal";
 import { emptyStats, type Stats } from "./core/stats";
 import type { Game, Guess } from "./core/types";
@@ -11,6 +12,8 @@ export const KEYS = {
   stats: "chengyu:v1:stats",
   journal: "chengyu:v1:journal",
   settings: "chengyu:v1:settings",
+  /** R-68: the endless game, its stats and the idioms it has shown. */
+  endless: "chengyu:v1:endless",
 } as const;
 
 /** R-59: colorBlind is optional so settings saved before it existed still load. */
@@ -36,7 +39,7 @@ export function isGame(v: unknown): v is Game {
     Array.isArray(v.guesses) && v.guesses.every(isGuess) &&
     Array.isArray(v.hintsOpened) && v.hintsOpened.every((h) => h === "meaning" || h === "radical") &&
     (v.status === "playing" || v.status === "won" || v.status === "lost") &&
-    (v.mode === undefined || v.mode === "daily" || v.mode === "archive") &&
+    (v.mode === undefined || v.mode === "daily" || v.mode === "archive" || v.mode === "endless") &&
     (v.gaveUp === undefined || typeof v.gaveUp === "boolean")
   );
 }
@@ -47,6 +50,20 @@ export function isStats(v: unknown): v is Stats {
     Array.isArray(v.dist) && v.dist.length === 6 && v.dist.every(isNum) &&
     (v.lastWonDate === undefined || isStr(v.lastWonDate)) &&
     (v.lastPlayedDate === undefined || isStr(v.lastPlayedDate))
+  );
+}
+
+function isEndlessStats(v: unknown): v is EndlessStats {
+  return (
+    isObj(v) && isNum(v.played) && isNum(v.won) && isNum(v.currentRun) && isNum(v.bestRun) &&
+    Array.isArray(v.dist) && v.dist.length === 6 && v.dist.every(isNum)
+  );
+}
+
+export function isEndlessState(v: unknown): v is EndlessState {
+  return (
+    isObj(v) && (v.current === null || (isGame(v.current) && v.current.mode === "endless")) &&
+    isEndlessStats(v.stats) && Array.isArray(v.seen) && v.seen.every(isStr)
   );
 }
 
@@ -77,7 +94,8 @@ export function createStore(kv: KV) {
   const loadGames = (): Record<string, Game> => {
     const map = read(kv, KEYS.games, isObj) ?? {};
     const games: Record<string, Game> = {};
-    for (const [date, g] of Object.entries(map)) if (isGame(g) && g.date === date) games[date] = g;
+    // R-68: endless games never live in the per-date map.
+    for (const [date, g] of Object.entries(map)) if (isGame(g) && g.date === date && g.mode !== "endless") games[date] = g;
     const legacy = read(kv, KEYS.game, isGame);
     if (legacy && !games[legacy.date]) {
       games[legacy.date] = legacy;
@@ -88,7 +106,12 @@ export function createStore(kv: KV) {
   return {
     loadGames,
     loadGame: (date: string): Game | null => loadGames()[date] ?? null,
-    saveGame: (g: Game) => write(KEYS.games, { ...loadGames(), [g.date]: g }),
+    saveGame: (g: Game) => {
+      if (g.mode === "endless") throw new Error("endless games are saved with saveEndless"); // R-68
+      write(KEYS.games, { ...loadGames(), [g.date]: g });
+    },
+    loadEndless: (): EndlessState => read(kv, KEYS.endless, isEndlessState) ?? emptyEndless(),
+    saveEndless: (s: EndlessState) => write(KEYS.endless, s),
     loadStats: () => read(kv, KEYS.stats, isStats) ?? emptyStats(),
     saveStats: (s: Stats) => write(KEYS.stats, s),
     /** Entries are validated one by one so a single bad entry doesn't lose the others (R-31). */

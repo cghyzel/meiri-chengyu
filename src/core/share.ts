@@ -5,19 +5,21 @@ import type { Game, TileState } from "./types";
 
 export const EMOJI: Record<TileState, string> = PALETTES.default.emoji;
 
-/** R-32: puzzle number, score, archive/hard-mode/hint markers, emoji grid; never any character. R-65: then the link. */
+/** R-32: puzzle number, score, archive/hard-mode/hint markers, emoji grid; never any character. R-65: then the link.
+ * R-71: an endless game shows 无尽 #n instead of the daily number. */
 export function shareText(game: Game, palette: PaletteId = "default"): string {
   const markers = [
     game.mode === "archive" ? "(往期)" : "",
     game.hardMode ? "*H" : "",
     "💡".repeat(game.hintsOpened.length),
   ].filter(Boolean);
-  const header = [`每日成语 #${game.puzzleNo}`, resultText(game), ...markers].join(" ");
+  const title = game.mode === "endless" ? `每日成语 无尽 #${game.puzzleNo}` : `每日成语 #${game.puzzleNo}`;
+  const header = [title, resultText(game), ...markers].join(" ");
   const rows = emojiGrid(game, palette);
   return [header, rows, SITE_URL].filter(Boolean).join("\n");
 }
 
-/** "4/6", "X/6", 放弃 for a given-up archive game, or "2/6…" while playing (R-54, R-55). */
+/** "4/6", "X/6", 放弃 for a given-up game, or "2/6…" while playing (R-54, R-55). */
 export function resultText(game: Game): string {
   if (game.gaveUp) return "放弃";
   if (game.status === "won") return `${game.guesses.length}/${MAX_GUESSES}`;

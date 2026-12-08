@@ -83,3 +83,10 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 ## Milestone 12 — Growth
 - [x] T-49 Game link at the end of the share text — R-65 · `tests/stats-share-journal.test.ts`
 - [x] T-50 Share fix: feedback inside the dialog; clipboard fallbacks and manual copy — R-33 · `tests/share-flow.test.ts`
+
+## Milestone 13 — Endless mode
+- [x] T-51 Endless picking, stats and give-up; daily stats ignore endless — R-67, R-69, R-70 · `tests/endless.test.ts`
+- [x] T-52 Endless storage, separate from per-date games — R-68 · `tests/endless.test.ts`
+- [x] T-53 Share text marker — R-71 · `tests/endless.test.ts`
+- [x] T-54 Endless UI: header entry, mode bar, next idiom, stats block, rollover — R-66, R-72
+- [x] T-55 Browser check and deploy

@@ -10,7 +10,7 @@ Every requirement is covered by a test named `R-xx: …` or listed in [`specs/ma
 
 ```sh
 npm install
-npm run dev            # http://localhost:5173
+npm run dev            # http://localhost:5173  (add ?today=YYYY-MM-DD to test later days and the archive)
 npm test               # unit tests
 npm run spec:coverage  # which requirements are covered
 npm run build          # production build in dist/

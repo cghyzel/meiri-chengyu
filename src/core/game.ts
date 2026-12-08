@@ -1,11 +1,21 @@
 import { isSolved, score } from "./score";
-import type { Chars, Dictionary, Game, Hint, Rejection } from "./types";
+import type { Chars, Dictionary, Game, GameMode, Hint, Rejection } from "./types";
 import { normaliseInput, validateGuess } from "./validate";
 
 export const MAX_GUESSES = 6;
 
-export function newGame(puzzleNo: number, date: string, answer: string, hardMode = false): Game {
-  return { puzzleNo, date, answer, hardMode, guesses: [], hintsOpened: [], status: "playing" };
+export function newGame(puzzleNo: number, date: string, answer: string, hardMode = false, mode: GameMode = "daily"): Game {
+  return { puzzleNo, date, answer, hardMode, guesses: [], hintsOpened: [], status: "playing", mode };
+}
+
+export function isArchive(game: Game): boolean {
+  return game.mode === "archive";
+}
+
+/** R-54: only an unfinished archive game can be given up; it ends and reveals the idiom. */
+export function giveUp(game: Game): Game {
+  if (!isArchive(game) || game.status !== "playing") return game;
+  return { ...game, status: "lost", gaveUp: true };
 }
 
 export type SubmitResult = { ok: true; game: Game } | { ok: false; rejection: Rejection };

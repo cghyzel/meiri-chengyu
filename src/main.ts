@@ -1,8 +1,9 @@
 import "./style.css";
 import { answerIndex, beijingDate, puzzleNumber } from "./core/daily";
-import { availableHints, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
+import { availableHints, giveUp, isArchive, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
+import { archiveList, historyRows, isFinished, modeFor } from "./core/history";
 import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "./core/journal";
-import { shareText } from "./core/share";
+import { resultText, shareText } from "./core/share";
 import { displayedStreak, recordResult, winPercent } from "./core/stats";
 import type { AnswerIdiom, Chars, DataFile, Dictionary, Game } from "./core/types";
 import { createStore } from "./storage";
@@ -27,17 +28,33 @@ function answerFor(date: string): AnswerIdiom {
   return answers[answerIndex(puzzleNumber(date), answers.length)];
 }
 
+/** Today's Beijing date. In development, ?today=YYYY-MM-DD overrides it so the archive can be tested. */
+function currentDate(): string {
+  const override = import.meta.env.DEV ? new URLSearchParams(location.search).get("today") : null;
+  return override && /^\d{4}-\d{2}-\d{2}$/.test(override) ? override : beijingDate(new Date());
+}
+
+/** Loads (or starts) the puzzle for any date up to today (R-52). */
+function gameFor(date: string): Game {
+  const saved = store.loadGame(date);
+  if (saved && saved.answer === answerFor(date).word) return saved;
+  return newGame(puzzleNumber(date), date, answerFor(date).word, store.loadSettings().hardMode, modeFor(date, today));
+}
+
+function openPuzzle(date: string) {
+  game = gameFor(date);
+  if (game.guesses.length > 0 || isFinished(game)) store.saveGame(game);
+  render();
+}
+
 function startDay(date: string) {
   today = date;
-  const saved = store.loadGame();
-  if (saved && saved.date === date && saved.answer === answerFor(date).word) game = saved;
-  else game = newGame(puzzleNumber(date), date, answerFor(date).word, store.loadSettings().hardMode);
-  store.saveGame(game);
+  openPuzzle(date);
 }
 
 /** R-05: pick up a new Beijing day on the next interaction; the finished game is already in the stats. */
 function checkRollover(): boolean {
-  const now = beijingDate(new Date());
+  const now = currentDate();
   if (now === today) return false;
   startDay(now);
   render();
@@ -48,6 +65,10 @@ function checkRollover(): boolean {
 // ---------------------------------------------------------------- rendering
 function render() {
   $("#puzzle-no").textContent = `#${game.puzzleNo}`;
+  // R-52: an archive puzzle is clearly marked, with a way back to today.
+  const archive = game.date !== today;
+  $("#archive-bar").classList.toggle("hidden", !archive);
+  if (archive) $("#archive-label").textContent = `往期 #${game.puzzleNo} · ${game.date}`;
   renderBoard();
   renderHints();
   const over = game.status !== "playing";
@@ -77,7 +98,7 @@ function renderBoard() {
 
 function renderHints() {
   const unlocked = availableHints(game);
-  const idiom = answerFor(today);
+  const idiom = answerFor(game.date);
   const meaning = game.hintsOpened.includes("meaning");
   const radical = game.hintsOpened.includes("radical");
   const rh = radicalHint(game, dict.chars);
@@ -93,7 +114,19 @@ function renderHints() {
     meaning ? h("p", { class: "hint" }, "💡 ", idiom.meaningEn) : null,
     game.status === "playing" && !radical ? btn("radical", "💡 部首 Radical", 5) : null,
     radical && rh ? h("p", { class: "hint" }, `💡 第${rh.position + 1}个字的部首是「${rh.radical}」 · radical of character ${rh.position + 1}`) : null,
+    isArchive(game) && game.status === "playing"
+      ? h("button", { type: "button", class: "hint-btn give-up", onclick: onGiveUp }, "🏳 放弃并揭晓 · Give up & reveal")
+      : null,
   );
+}
+
+/** R-54 */
+function onGiveUp() {
+  if (!confirm("放弃这道题并显示答案？ Give up and reveal the idiom?")) return;
+  game = giveUp(game);
+  store.saveGame(game);
+  render();
+  openResult();
 }
 
 // ---------------------------------------------------------------- toast
@@ -120,7 +153,7 @@ function onSubmit(e: Event) {
     return;
   }
   game = r.game;
-  store.saveGame(game); // R-28
+  store.saveGame(game); // R-28, R-52 (per date)
   input.value = "";
   if (game.status !== "playing") store.saveStats(recordResult(store.loadStats(), game));
   render();
@@ -177,12 +210,15 @@ function openResult() {
     } catch { /* cancelled */ }
   };
 
-  dialogShell("result", won ? `🎉 ${game.guesses.length}/${MAX_GUESSES}` : "下次加油 · Next time",
+  const title = won ? `🎉 ${game.guesses.length}/${MAX_GUESSES}` : game.gaveUp ? "已揭晓 · Revealed" : "下次加油 · Next time";
+  dialogShell("result", title,
+    isArchive(game) ? h("p", { class: "muted center" }, `往期 #${game.puzzleNo} · ${game.date} · 不计入统计 · not counted in stats`) : null,
     h("p", { class: "big-idiom" }, idiom.word),
     h("p", { class: "pinyin" }, idiom.pinyin),
     h("p", {}, idiom.meaningEn),
     idiom.meaningZh ? h("p", { class: "muted" }, idiom.meaningZh) : null,
     h("blockquote", {}, idiom.example),
+    originBlock(idiom), // R-48
     sharedNotes(),
     h("h3", {}, "✎ 写一个句子 · Write your own sentence"),
     area, warn,
@@ -192,12 +228,20 @@ function openResult() {
   );
 }
 
-function openJournal() {
+function originBlock(idiom: AnswerIdiom): HTMLElement | null {
+  if (!idiom.origin) return null;
+  return h("div", { class: "origin" },
+    h("h3", {}, "📜 出处 · Origin"),
+    h("p", { class: "origin-source" }, idiom.origin.source),
+    idiom.origin.quote ? h("p", { class: "origin-quote" }, idiom.origin.quote) : null);
+}
+
+function openJournal(focusId?: string) {
   const entries = store.loadJournal();
   const list = entries.map((e) => {
     const area = h("textarea", { rows: 2, lang: "zh-CN" }) as HTMLTextAreaElement;
     area.value = e.sentence;
-    return h("li", { class: "entry" },
+    return h("li", { class: `entry ${e.id === focusId ? "focus" : ""}`, "data-id": e.id },
       h("div", {}, h("b", {}, e.idiom), " ", h("span", { class: "muted" }, e.date)),
       area,
       h("div", { class: "actions" },
@@ -213,6 +257,65 @@ function openJournal() {
   });
   dialogShell("journal", "✎ 句子日记 · Journal",
     list.length ? h("ul", { class: "journal" }, ...list) : h("p", { class: "muted" }, "完成今天的成语后，在这里写句子。 Finish today's puzzle to write your first sentence."));
+  if (focusId) document.querySelector(`#journal [data-id="${CSS.escape(focusId)}"]`)?.scrollIntoView({ block: "center" });
+}
+
+// ---------------------------------------------------------------- history (R-50 – R-55)
+function miniGrid(grid: string): HTMLElement | null {
+  return grid ? h("pre", { class: "mini-grid", "aria-hidden": "true" }, grid) : null;
+}
+
+function openHistory(tab: "archive" | "mine" = "archive") {
+  const games = store.loadGames();
+  const journal = store.loadJournal();
+  const rows = historyRows(games, journal);
+  const go = (date: string) => () => {
+    (document.getElementById("history") as HTMLDialogElement).close();
+    openPuzzle(date);
+    if (isFinished(game)) openResult();
+    else ($("#guess-input") as HTMLInputElement).focus();
+  };
+
+  const tabs = h("div", { class: "tabs", role: "tablist" },
+    h("button", { role: "tab", "aria-selected": String(tab === "archive"), class: tab === "archive" ? "on" : "", onclick: () => openHistory("archive") }, "往期 Archive"),
+    h("button", { role: "tab", "aria-selected": String(tab === "mine"), class: tab === "mine" ? "on" : "", onclick: () => openHistory("mine") }, "我的记录 Mine"));
+
+  let body: HTMLElement;
+  if (tab === "archive") {
+    body = h("ul", { class: "history" }, ...archiveList(today).map(({ puzzleNo, date }) => {
+      const g = games[date];
+      const started = !!g && (g.guesses.length > 0 || isFinished(g));
+      const finished = !!g && isFinished(g);
+      const label = date === today ? "今天 Today" : date;
+      return h("li", { class: "hist-row" },
+        h("div", { class: "hist-main" },
+          h("b", {}, `#${puzzleNo}`), " ", h("span", { class: "muted" }, label),
+          // R-51: the idiom only appears once the puzzle is finished.
+          finished ? h("div", { class: "hist-idiom" }, g!.answer, " ", h("span", { class: "chip" }, resultText(g!))) : null,
+          started && !finished ? h("div", { class: "muted" }, `进行中 · in progress (${g!.guesses.length}/${MAX_GUESSES})`) : null),
+        finished ? miniGrid(rows.find((r) => r.date === date)?.grid ?? "") : null,
+        h("button", { class: "secondary", onclick: go(date) }, finished ? "查看 View" : started ? "继续 Continue" : "开始 Play"));
+    }));
+  } else {
+    const archiveCount = rows.filter((r) => r.mode === "archive").length;
+    body = rows.length
+      ? h("div", {},
+          h("p", { class: "muted" }, `已玩 ${rows.length} 题 · ${archiveCount} 道往期 · ${rows.length} played, ${archiveCount} from the archive`),
+          h("ul", { class: "history" }, ...rows.map((r) =>
+            h("li", { class: "hist-row" },
+              h("div", { class: "hist-main" },
+                h("div", { class: "hist-idiom" }, r.idiom ?? "？？？？", " ", h("span", { class: "chip" }, r.result)),
+                h("span", { class: "muted" }, `#${r.puzzleNo} · ${r.date} · `),
+                h("span", { class: `badge ${r.mode}` }, r.mode === "daily" ? "每日 daily" : "往期 archive"),
+                r.hints.length ? h("span", { class: "muted" }, " 💡".repeat(r.hints.length)) : null,
+                r.journalEntryId
+                  ? h("button", { class: "link-btn", onclick: () => { (document.getElementById("history") as HTMLDialogElement).close(); openJournal(r.journalEntryId); } }, " ✎ 句子 sentence")
+                  : null),
+              miniGrid(r.grid),
+              h("button", { class: "secondary", onclick: go(r.date) }, r.idiom ? "查看 View" : "继续 Continue")))))
+      : h("p", { class: "muted" }, "还没有记录。 Nothing played yet.");
+  }
+  dialogShell("history", "📜 历史 · History", tabs, body);
 }
 
 function openStats() {
@@ -279,7 +382,7 @@ async function boot() {
     fill($("main"), h("p", { class: "warn" }, `数据加载失败 · Could not load data: ${String(err)}`));
     return;
   }
-  startDay(beijingDate(new Date()));
+  startDay(currentDate());
   render();
 
   const input = $("#guess-input") as HTMLInputElement;
@@ -291,7 +394,10 @@ async function boot() {
   input.addEventListener("focus", checkRollover);
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && checkRollover());
 
-  const open: Record<string, () => void> = { journal: openJournal, stats: openStats, settings: openSettings, help: openHelp };
+  const open: Record<string, () => void> = {
+    journal: () => openJournal(), stats: openStats, settings: openSettings, help: openHelp, history: () => openHistory(),
+  };
+  $("#back-today").addEventListener("click", () => openPuzzle(today));
   document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) =>
     b.addEventListener("click", () => open[b.dataset.open!]()));
   $("#show-result").addEventListener("click", openResult);

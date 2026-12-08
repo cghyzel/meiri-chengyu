@@ -6,6 +6,7 @@ export type AnswerIdiom = {
   meaningEn: string;
   meaningZh?: string;
   example: string;
+  origin?: Origin;
 };
 
 export type CharInfo = { radical: string; components: string[] };
@@ -20,6 +21,8 @@ export type Guess = {
 
 export type Hint = "meaning" | "radical";
 
+export type GameMode = "daily" | "archive";
+
 export type Game = {
   puzzleNo: number;
   date: string;
@@ -28,6 +31,10 @@ export type Game = {
   guesses: Guess[];
   hintsOpened: Hint[];
   status: "playing" | "won" | "lost";
+  /** R-52: "archive" when played after its own date. Missing in saves from before history existed → daily. */
+  mode?: GameMode;
+  /** R-54: ended with "give up" (status is then "lost"). */
+  gaveUp?: boolean;
 };
 
 export type Rejection = {
@@ -50,3 +57,6 @@ export type DataLicense = {
   notice: string;
 };
 export type DataFile<T> = { license: DataLicense; data: T };
+
+/** R-48, R-49: where an idiom comes from. */
+export type Origin = { source: string; quote?: string };

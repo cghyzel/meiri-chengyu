@@ -99,3 +99,30 @@ ul.legend li { margin: 6px 0; }
 .about h3 { font-size: .95rem; }
 .about ul { padding-left: 1.2em; }
 .about a { color: var(--shared); }
+
+/* history (R-48 – R-55) */
+.archive-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: min(100%, 340px); margin: 12px auto 0; padding: 6px 10px; background: var(--card); border-left: 4px solid var(--shared); border-radius: 4px; font-size: .9rem; }
+.archive-bar button { padding: 3px 8px; font-size: .85rem; }
+.center { text-align: center; }
+.origin-source { margin: 0; font-weight: 600; }
+.origin-quote { margin: 4px 0 0; font-family: var(--kai); font-size: 1.1rem; }
+.give-up { color: var(--muted); }
+.tabs { display: flex; gap: 6px; margin: 10px 0; }
+.tabs button { flex: 1; }
+.tabs button.on { background: var(--seal); color: #fff; border-color: var(--seal); }
+ul.history { list-style: none; padding: 0; margin: 0; }
+.hist-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.hist-main { flex: 1; min-width: 0; }
+.hist-idiom { font-family: var(--kai); font-size: 1.25rem; }
+.chip { font: 600 .75rem system-ui, sans-serif; padding: 1px 6px; border-radius: 10px; background: var(--line); vertical-align: middle; }
+.badge { font-size: .75rem; padding: 0 5px; border-radius: 3px; color: #fff; background: var(--exact); }
+.badge.archive { background: var(--shared); }
+.mini-grid { margin: 0; font-size: 9px; line-height: 1.05; letter-spacing: -1px; }
+.link-btn { border: none; background: none; padding: 0; color: var(--shared); font-size: .85rem; }
+.entry.focus { background: color-mix(in srgb, var(--elsewhere) 15%, transparent); }
+.tabs button { font-size: .9rem; padding: 6px 4px; }
+@media (max-width: 420px) {
+  .top h1 { font-size: 1.4rem; white-space: nowrap; }
+  .top nav { gap: 4px; }
+  .top nav button { width: 32px; height: 34px; font-size: 1rem; }
+}

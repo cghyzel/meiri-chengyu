@@ -12,3 +12,15 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-36 | Service worker active; app shell + words/chars/answers JSON in the cache | pass (install on phone still to try) |
 | R-37 | Board, input and result dialog fit a 375 px wide viewport | pass |
 | R-38 | Settings dialog lists sources and licences | pass |
+
+### History (2026-12-08, dev server with `?today=2026-12-12`, 375 px viewport)
+
+| Req | Check | Result |
+|---|---|---|
+| R-50, R-51 | Archive tab lists #4 (today) … #1; unplayed #2/#3 show only number and date | pass |
+| R-52 | Opening #2 shows the 往期 bar; progress survives a reload; "回到今天" returns to #4 | pass |
+| R-53 | After finishing archive #2, stats are unchanged | pass |
+| R-54 | Give-up button only on archive games; reveals 大有作为, result dialog says "已揭晓" and "不计入统计" | pass |
+| R-48 | Result dialog shows 出处 《孟子·公孙丑下》 with the quotation | pass |
+| R-55 | My-history tab: 3 rows with idiom/？？？？, result chip, daily/archive badge, grid; ✎ link opens the journal at that sentence | pass |
+| R-56 | A save in the old single-game format (#1) appears in both tabs after loading | pass |

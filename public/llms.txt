@@ -15,6 +15,7 @@
 - After the game: pinyin, English and Chinese meanings, an example sentence, and a sentence journal kept in the browser.
 - One puzzle per day for everyone, changing at midnight Beijing time (UTC+8). About 4,000 answer idioms, ordered so that more frequently used idioms tend to come first.
 - Streaks, statistics, a spoiler-free emoji share grid, and a hard mode.
+- History: each idiom's classical origin (出处: source work and quotation) after the game, an archive of every past puzzle (playable, not counted in stats), and a personal log of games played with links to journal sentences.
 
 ## Documentation
 

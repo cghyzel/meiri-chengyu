@@ -58,3 +58,11 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-31 `LICENSES/` with GPL-3.0, LGPL-3.0, CC BY-SA 4.0 and third-party MIT texts; full `NOTICE` — R-45 · `tests/licenses.test.ts`
 - [x] T-32 Licence block embedded in each data file; app and tests read `.data` — R-46 · `tests/licenses.test.ts`
 - [x] T-33 Publish `/licenses/` with the site; credits with licence links and "modified" in About and static page — R-45, R-47 · `tests/licenses.test.ts`
+
+## Milestone 9 — History
+- [x] T-34 Origin parser + data rebuild — R-48, R-49 · `tests/origin.test.ts`
+- [x] T-35 Game modes, give up, archive excluded from stats — R-52, R-53, R-54 · `tests/history.test.ts`
+- [x] T-36 Archive list and history rows — R-50, R-51, R-55 · `tests/history.test.ts`
+- [x] T-37 Per-date game storage + legacy migration — R-52, R-56 · `tests/storage.test.ts`
+- [x] T-38 History dialog, archive play/resume/back to today, give-up button, origin block — R-48, R-50 – R-55
+- [x] T-39 Browser check and deploy

@@ -4,7 +4,10 @@ import type { Game, Guess } from "./core/types";
 
 /** Versioned keys (design: Storage). */
 export const KEYS = {
+  /** Before history (R-56): only today's game. Read once for migration, never written. */
   game: "chengyu:v1:game",
+  /** R-52, R-56: every started game, by Beijing date. */
+  games: "chengyu:v1:games",
   stats: "chengyu:v1:stats",
   journal: "chengyu:v1:journal",
   settings: "chengyu:v1:settings",
@@ -31,7 +34,9 @@ export function isGame(v: unknown): v is Game {
     isObj(v) && isNum(v.puzzleNo) && isStr(v.date) && isStr(v.answer) && typeof v.hardMode === "boolean" &&
     Array.isArray(v.guesses) && v.guesses.every(isGuess) &&
     Array.isArray(v.hintsOpened) && v.hintsOpened.every((h) => h === "meaning" || h === "radical") &&
-    (v.status === "playing" || v.status === "won" || v.status === "lost")
+    (v.status === "playing" || v.status === "won" || v.status === "lost") &&
+    (v.mode === undefined || v.mode === "daily" || v.mode === "archive") &&
+    (v.gaveUp === undefined || typeof v.gaveUp === "boolean")
   );
 }
 
@@ -67,9 +72,22 @@ export function createStore(kv: KV) {
       /* storage full or disabled: keep playing in memory */
     }
   };
+  /** All games by date; bad entries are dropped one by one, and a legacy single game is migrated in (R-56). */
+  const loadGames = (): Record<string, Game> => {
+    const map = read(kv, KEYS.games, isObj) ?? {};
+    const games: Record<string, Game> = {};
+    for (const [date, g] of Object.entries(map)) if (isGame(g) && g.date === date) games[date] = g;
+    const legacy = read(kv, KEYS.game, isGame);
+    if (legacy && !games[legacy.date]) {
+      games[legacy.date] = legacy;
+      write(KEYS.games, games);
+    }
+    return games;
+  };
   return {
-    loadGame: () => read(kv, KEYS.game, isGame),
-    saveGame: (g: Game) => write(KEYS.game, g),
+    loadGames,
+    loadGame: (date: string): Game | null => loadGames()[date] ?? null,
+    saveGame: (g: Game) => write(KEYS.games, { ...loadGames(), [g.date]: g }),
     loadStats: () => read(kv, KEYS.stats, isStats) ?? emptyStats(),
     saveStats: (s: Stats) => write(KEYS.stats, s),
     /** Entries are validated one by one so a single bad entry doesn't lose the others (R-31). */

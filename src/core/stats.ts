@@ -17,7 +17,8 @@ export function emptyStats(): Stats {
 
 /** R-29, R-30: records a finished game once per date. */
 export function recordResult(stats: Stats, game: Game): Stats {
-  if (game.status === "playing" || stats.lastPlayedDate === game.date) return stats;
+  // R-53: archive games never touch stats or streak.
+  if (game.status === "playing" || game.mode === "archive" || stats.lastPlayedDate === game.date) return stats;
   const next: Stats = { ...stats, dist: [...stats.dist] as Stats["dist"], played: stats.played + 1, lastPlayedDate: game.date };
   if (game.status === "won") {
     next.won += 1;

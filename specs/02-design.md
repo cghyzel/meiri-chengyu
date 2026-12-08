@@ -180,6 +180,25 @@ The UI layer only renders `Game` and calls `src/core`; it holds no game rules.
 - Known residual risk: chinese-xinhua's explanations and examples appear to be taken from published dictionaries;
   its MIT licence may not cover them. Acceptable for a free learning game; replace the examples if that changes.
 
+## History (R-48 – R-56)
+
+### Origin
+`data/build/origin.ts` → `parseDerivation(raw)`: drops empty/"无", strips "语出", splits after the first `《…》`
+citation (plus optional `第…回/章/折/卷/出` and `诗/词/赋`), removes the stray closing `”` and wraps the remainder as
+`“…”`. Stored on answers as `origin?: { source, quote? }`. Shown in the result dialog under the example.
+
+### Game modes and storage
+- `Game.mode`: `"daily"` when created on its own Beijing date, `"archive"` otherwise; old saves without it are daily.
+- `Game.gaveUp?`: set by `giveUp()` (archive only); status becomes `lost`, displayed as 放弃 / given up.
+- `recordResult` ignores archive games, so stats and streak only reflect same-day play.
+- Storage key `chengyu:v1:games` = `Record<date, Game>`; entries validated one by one. On load, a valid legacy
+  `chengyu:v1:game` whose date is missing from the map is copied in (the old key is left in place).
+
+### History views
+`src/core/history.ts`: `archiveList(today)` (#1 … today, newest first) and `historyRows(games, journal)` (started games,
+newest first, idiom only when finished, grid, hints, journal link). The History dialog has two tabs, 往期 Archive and
+我的记录 My history. Opening an archive puzzle swaps the board to that game; a "回到今天" button returns to today.
+
 ## Share text (R-32)
 ```
 每日成语 #12 4/6 *H 💡

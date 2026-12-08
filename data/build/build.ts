@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { normaliseComponent, isStroke } from "./variants";
+import { parseDerivation } from "./origin";
 import { weightedShuffle } from "../../src/core/random";
 import type { AnswerIdiom, CharInfo, DataFile } from "../../src/core/types";
 
@@ -107,6 +108,7 @@ for (const x of xinhua) {
       meaningEn,
       meaningZh: x.explanation?.trim() || undefined,
       example,
+      origin: parseDerivation(x.derivation),
     });
   }
 }
@@ -141,7 +143,7 @@ const answersFile: DataFile<AnswerIdiom[]> = {
       `Idioms, pinyin, Chinese explanations, examples: ${XINHUA}.`,
     ],
     changes:
-      "Adapted by cghyzel: CC-CEDICT entries reduced to the first three senses with '(idiom)' tags and cross-references removed; xinhua examples have '～' replaced by the idiom; entries ordered by a frequency-weighted shuffle. This adaptation is licensed under CC BY-SA 4.0 and provided as is, without warranties.",
+      "Adapted by cghyzel: CC-CEDICT entries reduced to the first three senses with '(idiom)' tags and cross-references removed; xinhua examples have '～' replaced by the idiom; origins split from xinhua derivations into source and quotation with quotation marks restored; entries ordered by a frequency-weighted shuffle. This adaptation is licensed under CC BY-SA 4.0 and provided as is, without warranties.",
     notice: NOTICE_URL,
   },
   data: answers,

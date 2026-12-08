@@ -92,3 +92,22 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   to the full notice.
 - **R-47** WHERE third-party content is shown or credited (About section, static page, `llms.txt`), THE SYSTEM SHALL
   credit its authors, link its licence, and say when it was modified.
+
+## Origin (出处)
+- **R-48** WHEN a puzzle ends, THE SYSTEM SHALL show the idiom's origin (source work and quotation) where the data has one.
+- **R-49** THE SYSTEM SHALL store each origin as a `source` and an optional `quote`, with the quotation marks the raw
+  data lost restored.
+
+## Archive
+- **R-50** THE SYSTEM SHALL list every puzzle from #1 to today, newest first.
+- **R-51** WHILE a past puzzle is not finished, THE SYSTEM SHALL show only its number and date, never its idiom.
+- **R-52** THE SYSTEM SHALL let the player play and resume any past puzzle, saving its progress separately from today's.
+- **R-53** THE SYSTEM SHALL not let archive games change games played, wins, distribution or streak.
+- **R-54** WHEN the player gives up an unfinished archive game, THE SYSTEM SHALL end it, reveal the idiom and record it
+  as given up rather than won or lost.
+
+## Play history
+- **R-55** THE SYSTEM SHALL list every puzzle the player has started, newest first, with number, date, idiom (once
+  finished), result (n/6, X/6 or given up), emoji grid, hints used, daily or archive, and a link to its journal sentence.
+- **R-56** THE SYSTEM SHALL store games per date and, on first load after this change, move a game saved in the old
+  single-game format into the new store without loss.

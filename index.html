@@ -59,6 +59,7 @@
       <h1>每日成语 <span id="puzzle-no" class="muted"></span></h1>
       <nav>
         <button data-open="help" aria-label="玩法 How to play" title="玩法 How to play">?</button>
+        <button data-open="history" aria-label="历史 History" title="历史 History">📜</button>
         <button data-open="journal" aria-label="日记 Journal" title="日记 Journal">✎</button>
         <button data-open="stats" aria-label="统计 Stats" title="统计 Stats">▤</button>
         <button data-open="settings" aria-label="设置 Settings" title="设置 Settings">⚙</button>
@@ -66,6 +67,10 @@
     </header>
 
     <main>
+      <p id="archive-bar" class="archive-bar hidden">
+        <span id="archive-label"></span>
+        <button id="back-today" type="button">回到今天 · Back to today</button>
+      </p>
       <div id="board" class="board" role="grid" aria-label="猜测 Guesses"></div>
 
       <form id="guess-form" class="guess-form" autocomplete="off">
@@ -104,6 +109,8 @@
         <li>Hints: the English meaning after guess 3, a radical (部首) after guess 5.</li>
         <li>After each game: pinyin, English and Chinese meaning, a classical or modern example sentence, and a box to write your own sentence.</li>
         <li>Streaks, statistics, a spoiler-free share grid, and a hard mode.</li>
+        <li>History: the classical origin (出处) of each idiom after you play, an archive of every past puzzle you can
+          still play, and a log of your own games and sentences.</li>
         <li>Works offline and installs to your phone's home screen. No account, no tracking; everything stays in your browser.</li>
       </ul>
 
@@ -124,6 +131,7 @@
     </article>
 
     <dialog id="result"><div class="dialog-body"></div></dialog>
+    <dialog id="history"><div class="dialog-body"></div></dialog>
     <dialog id="journal"><div class="dialog-body"></div></dialog>
     <dialog id="stats"><div class="dialog-body"></div></dialog>
     <dialog id="settings"><div class="dialog-body"></div></dialog>

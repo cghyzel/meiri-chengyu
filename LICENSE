@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-
-The MIT License above covers the source code, specs and documentation in this
-repository. The generated data files in public/data/ are derived from
-third-party sources and remain under those sources' licences:
-
-  public/data/words.json    chinese-xinhua (MIT)
-  public/data/answers.json  chinese-xinhua (MIT) and CC-CEDICT (CC BY-SA 4.0);
-                            the file as a whole is shared under CC BY-SA 4.0
-  public/data/chars.json    Make Me a Hanzi dictionary.txt (LGPL-3.0 or later)
-
-The daily order of answers.json also uses word frequencies from jieba (MIT).
-See README.md for links to each source.

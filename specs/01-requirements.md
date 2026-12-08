@@ -75,7 +75,7 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 ## App
 - **R-36** THE SYSTEM SHALL work offline after the first visit and be installable as a PWA.
 - **R-37** THE SYSTEM SHALL be usable on a 360 px wide phone screen and on desktop.
-- **R-38** THE SYSTEM SHALL show an About screen crediting the data sources and their licences.
+- **R-38** THE SYSTEM SHALL show an About screen crediting the data sources and their licenses.
 
 ## Discoverability (search engines and AI crawlers)
 - **R-40** THE SYSTEM SHALL give the page a descriptive title, meta description, canonical URL, and Open Graph / Twitter
@@ -87,12 +87,12 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-44** THE SYSTEM SHALL not reveal any answer idiom in metadata, static text, `llms.txt` or the preview image.
 
 ## Licensing
-- **R-45** THE SYSTEM SHALL ship, in the repository and with the deployed site, the full licence text and a notice
-  (source, copyright, licence, what was changed) for every third-party work it distributes: data and bundled code.
-- **R-46** THE SYSTEM SHALL embed in each data file its own licence, attribution, description of changes and a link
+- **R-45** THE SYSTEM SHALL ship, in the repository and with the deployed site, the full license text and a notice
+  (source, copyright, license, what was changed) for every third-party work it distributes: data and bundled code.
+- **R-46** THE SYSTEM SHALL embed in each data file its own license, attribution, description of changes and a link
   to the full notice.
 - **R-47** WHERE third-party content is shown or credited (About section, static page, `llms.txt`), THE SYSTEM SHALL
-  credit its authors, link its licence, and say when it was modified.
+  credit its authors, link its license, and say when it was modified.
 
 ## Origin (出处)
 - **R-48** WHEN a puzzle ends, THE SYSTEM SHALL show the idiom's origin (source work and quotation) where the data has one.
@@ -123,13 +123,13 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   it at any time; settings saved before this change load with it off.
 
 ## Page structure and tutorial
-- **R-60** THE SYSTEM SHALL keep the features, data sources and licences on a separate About page (`about.html`),
+- **R-60** THE SYSTEM SHALL keep the features, data sources and licenses on a separate About page (`about.html`),
   linked from the game page and from Settings, instead of below the board.
 - **R-61** THE SYSTEM SHALL teach the feedback as a step-by-step tutorial: one worked example guess, one tile state per
   step with that tile highlighted, back and next controls (buttons and arrow keys), shown on the first visit and from
   the "?" button.
 - R-63 (withdrawn 2026-12-08: How to play shows only the tutorial, to keep it uncluttered.)
-- **R-64** THE SYSTEM SHALL end the game page with a compact footer of links (How to play, About, licences, source
+- **R-64** THE SYSTEM SHALL end the game page with a compact footer of links (How to play, About, licenses, source
   code) and no other text.
 - **R-62** THE SYSTEM SHALL compute the tutorial's tiles with the real scoring rules, and its example answer SHALL
   never be a daily answer (nor its example guess, R-44).

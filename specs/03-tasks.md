@@ -9,7 +9,7 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 
 ## Milestone 2 — Project & data
 - [x] T-03 Scaffold Vite + TS + Vitest + Vitest; add `spec:coverage` script that greps test names for every R-ID
-- [x] T-04 Confirm licences of xinhua idioms, CC-CEDICT, makemeahanzi; record them in README — R-38
+- [x] T-04 Confirm licenses of xinhua idioms, CC-CEDICT, makemeahanzi; record them in README — R-38
 - [x] T-05 `data/build/build.ts`: build `words.json` (all 4-char idioms) and answer details joined with English meanings
 - [x] T-06 `data/build/build.ts` + `variants.ts`: IDS → two-level components, radical, variant normalisation, stroke filter → `chars.json` — R-14, R-15
 - [x] T-07 `data/build/build.ts`: filter answer candidates, frequency-weighted seeded shuffle → `answers.json` — R-03, R-39
@@ -54,10 +54,10 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
    at real data in T-06.
 3. **Hosting:** GitHub Pages, deployed by a GitHub Actions workflow on push to `main` (T-25).
 
-## Milestone 8 — Licence compliance
+## Milestone 8 — License compliance
 - [x] T-31 `LICENSES/` with GPL-3.0, LGPL-3.0, CC BY-SA 4.0 and third-party MIT texts; full `NOTICE` — R-45 · `tests/licenses.test.ts`
-- [x] T-32 Licence block embedded in each data file; app and tests read `.data` — R-46 · `tests/licenses.test.ts`
-- [x] T-33 Publish `/licenses/` with the site; credits with licence links and "modified" in About and static page — R-45, R-47 · `tests/licenses.test.ts`
+- [x] T-32 License block embedded in each data file; app and tests read `.data` — R-46 · `tests/licenses.test.ts`
+- [x] T-33 Publish `/licenses/` with the site; credits with license links and "modified" in About and static page — R-45, R-47 · `tests/licenses.test.ts`
 
 ## Milestone 9 — History
 - [x] T-34 Origin parser + data rebuild — R-48, R-49 · `tests/origin.test.ts`
@@ -74,7 +74,7 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-43 Browser check and deploy
 
 ## Milestone 11 — About page and tutorial
-- [x] T-44 `about.html` with features, sources, licences; short intro on the game page — R-42, R-60 · `tests/seo.test.ts`, `tests/licenses.test.ts`
+- [x] T-44 `about.html` with features, sources, licenses; short intro on the game page — R-42, R-60 · `tests/seo.test.ts`, `tests/licenses.test.ts`
 - [x] T-45 Step-by-step feedback tutorial in the help dialog — R-61, R-62 · `tests/tutorial.test.ts`
 - [x] T-46 Browser check and deploy
 - [x] T-47 Intro moved into How to play; game page footer of links — R-42, R-63, R-64 · `tests/seo.test.ts`

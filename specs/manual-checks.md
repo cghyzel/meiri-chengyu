@@ -12,7 +12,7 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-33 | (2026-12-08 fix) Clipboard denied in the browser pane: the share text appears selected in a box inside the dialog; the backup copy then succeeds and "已复制 ✓ Copied" shows next to the button; with every copy route forced to fail, the text box appears, focused and selected | pass |
 | R-36 | Service worker active; app shell + words/chars/answers JSON in the cache | pass (install on phone still to try) |
 | R-37 | Board, input and result dialog fit a 375 px wide viewport | pass |
-| R-38 | About page (linked from Settings and the game page) lists sources and licences | pass |
+| R-38 | About page (linked from Settings and the game page) lists sources and licenses | pass |
 
 ### History (2026-12-08, dev server with `?today=2026-12-12`, 375 px viewport)
 
@@ -38,7 +38,7 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 
 | Req | Check | Result |
 |---|---|---|
-| R-60 | Game page shows only the board and a short intro with links; About page has rules, features, sources, licences; Settings links to it; the service worker serves about.html, not the game shell | pass |
+| R-60 | Game page shows only the board and a short intro with links; About page has rules, features, sources, licenses; Settings links to it; the service worker serves about.html, not the game shell | pass |
 | R-61 | Tutorial opens on first visit and from "?"; arrow keys and buttons step through; the focused tile is highlighted and the rest dimmed; "开始 Start" closes it and focuses the guess box | pass |
 | R-64 | Below the hints the page shows only one line of links: 玩法 · 关于 · 许可 · GitHub | pass |
 

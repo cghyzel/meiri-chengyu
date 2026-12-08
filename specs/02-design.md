@@ -8,8 +8,8 @@
 
 ## Data
 
-### Sources (licences verified in T-04)
-| Source | Used for | Licence |
+### Sources (licenses verified in T-04)
+| Source | Used for | License |
 |---|---|---|
 | chinese-xinhua `idiom.json` | dictionary of valid guesses, pinyin, Chinese explanation, example | MIT |
 | CC-CEDICT | English meanings | CC BY-SA 4.0 |
@@ -146,7 +146,7 @@ Single page, mobile first (R-37), max width 480 px.
    journal box with soft "doesn't contain the idiom" warning (R-24 – R-26, R-32 – R-33).
 6. **Journal dialog:** list newest first, edit / delete (R-27).
 7. **Stats dialog:** numbers + distribution bars (R-29).
-8. **About dialog:** sources and licences (R-38).
+8. **About dialog:** sources and licenses (R-38).
 
 The UI layer only renders `Game` and calls `src/core`; it holds no game rules.
 
@@ -165,10 +165,10 @@ The UI layer only renders `Game` and calls `src/core`; it holds no game rules.
   `llms.txt` or the preview image source.
 
 ## Licensing (R-45 – R-47)
-| Distributed item | Licence | Obligations met by |
+| Distributed item | License | Obligations met by |
 |---|---|---|
 | Project code, specs, docs | MIT | `LICENSE` (plain MIT text so GitHub detects it) |
-| `answers.json` (CC-CEDICT meanings + xinhua) | CC BY-SA 4.0 as a whole | NOTICE §1, licence URL, list of changes, ShareAlike statement, embedded `license` block |
+| `answers.json` (CC-CEDICT meanings + xinhua) | CC BY-SA 4.0 as a whole | NOTICE §1, license URL, list of changes, ShareAlike statement, embedded `license` block |
 | `chars.json` (Make Me a Hanzi) | LGPL-3.0-or-later | NOTICE §2, LGPL + GPL texts, modification notice, source form = upstream file + `data/build/` |
 | `words.json` (xinhua) | MIT | NOTICE §3 with copyright line, MIT text |
 | Workbox, Vite polyfill, vite-plugin-pwa (in `dist/`) | MIT | NOTICE §5, MIT texts |
@@ -180,7 +180,7 @@ The UI layer only renders `Game` and calls `src/core`; it holds no game rules.
 - Each `public/data/*.json` file is `{ "license": { spdx, url?, attribution[], changes, notice }, "data": … }`; the
   app reads `.data`.
 - Known residual risk: chinese-xinhua's explanations and examples appear to be taken from published dictionaries;
-  its MIT licence may not cover them. Acceptable for a free learning game; replace the examples if that changes.
+  its MIT license may not cover them. Acceptable for a free learning game; replace the examples if that changes.
 
 ## History (R-48 – R-56)
 
@@ -227,7 +227,7 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
 
 ## About page and tutorial (R-60 – R-62)
 - `about.html` is a second Vite entry (`build.rollupOptions.input`), with `src/about.ts` (styles + palette). It holds
-  the full bilingual description, a static worked example of the feedback, features, data sources and the licences
+  the full bilingual description, a static worked example of the feedback, features, data sources and the licenses
   link. `index.html` keeps the game and a one-line footer of links (R-64). The How to play dialog holds only
   the tutorial; all descriptive text is on the About page.
   Settings links to the About page instead of repeating the credits.

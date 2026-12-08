@@ -1,0 +1,303 @@
+import "./style.css";
+import { answerIndex, beijingDate, puzzleNumber } from "./core/daily";
+import { availableHints, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
+import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "./core/journal";
+import { shareText } from "./core/share";
+import { displayedStreak, recordResult, winPercent } from "./core/stats";
+import type { AnswerIdiom, Chars, Dictionary, Game } from "./core/types";
+import { createStore } from "./storage";
+import { $, fill, h } from "./ui/dom";
+import { TILE } from "./ui/labels";
+
+const store = createStore(localStorage);
+let dict: Dictionary;
+let answers: AnswerIdiom[];
+let game: Game;
+let today: string;
+
+// ---------------------------------------------------------------- data & day
+async function loadJson<T>(name: string): Promise<T> {
+  const res = await fetch(`${import.meta.env.BASE_URL}data/${name}`);
+  if (!res.ok) throw new Error(`${name}: ${res.status}`);
+  return res.json() as Promise<T>;
+}
+
+function answerFor(date: string): AnswerIdiom {
+  return answers[answerIndex(puzzleNumber(date), answers.length)];
+}
+
+function startDay(date: string) {
+  today = date;
+  const saved = store.loadGame();
+  if (saved && saved.date === date && saved.answer === answerFor(date).word) game = saved;
+  else game = newGame(puzzleNumber(date), date, answerFor(date).word, store.loadSettings().hardMode);
+  store.saveGame(game);
+}
+
+/** R-05: pick up a new Beijing day on the next interaction; the finished game is already in the stats. */
+function checkRollover(): boolean {
+  const now = beijingDate(new Date());
+  if (now === today) return false;
+  startDay(now);
+  render();
+  toast("新的一天，新的成语 · A new day, a new idiom");
+  return true;
+}
+
+// ---------------------------------------------------------------- rendering
+function render() {
+  $("#puzzle-no").textContent = `#${game.puzzleNo}`;
+  renderBoard();
+  renderHints();
+  const over = game.status !== "playing";
+  ($("#guess-input") as HTMLInputElement).disabled = over;
+  $("#guess-form").classList.toggle("hidden", over);
+  $("#show-result").classList.toggle("hidden", !over);
+}
+
+function renderBoard() {
+  const rows = [];
+  for (let r = 0; r < MAX_GUESSES; r++) {
+    const g = game.guesses[r];
+    const chars = g ? [...g.word] : ["", "", "", ""];
+    rows.push(
+      h("div", { class: "row", role: "row" },
+        ...chars.map((ch, i) => {
+          const state = g?.tiles[i];
+          const label = state ? `${ch}，${TILE[state].zh} · ${TILE[state].en}` : "空 empty";
+          return h("div", { class: `tile ${state ?? "empty"}`, role: "gridcell", "aria-label": label },
+            h("span", { class: "ch" }, ch),
+            state && TILE[state].symbol ? h("span", { class: "sym", "aria-hidden": "true" }, TILE[state].symbol) : null);
+        })),
+    );
+  }
+  fill($("#board"), ...rows);
+}
+
+function renderHints() {
+  const unlocked = availableHints(game);
+  const idiom = answerFor(today);
+  const meaning = game.hintsOpened.includes("meaning");
+  const radical = game.hintsOpened.includes("radical");
+  const rh = radicalHint(game, dict.chars);
+  const btn = (hint: "meaning" | "radical", label: string, after: number) =>
+    h("button", {
+      type: "button", class: "hint-btn",
+      disabled: !unlocked.includes(hint),
+      onclick: () => { game = openHint(game, hint); store.saveGame(game); render(); },
+    }, unlocked.includes(hint) ? label : `${label}（第${after}次后 · after guess ${after}）`);
+
+  fill($("#hints"),
+    game.status === "playing" && !meaning ? btn("meaning", "💡 释义 Meaning", 3) : null,
+    meaning ? h("p", { class: "hint" }, "💡 ", idiom.meaningEn) : null,
+    game.status === "playing" && !radical ? btn("radical", "💡 部首 Radical", 5) : null,
+    radical && rh ? h("p", { class: "hint" }, `💡 第${rh.position + 1}个字的部首是「${rh.radical}」 · radical of character ${rh.position + 1}`) : null,
+  );
+}
+
+// ---------------------------------------------------------------- toast
+let toastTimer = 0;
+function toast(msg: string) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+// ---------------------------------------------------------------- guessing
+function onSubmit(e: Event) {
+  e.preventDefault();
+  if (checkRollover()) return;
+  const input = $("#guess-input") as HTMLInputElement;
+  const r = submit(game, input.value, dict);
+  if (!r.ok) {
+    toast(r.rejection.message);
+    $("#board").classList.remove("shake");
+    void $("#board").offsetWidth;
+    $("#board").classList.add("shake");
+    return;
+  }
+  game = r.game;
+  store.saveGame(game); // R-28
+  input.value = "";
+  if (game.status !== "playing") store.saveStats(recordResult(store.loadStats(), game));
+  render();
+  if (game.status !== "playing") setTimeout(openResult, 500);
+}
+
+// ---------------------------------------------------------------- dialogs
+function dialogShell(id: string, title: string, ...body: (Node | string | null)[]) {
+  const dlg = document.getElementById(id) as HTMLDialogElement;
+  fill(dlg.querySelector(".dialog-body")!,
+    h("header", { class: "dlg-head" }, h("h2", {}, title),
+      h("button", { class: "close", "aria-label": "关闭 Close", onclick: () => dlg.close() }, "×")),
+    ...body);
+  if (!dlg.open) dlg.showModal();
+}
+
+function sharedNotes(): HTMLElement | null {
+  const answer = [...game.answer];
+  const items: HTMLElement[] = [];
+  for (const g of game.guesses)
+    [...g.word].forEach((ch, i) => {
+      if (g.tiles[i] === "shared")
+        items.push(h("li", {}, `${ch} ↔ ${answer[i]}：`, h("b", {}, g.shared[i].join("、"))));
+    });
+  return items.length ? h("div", {}, h("h3", {}, "共享部件 · Shared components"), h("ul", { class: "shared" }, ...items)) : null;
+}
+
+function openResult() {
+  const idiom = answerFor(game.date);
+  const won = game.status === "won";
+  const existing = store.loadJournal().find((e) => e.date === game.date && e.idiom === idiom.word);
+  const area = h("textarea", { rows: 3, placeholder: `用「${idiom.word}」造一个句子…`, lang: "zh-CN" }) as HTMLTextAreaElement;
+  area.value = existing?.sentence ?? "";
+  const warn = h("p", { class: "warn hidden" }, `句子里没有「${idiom.word}」，仍然可以保存 · The sentence doesn't contain the idiom (you can still save)`);
+  const saved = h("span", { class: "muted" });
+
+  const save = () => {
+    const sentence = area.value.trim();
+    if (!sentence) return;
+    warn.classList.toggle("hidden", containsIdiom(sentence, idiom.word)); // R-26
+    const entry: JournalEntry = {
+      id: existing?.id ?? `${game.date}-${idiom.word}`, date: game.date, idiom: idiom.word, sentence,
+      updatedAt: new Date().toISOString(),
+    };
+    store.saveJournal(upsertEntry(store.loadJournal(), entry));
+    saved.textContent = " 已保存 ✓ Saved";
+  };
+
+  const share = async () => { // R-33
+    const text = shareText(game);
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text });
+      else { await navigator.clipboard.writeText(text); toast("已复制 · Copied"); }
+    } catch { /* cancelled */ }
+  };
+
+  dialogShell("result", won ? `🎉 ${game.guesses.length}/${MAX_GUESSES}` : "下次加油 · Next time",
+    h("p", { class: "big-idiom" }, idiom.word),
+    h("p", { class: "pinyin" }, idiom.pinyin),
+    h("p", {}, idiom.meaningEn),
+    idiom.meaningZh ? h("p", { class: "muted" }, idiom.meaningZh) : null,
+    h("blockquote", {}, idiom.example),
+    sharedNotes(),
+    h("h3", {}, "✎ 写一个句子 · Write your own sentence"),
+    area, warn,
+    h("div", { class: "actions" },
+      h("button", { onclick: save }, "保存 Save"), saved,
+      h("button", { class: "secondary", onclick: share }, "分享 Share")),
+  );
+}
+
+function openJournal() {
+  const entries = store.loadJournal();
+  const list = entries.map((e) => {
+    const area = h("textarea", { rows: 2, lang: "zh-CN" }) as HTMLTextAreaElement;
+    area.value = e.sentence;
+    return h("li", { class: "entry" },
+      h("div", {}, h("b", {}, e.idiom), " ", h("span", { class: "muted" }, e.date)),
+      area,
+      h("div", { class: "actions" },
+        h("button", { onclick: () => {
+          store.saveJournal(upsertEntry(store.loadJournal(), { ...e, sentence: area.value.trim(), updatedAt: new Date().toISOString() }));
+          toast("已保存 · Saved");
+        } }, "保存 Save"),
+        h("button", { class: "secondary", onclick: () => {
+          if (!confirm(`删除这条句子？Delete this sentence?`)) return;
+          store.saveJournal(deleteEntry(store.loadJournal(), e.id));
+          openJournal();
+        } }, "删除 Delete")));
+  });
+  dialogShell("journal", "✎ 句子日记 · Journal",
+    list.length ? h("ul", { class: "journal" }, ...list) : h("p", { class: "muted" }, "完成今天的成语后，在这里写句子。 Finish today's puzzle to write your first sentence."));
+}
+
+function openStats() {
+  const s = store.loadStats();
+  const max = Math.max(1, ...s.dist);
+  const stat = (n: number | string, label: string) => h("div", { class: "stat" }, h("b", {}, String(n)), h("span", {}, label));
+  dialogShell("stats", "▤ 统计 · Stats",
+    h("div", { class: "stat-row" },
+      stat(s.played, "已玩 Played"), stat(`${winPercent(s)}%`, "胜率 Win %"),
+      stat(displayedStreak(s, today), "连胜 Streak"), stat(s.maxStreak, "最长 Best")),
+    h("h3", {}, "猜中次数 · Guess distribution"),
+    h("div", { class: "dist" }, ...s.dist.map((n, i) =>
+      h("div", { class: "bar-row" }, h("span", {}, String(i + 1)),
+        h("div", { class: `bar ${game.status === "won" && game.guesses.length === i + 1 ? "now" : ""}`, style: `width:${Math.max(8, (100 * n) / max)}%` }, String(n))))),
+  );
+}
+
+function openSettings() {
+  const locked = game.guesses.length > 0;
+  const box = h("input", { type: "checkbox", id: "hard", checked: game.hardMode, disabled: locked }) as HTMLInputElement;
+  box.addEventListener("change", () => {
+    game = setHardMode(game, box.checked);
+    store.saveGame(game);
+    store.saveSettings({ hardMode: box.checked });
+  });
+  dialogShell("settings", "⚙ 设置 · Settings",
+    h("label", { class: "switch" }, box, " 困难模式 Hard mode"),
+    h("p", { class: "muted" }, "确定的字必须保留：绿色的字留在原位，黄色的字必须用上。 Green characters must stay in place; amber ones must be reused."),
+    locked ? h("p", { class: "muted" }, "只能在第一次猜之前更改。 Can only be changed before the first guess.") : null,
+    h("h3", {}, "关于 · About"),
+    h("p", {}, "成语和例句：chinese-xinhua (MIT) · 英文释义：CC-CEDICT (CC BY-SA 4.0) · 部件：Make Me a Hanzi (LGPL-3.0) · 词频：jieba (MIT)"),
+    h("p", { class: "muted" }, "Idioms & examples: chinese-xinhua (MIT). English: CC-CEDICT (CC BY-SA 4.0). Components: Make Me a Hanzi dictionary.txt (LGPL-3.0). Frequency: jieba (MIT)."),
+  );
+}
+
+function openHelp() {
+  const demo = (ch: string, state: keyof typeof TILE) =>
+    h("span", { class: `tile mini ${state}` }, h("span", { class: "ch" }, ch), h("span", { class: "sym" }, TILE[state].symbol));
+  dialogShell("help", "玩法 · How to play",
+    h("p", {}, `每天一个四字成语，${MAX_GUESSES}次机会。每次输入一个真实的成语。`),
+    h("p", { class: "muted" }, `Guess today's 4-character idiom in ${MAX_GUESSES} tries. Each guess must be a real idiom.`),
+    h("ul", { class: "legend" },
+      h("li", {}, demo("一", "exact"), " 字对，位置对 · right character, right place"),
+      h("li", {}, demo("意", "elsewhere"), " 字对，位置不对 · in the idiom, another place"),
+      h("li", {}, demo("清", "shared"), " 和这个位置的字有共同部件（如 清/晴 → 青） · shares a component with the character here"),
+      h("li", {}, demo("风", "absent"), " 都不是 · none of the above")),
+    h("p", {}, "第3次后可看英文释义，第5次后可看一个部首。结束后用这个成语写一个句子。"),
+    h("p", { class: "muted" }, "Hints unlock after guesses 3 and 5. Afterwards, write your own sentence with the idiom."),
+  );
+}
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  try {
+    const [words, ans, chars] = await Promise.all([
+      loadJson<string[]>("words.json"), loadJson<AnswerIdiom[]>("answers.json"), loadJson<Chars>("chars.json"),
+    ]);
+    dict = { words: new Set(words), chars };
+    answers = ans;
+  } catch (err) {
+    fill($("main"), h("p", { class: "warn" }, `数据加载失败 · Could not load data: ${String(err)}`));
+    return;
+  }
+  startDay(beijingDate(new Date()));
+  render();
+
+  const input = $("#guess-input") as HTMLInputElement;
+  $("#guess-form").addEventListener("submit", onSubmit);
+  // R-10: Enter while the IME is composing confirms the IME, not the guess.
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault();
+  });
+  input.addEventListener("focus", checkRollover);
+  document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && checkRollover());
+
+  const open: Record<string, () => void> = { journal: openJournal, stats: openStats, settings: openSettings, help: openHelp };
+  document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) =>
+    b.addEventListener("click", () => open[b.dataset.open!]()));
+  $("#show-result").addEventListener("click", openResult);
+  document.querySelectorAll("dialog").forEach((d) =>
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+
+  if (!localStorage.getItem("chengyu:v1:seen-help")) {
+    localStorage.setItem("chengyu:v1:seen-help", "1");
+    openHelp();
+  } else input.focus();
+}
+
+boot();

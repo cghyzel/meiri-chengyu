@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7a1f1f" />
+    <meta name="description" content="每天一个成语：猜字、看部件、写句子。" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <title>每日成语</title>
+  </head>
+  <body>
+    <header class="top">
+      <h1>每日成语 <span id="puzzle-no" class="muted"></span></h1>
+      <nav>
+        <button data-open="help" aria-label="玩法 How to play" title="玩法 How to play">?</button>
+        <button data-open="journal" aria-label="日记 Journal" title="日记 Journal">✎</button>
+        <button data-open="stats" aria-label="统计 Stats" title="统计 Stats">▤</button>
+        <button data-open="settings" aria-label="设置 Settings" title="设置 Settings">⚙</button>
+      </nav>
+    </header>
+
+    <main>
+      <div id="board" class="board" role="grid" aria-label="猜测 Guesses"></div>
+
+      <form id="guess-form" class="guess-form" autocomplete="off">
+        <input id="guess-input" lang="zh-CN" inputmode="text" maxlength="12"
+               placeholder="输入四字成语" aria-label="输入四字成语 Type a 4-character idiom" />
+        <button type="submit">猜</button>
+      </form>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+      <section id="hints" class="hints" aria-label="提示 Hints"></section>
+      <button id="show-result" class="link hidden" type="button">查看结果 · See result</button>
+    </main>
+
+    <dialog id="result"><div class="dialog-body"></div></dialog>
+    <dialog id="journal"><div class="dialog-body"></div></dialog>
+    <dialog id="stats"><div class="dialog-body"></div></dialog>
+    <dialog id="settings"><div class="dialog-body"></div></dialog>
+    <dialog id="help"><div class="dialog-body"></div></dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

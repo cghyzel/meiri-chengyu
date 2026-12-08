@@ -1,0 +1,87 @@
+import type { JournalEntry } from "./core/journal";
+import { emptyStats, type Stats } from "./core/stats";
+import type { Game, Guess } from "./core/types";
+
+/** Versioned keys (design: Storage). */
+export const KEYS = {
+  game: "chengyu:v1:game",
+  stats: "chengyu:v1:stats",
+  journal: "chengyu:v1:journal",
+  settings: "chengyu:v1:settings",
+} as const;
+
+export type Settings = { hardMode: boolean };
+export type KV = Pick<Storage, "getItem" | "setItem">;
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === "string";
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+const TILES = ["exact", "elsewhere", "shared", "absent"];
+
+function isGuess(v: unknown): v is Guess {
+  return (
+    isObj(v) && isStr(v.word) &&
+    Array.isArray(v.tiles) && v.tiles.length === 4 && v.tiles.every((t) => TILES.includes(t as string)) &&
+    Array.isArray(v.shared) && v.shared.every((s) => Array.isArray(s) && s.every(isStr))
+  );
+}
+
+export function isGame(v: unknown): v is Game {
+  return (
+    isObj(v) && isNum(v.puzzleNo) && isStr(v.date) && isStr(v.answer) && typeof v.hardMode === "boolean" &&
+    Array.isArray(v.guesses) && v.guesses.every(isGuess) &&
+    Array.isArray(v.hintsOpened) && v.hintsOpened.every((h) => h === "meaning" || h === "radical") &&
+    (v.status === "playing" || v.status === "won" || v.status === "lost")
+  );
+}
+
+export function isStats(v: unknown): v is Stats {
+  return (
+    isObj(v) && isNum(v.played) && isNum(v.won) && isNum(v.currentStreak) && isNum(v.maxStreak) &&
+    Array.isArray(v.dist) && v.dist.length === 6 && v.dist.every(isNum) &&
+    (v.lastWonDate === undefined || isStr(v.lastWonDate)) &&
+    (v.lastPlayedDate === undefined || isStr(v.lastPlayedDate))
+  );
+}
+
+function isEntry(v: unknown): v is JournalEntry {
+  return isObj(v) && isStr(v.id) && isStr(v.date) && isStr(v.idiom) && isStr(v.sentence) && isStr(v.updatedAt);
+}
+
+function read<T>(kv: KV, key: string, guard: (v: unknown) => v is T): T | null {
+  try {
+    const raw = kv.getItem(key);
+    if (raw === null) return null;
+    const v: unknown = JSON.parse(raw);
+    return guard(v) ? v : null;
+  } catch {
+    return null; // R-31: corrupt data → defaults
+  }
+}
+
+export function createStore(kv: KV) {
+  const write = (key: string, value: unknown) => {
+    try {
+      kv.setItem(key, JSON.stringify(value));
+    } catch {
+      /* storage full or disabled: keep playing in memory */
+    }
+  };
+  return {
+    loadGame: () => read(kv, KEYS.game, isGame),
+    saveGame: (g: Game) => write(KEYS.game, g),
+    loadStats: () => read(kv, KEYS.stats, isStats) ?? emptyStats(),
+    saveStats: (s: Stats) => write(KEYS.stats, s),
+    /** Entries are validated one by one so a single bad entry doesn't lose the others (R-31). */
+    loadJournal: (): JournalEntry[] => {
+      const list = read(kv, KEYS.journal, (v): v is unknown[] => Array.isArray(v));
+      return (list ?? []).filter(isEntry);
+    },
+    saveJournal: (j: JournalEntry[]) => write(KEYS.journal, j),
+    loadSettings: (): Settings =>
+      read(kv, KEYS.settings, (v): v is Settings => isObj(v) && typeof v.hardMode === "boolean") ?? { hardMode: false },
+    saveSettings: (s: Settings) => write(KEYS.settings, s),
+  };
+}
+
+export type Store = ReturnType<typeof createStore>;

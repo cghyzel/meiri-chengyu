@@ -1,0 +1,77 @@
+# 01 — Requirements
+
+Written in EARS form. Each requirement has a stable ID; tests are named `R-xx: …` so coverage can be checked.
+Do not renumber: retire an ID by marking it ~~struck~~ and add new ones at the end of the section.
+
+Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **IF … THEN** (unwanted case).
+
+## Daily puzzle
+- **R-01** THE SYSTEM SHALL choose exactly one answer idiom per calendar day, using the date in Beijing time (UTC+8).
+- **R-02** THE SYSTEM SHALL choose the same answer for the same date on every device.
+- **R-03** THE SYSTEM SHALL not repeat an answer until every idiom in the answer list has been used once.
+- **R-04** THE SYSTEM SHALL show a puzzle number, counting from #1 on the launch date.
+- **R-39** THE SYSTEM SHALL order the daily answers so that more frequently used idioms tend to come earlier,
+  while still using every answer once per cycle (R-03).
+- **R-05** WHEN the Beijing date changes while the app is open, THE SYSTEM SHALL offer the new puzzle on the next
+  interaction without losing the finished state of the previous one.
+
+## Guessing
+- **R-06** THE SYSTEM SHALL allow at most 6 guesses per puzzle.
+- **R-07** WHEN the player submits a guess, THE SYSTEM SHALL ignore surrounding whitespace and accept it only if it is
+  exactly four Han characters.
+- **R-08** IF the guess is not in the idiom dictionary, THEN THE SYSTEM SHALL reject it with the message "不在词库中"
+  and not use up a guess.
+- **R-09** IF the guess was already guessed in this puzzle, THEN THE SYSTEM SHALL reject it and not use up a guess.
+- **R-10** WHILE an IME composition is in progress, THE SYSTEM SHALL not submit the guess (Enter confirms the IME, not the guess).
+
+## Feedback
+- **R-11** WHEN a guess is accepted, THE SYSTEM SHALL mark each of its four characters with exactly one of:
+  `exact`, `elsewhere`, `shared`, `absent`.
+- **R-12** THE SYSTEM SHALL mark a character `exact` when it equals the answer character in the same position.
+- **R-13** THE SYSTEM SHALL mark a character `elsewhere` when it appears in the answer in another position that is not
+  already matched, counting repeated characters only as many times as they appear in the answer.
+- **R-14** THE SYSTEM SHALL mark a character `shared` when it is neither `exact` nor `elsewhere` and shares at least one
+  meaningful component with the answer character in the same position.
+- **R-15** THE SYSTEM SHALL not treat single-stroke components (一 丨 丿 丶 乙 亅 乚 𠃌) as meaningful components.
+- **R-16** THE SYSTEM SHALL mark every other character `absent`.
+- **R-17** THE SYSTEM SHALL show each feedback state with both a colour and a non-colour cue (symbol or pattern), and
+  give each tile an accessible label stating the character and its state.
+- **R-18** WHEN a tile is `shared`, THE SYSTEM SHALL let the player see which component(s) are shared, after the puzzle ends.
+
+## Hints
+- **R-19** WHEN the third guess has been scored and the puzzle is not solved, THE SYSTEM SHALL make the English meaning
+  available as a hint.
+- **R-20** WHEN the fifth guess has been scored and the puzzle is not solved, THE SYSTEM SHALL make the radical (部首)
+  of one not-yet-exact character available as a hint.
+- **R-21** THE SYSTEM SHALL record which hints the player opened, and show them in the result and share text.
+
+## End of game
+- **R-22** WHEN a guess is all `exact`, THE SYSTEM SHALL end the puzzle as won.
+- **R-23** WHEN the sixth guess is scored and is not all `exact`, THE SYSTEM SHALL end the puzzle as lost and reveal the answer.
+- **R-24** WHEN the puzzle ends, THE SYSTEM SHALL show the idiom with pinyin, English meaning and an example sentence.
+- **R-25** WHEN the puzzle ends, THE SYSTEM SHALL offer a "write your own sentence" box for the idiom.
+- **R-26** IF the journal sentence does not contain the idiom, THEN THE SYSTEM SHALL warn the player but still allow saving.
+- **R-27** THE SYSTEM SHALL keep all saved journal sentences, newest first, with date and idiom, and let the player edit or delete them.
+
+## Persistence and stats
+- **R-28** THE SYSTEM SHALL save the current puzzle's progress after every accepted guess, so a reload restores it.
+- **R-29** THE SYSTEM SHALL track games played, games won, win %, current streak, longest streak and the distribution
+  of winning guess counts (1–6).
+- **R-30** THE SYSTEM SHALL count a streak as consecutive Beijing dates with a won puzzle; a lost or skipped day resets it to 0.
+- **R-31** IF stored data is missing, corrupt or from an unknown version, THEN THE SYSTEM SHALL start with fresh state
+  rather than crash, and keep journal entries if they can still be read.
+
+## Sharing
+- **R-32** WHEN the puzzle ends, THE SYSTEM SHALL offer share text containing the puzzle number, guess count (or X/6),
+  hard-mode and hint markers, and an emoji grid (🟩 exact, 🟨 elsewhere, 🟦 shared, ⬜ absent), without revealing any character.
+- **R-33** THE SYSTEM SHALL copy the share text to the clipboard, or use the system share sheet where available.
+
+## Hard mode
+- **R-34** WHILE hard mode is on, THE SYSTEM SHALL reject a guess that does not keep every `exact` character in its
+  position, or does not include every `elsewhere` character, and say which rule was broken.
+- **R-35** THE SYSTEM SHALL let the player turn hard mode on or off only before the first guess of a puzzle.
+
+## App
+- **R-36** THE SYSTEM SHALL work offline after the first visit and be installable as a PWA.
+- **R-37** THE SYSTEM SHALL be usable on a 360 px wide phone screen and on desktop.
+- **R-38** THE SYSTEM SHALL show an About screen crediting the data sources and their licences.

@@ -1,0 +1,48 @@
+# 03 — Tasks
+
+Work top to bottom. A task is done when its tests pass and its requirements are ticked here.
+Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requirement with no test.
+
+## Milestone 1 — Specs
+- [x] T-01 Write `00-vision.md`, `01-requirements.md`, `02-design.md`, `03-tasks.md`
+- [x] T-02 Review specs with the player; resolve open questions (below)
+
+## Milestone 2 — Project & data
+- [x] T-03 Scaffold Vite + TS + Vitest + Vitest; add `spec:coverage` script that greps test names for every R-ID
+- [x] T-04 Confirm licences of xinhua idioms, CC-CEDICT, makemeahanzi; record them in README — R-38
+- [x] T-05 `data/build/build.ts`: build `words.json` (all 4-char idioms) and answer details joined with English meanings
+- [x] T-06 `data/build/build.ts` + `variants.ts`: IDS → two-level components, radical, variant normalisation, stroke filter → `chars.json` — R-14, R-15
+- [x] T-07 `data/build/build.ts`: filter answer candidates, frequency-weighted seeded shuffle → `answers.json` — R-03, R-39
+      Tests: `tests/data.test.ts` (every answer is in words.json, has meaningEn and example; no duplicates)
+
+## Milestone 3 — Core logic (pure, fully unit tested)
+- [x] T-08 `src/core/daily.ts`: Beijing date, puzzle number, answer pick — R-01, R-02, R-03, R-04 · `tests/daily.test.ts`
+- [x] T-09 `src/core/score.ts`: scoring algorithm + shared components; all worked examples from design — R-11 – R-16, R-18 · `tests/score.test.ts`
+- [x] T-10 `src/core/validate.ts`: length/Han check, dictionary, duplicate, hard mode — R-07, R-08, R-09, R-34 · `tests/validate.test.ts`
+- [x] T-11 `src/core/game.ts`: state machine, guess limit, win/lose, hints, hard-mode toggle rule — R-06, R-19 – R-23, R-35 · `tests/game.test.ts`
+- [x] T-12 `src/core/stats.ts`: stats + streak rules — R-29, R-30 · `tests/stats.test.ts`
+- [x] T-13 `src/core/share.ts`: share text — R-21, R-32 · `tests/share.test.ts`
+
+## Milestone 4 — UI
+- [x] T-14 Board + tiles with colour, symbol and aria-label — R-17, R-37
+- [x] T-15 IME-safe input, rejection toasts — R-10 (Playwright: Enter during composition doesn't submit)
+- [x] T-16 Hints panel — R-19 – R-21
+- [x] T-17 Result dialog: answer details, shared components, share button — R-18, R-24, R-32, R-33
+- [x] T-18 Journal box + journal dialog (add / edit / delete, soft warning) — R-25 – R-27 · `tests/journal.test.ts`
+- [x] T-19 Stats, settings (hard mode), about dialogs — R-29, R-35, R-38
+
+## Milestone 5 — Persistence
+- [x] T-20 `src/storage.ts` with versioned keys and type guards; save after each guess — R-28, R-31 · `tests/storage.test.ts`
+- [x] T-21 Day rollover while the app is open — R-05 · `tests/daily.test.ts`
+
+## Milestone 6 — PWA & release
+- [x] T-22 Manifest, icons, service worker caching app + data — R-36
+- [ ] T-23 (not started) Playwright smoke test: play a seeded puzzle to a win, reload mid-game, check stats — R-28, R-22
+- [ ] T-24 `spec:coverage` shows every R-ID covered; Lighthouse PWA check passes
+- [x] T-25 GitHub Actions workflow: test, build, deploy to GitHub Pages
+
+## Decisions (T-02, 2026-12-08)
+1. **Launch date:** puzzle #1 is 2026-12-09 in Beijing time, which is the morning of 2026-12-08 in Pacific time (the player's timezone), so it can be played today. Puzzles change at Beijing midnight = 08:00 PST.
+2. **Component depth:** two levels may make `shared` too generous (many characters contain 口). Decide after looking
+   at real data in T-06.
+3. **Hosting:** GitHub Pages, deployed by a GitHub Actions workflow on push to `main` (T-25).

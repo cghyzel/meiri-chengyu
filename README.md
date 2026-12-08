@@ -1,5 +1,7 @@
 # 每日成语 · Daily Idiom
 
+**Play it: <https://cghyzel.github.io/meiri-chengyu/>**
+
 A daily game for practising written Simplified Chinese: guess the day's four-character idiom (成语) in six tries,
 with feedback on characters **and their components**, then write your own sentence with it.
 
@@ -28,7 +30,7 @@ npm run build          # production build in dist/
 The generated files in `public/data/` are committed. To rebuild them, put the four source files in one folder and run
 `RAW_DIR=<folder> npm run data`:
 
-| File | Source | Licence |
+| File | Source | License |
 |---|---|---|
 | `idiom.json` | [chinese-xinhua](https://github.com/pwxcoo/chinese-xinhua) `data/idiom.json` | MIT |
 | `cedict_ts.u8` | [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cedict) | CC BY-SA 4.0 |
@@ -38,9 +40,9 @@ The generated files in `public/data/` are committed. To rebuild them, put the fo
 `public/data/answers.json` contains English definitions derived from CC-CEDICT and is therefore shared under
 CC BY-SA 4.0; `chars.json` is derived from Make Me a Hanzi's `dictionary.txt` (LGPL-3.0).
 
-## Licence
+## License
 
 The code, specs and documentation are under the [MIT License](LICENSE).
-Third-party data and bundled software keep their own licences: see [NOTICE](NOTICE) for each source, its copyright,
-licence and what was changed, and [LICENSES/](LICENSES/) for the full texts. Each file in `public/data/` also carries
+Third-party data and bundled software keep their own licenses: see [NOTICE](NOTICE) for each source, its copyright,
+license and what was changed, and [LICENSES/](LICENSES/) for the full texts. Each file in `public/data/` also carries
 its own `license` block. The build publishes all of this with the site under `/licenses/`.

@@ -64,7 +64,8 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 ## Sharing
 - **R-32** WHEN the puzzle ends, THE SYSTEM SHALL offer share text containing the puzzle number, guess count (or X/6),
   hard-mode and hint markers, and an emoji grid (🟩 exact, 🟨 elsewhere, 🟦 shared, ⬜ absent), without revealing any character.
-- **R-33** THE SYSTEM SHALL copy the share text to the clipboard, or use the system share sheet where available.
+- **R-33** THE SYSTEM SHALL copy the share text to the clipboard, or use the system share sheet where available,
+  confirm a copy inside the result dialog, and WHERE copying is blocked show the text selected for copying by hand.
 
 ## Hard mode
 - **R-34** WHILE hard mode is on, THE SYSTEM SHALL reject a guess that does not keep every `exact` character in its

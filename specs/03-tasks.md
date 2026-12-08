@@ -82,3 +82,4 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 
 ## Milestone 12 — Growth
 - [x] T-49 Game link at the end of the share text — R-65 · `tests/stats-share-journal.test.ts`
+- [x] T-50 Share fix: feedback inside the dialog; clipboard fallbacks and manual copy — R-33 · `tests/share-flow.test.ts`

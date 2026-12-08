@@ -11,6 +11,7 @@ import { createStore } from "./storage";
 import { $, fill, h } from "./ui/dom";
 import { setPalette } from "./ui/palette-dom";
 import { TILE } from "./ui/labels";
+import { browserShareEnv, shareOrCopy } from "./ui/share";
 import { tutorialView } from "./ui/tutorial";
 
 const store = createStore(localStorage);
@@ -209,12 +210,23 @@ function openResult() {
     saved.textContent = " 已保存 ✓ Saved";
   };
 
-  const share = async () => { // R-33
+  // R-33: feedback appears inside the dialog (the page toast sits behind the modal), and a blocked
+  // clipboard falls back to showing the text to copy by hand instead of failing silently.
+  const shareStatus = h("span", { class: "share-status", role: "status", "aria-live": "polite" });
+  const manualBox = h("div", { class: "share-manual hidden" });
+  const share = async () => {
     const text = shareText(game, palette());
-    try {
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text });
-      else { await navigator.clipboard.writeText(text); toast("已复制 · Copied"); }
-    } catch { /* cancelled */ }
+    const dlg = document.getElementById("result") as HTMLElement;
+    const outcome = await shareOrCopy(text, browserShareEnv(dlg));
+    shareStatus.textContent = { shared: "", cancelled: "", copied: "已复制 ✓ Copied", manual: "" }[outcome];
+    if (outcome === "manual") {
+      const ta = h("textarea", { readonly: true, rows: text.split("\n").length, "aria-label": "分享文字 Share text" }) as HTMLTextAreaElement;
+      ta.value = text;
+      fill(manualBox, h("p", { class: "muted" }, "无法自动复制，请长按或手动复制： · Couldn't copy automatically; select and copy:"), ta);
+      manualBox.classList.remove("hidden");
+      ta.focus();
+      ta.select();
+    }
   };
 
   const title = won ? `🎉 ${game.guesses.length}/${MAX_GUESSES}` : game.gaveUp ? "已揭晓 · Revealed" : "下次加油 · Next time";
@@ -231,7 +243,9 @@ function openResult() {
     area, warn,
     h("div", { class: "actions" },
       h("button", { onclick: save }, "保存 Save"), saved,
+      shareStatus,
       h("button", { class: "secondary", onclick: share }, "分享 Share")),
+    manualBox,
   );
 }
 

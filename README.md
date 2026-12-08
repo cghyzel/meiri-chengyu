@@ -40,5 +40,7 @@ CC BY-SA 4.0; `chars.json` is derived from Make Me a Hanzi's `dictionary.txt` (L
 
 ## Licence
 
-The code, specs and documentation are under the [MIT License](LICENSE). The generated files in `public/data/` keep
-their sources' licences (see the table above and [NOTICE](NOTICE)).
+The code, specs and documentation are under the [MIT License](LICENSE).
+Third-party data and bundled software keep their own licences: see [NOTICE](NOTICE) for each source, its copyright,
+licence and what was changed, and [LICENSES/](LICENSES/) for the full texts. Each file in `public/data/` also carries
+its own `license` block. The build publishes all of this with the site under `/licenses/`.

@@ -84,3 +84,11 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   readable without JavaScript, in Chinese and English.
 - **R-43** THE SYSTEM SHALL publish `sitemap.xml` and `llms.txt` next to the page.
 - **R-44** THE SYSTEM SHALL not reveal any answer idiom in metadata, static text, `llms.txt` or the preview image.
+
+## Licensing
+- **R-45** THE SYSTEM SHALL ship, in the repository and with the deployed site, the full licence text and a notice
+  (source, copyright, licence, what was changed) for every third-party work it distributes: data and bundled code.
+- **R-46** THE SYSTEM SHALL embed in each data file its own licence, attribution, description of changes and a link
+  to the full notice.
+- **R-47** WHERE third-party content is shown or credited (About section, static page, `llms.txt`), THE SYSTEM SHALL
+  credit its authors, link its licence, and say when it was modified.

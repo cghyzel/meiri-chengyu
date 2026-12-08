@@ -26,10 +26,11 @@
 ## Licences
 
 - Code: MIT License (https://github.com/cghyzel/meiri-chengyu/blob/main/LICENSE)
+- Full third-party notices and licence texts: https://cghyzel.github.io/meiri-chengyu/licenses/
 
 ## Data sources and licences
 
 - Idioms, pinyin, Chinese explanations, examples: chinese-xinhua (MIT)
-- English meanings: CC-CEDICT (CC BY-SA 4.0)
-- Character components and radicals: Make Me a Hanzi dictionary.txt (LGPL-3.0)
+- English meanings: CC-CEDICT, published by MDBG, based on CEDICT (C) 1997, 1998 Paul Andrew Denisowski (CC BY-SA 4.0; adapted, and the adaptation is CC BY-SA 4.0)
+- Character components and radicals: Make Me a Hanzi dictionary.txt by Shaunak Kishore (LGPL-3.0-or-later; modified)
 - Word frequency: jieba dict.txt (MIT)

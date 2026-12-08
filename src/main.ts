@@ -4,7 +4,7 @@ import { availableHints, MAX_GUESSES, newGame, openHint, radicalHint, setHardMod
 import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "./core/journal";
 import { shareText } from "./core/share";
 import { displayedStreak, recordResult, winPercent } from "./core/stats";
-import type { AnswerIdiom, Chars, Dictionary, Game } from "./core/types";
+import type { AnswerIdiom, Chars, DataFile, Dictionary, Game } from "./core/types";
 import { createStore } from "./storage";
 import { $, fill, h } from "./ui/dom";
 import { TILE } from "./ui/labels";
@@ -19,7 +19,8 @@ let today: string;
 async function loadJson<T>(name: string): Promise<T> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/${name}`);
   if (!res.ok) throw new Error(`${name}: ${res.status}`);
-  return res.json() as Promise<T>;
+  const file = (await res.json()) as DataFile<T>; // R-45: data files carry their licence
+  return file.data;
 }
 
 function answerFor(date: string): AnswerIdiom {
@@ -242,10 +243,11 @@ function openSettings() {
     h("p", { class: "muted" }, "确定的字必须保留：绿色的字留在原位，黄色的字必须用上。 Green characters must stay in place; amber ones must be reused."),
     locked ? h("p", { class: "muted" }, "只能在第一次猜之前更改。 Can only be changed before the first guess.") : null,
     h("h3", {}, "关于 · About"),
-    h("p", {}, "成语和例句：chinese-xinhua (MIT) · 英文释义：CC-CEDICT (CC BY-SA 4.0) · 部件：Make Me a Hanzi (LGPL-3.0) · 词频：jieba (MIT)"),
-    h("p", { class: "muted" }, "Idioms & examples: chinese-xinhua (MIT). English: CC-CEDICT (CC BY-SA 4.0). Components: Make Me a Hanzi dictionary.txt (LGPL-3.0). Frequency: jieba (MIT)."),
+    h("p", {}, "成语和例句：chinese-xinhua © 2018 PWXCOO (MIT) · 英文释义：CC-CEDICT，MDBG 发布，基于 CEDICT © 1997–1998 Paul Andrew Denisowski (CC BY-SA 4.0，有改动) · 部件：Make Me a Hanzi (LGPL-3.0，有改动) · 词频：jieba © 2013 Sun Junyi (MIT)"),
+    h("p", { class: "muted" }, "Idioms & examples: chinese-xinhua © 2018 PWXCOO (MIT). English: CC-CEDICT, published by MDBG, based on CEDICT © 1997–1998 Paul Andrew Denisowski (CC BY-SA 4.0, adapted). Components: Make Me a Hanzi (LGPL-3.0, modified). Frequency: jieba © 2013 Sun Junyi (MIT)."),
     h("p", { class: "muted" }, "代码 Code: MIT License · ",
-      h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub")),
+      h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub"), " · ",
+      h("a", { href: `${import.meta.env.BASE_URL}licenses/`, target: "_blank", rel: "noopener" }, "全部许可 All licences")),
   );
 }
 

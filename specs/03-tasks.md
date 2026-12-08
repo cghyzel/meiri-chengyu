@@ -53,3 +53,8 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 2. **Component depth:** two levels may make `shared` too generous (many characters contain 口). Decide after looking
    at real data in T-06.
 3. **Hosting:** GitHub Pages, deployed by a GitHub Actions workflow on push to `main` (T-25).
+
+## Milestone 8 — Licence compliance
+- [x] T-31 `LICENSES/` with GPL-3.0, LGPL-3.0, CC BY-SA 4.0 and third-party MIT texts; full `NOTICE` — R-45 · `tests/licenses.test.ts`
+- [x] T-32 Licence block embedded in each data file; app and tests read `.data` — R-46 · `tests/licenses.test.ts`
+- [x] T-33 Publish `/licenses/` with the site; credits with licence links and "modified" in About and static page — R-45, R-47 · `tests/licenses.test.ts`

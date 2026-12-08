@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { normaliseComponent, isStroke } from "./variants";
 import { weightedShuffle } from "../../src/core/random";
-import type { AnswerIdiom, CharInfo } from "../../src/core/types";
+import type { AnswerIdiom, CharInfo, DataFile } from "../../src/core/types";
 
 const RAW = process.env.RAW_DIR ?? "data/raw";
 const OUT = "public/data";
@@ -119,10 +119,51 @@ for (const w of words)
 
 const answers = weightedShuffle(candidates, (a) => idiomWeight(a.word), SHUFFLE_SEED);
 
+// R-45: every data file carries its own licence and attribution, so a copy of one file on its own is still compliant.
+const NOTICE_URL = "https://cghyzel.github.io/meiri-chengyu/licenses/NOTICE.txt";
+const XINHUA = "chinese-xinhua data/idiom.json, Copyright (c) 2018 PWXCOO, MIT License, https://github.com/pwxcoo/chinese-xinhua";
+
+const wordsFile: DataFile<string[]> = {
+  license: {
+    spdx: "MIT",
+    attribution: [XINHUA],
+    changes: "Four-character entries only, sorted.",
+    notice: NOTICE_URL,
+  },
+  data: words,
+};
+const answersFile: DataFile<AnswerIdiom[]> = {
+  license: {
+    spdx: "CC-BY-SA-4.0",
+    url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    attribution: [
+      "English meanings: CC-CEDICT, published by MDBG (https://www.mdbg.net/chinese/dictionary?page=cc-cedict), based on CEDICT, Copyright (C) 1997, 1998 Paul Andrew Denisowski. Licensed under CC BY-SA 4.0.",
+      `Idioms, pinyin, Chinese explanations, examples: ${XINHUA}.`,
+    ],
+    changes:
+      "Adapted by cghyzel: CC-CEDICT entries reduced to the first three senses with '(idiom)' tags and cross-references removed; xinhua examples have '～' replaced by the idiom; entries ordered by a frequency-weighted shuffle. This adaptation is licensed under CC BY-SA 4.0 and provided as is, without warranties.",
+    notice: NOTICE_URL,
+  },
+  data: answers,
+};
+const charsFile: DataFile<Record<string, CharInfo>> = {
+  license: {
+    spdx: "LGPL-3.0-or-later",
+    url: "https://www.gnu.org/licenses/lgpl-3.0.html",
+    attribution: [
+      "Make Me a Hanzi dictionary.txt by Shaunak Kishore and contributors (https://github.com/skishore/makemeahanzi), derived from Unihan and CJKlib. LGPL-3.0-or-later.",
+    ],
+    changes:
+      "Modified by cghyzel with data/build/build.ts: two-level component expansion, radical and self added, variant forms merged, single strokes and tiny structural pieces removed; other fields dropped. Source form: the unmodified dictionary.txt (URL above) plus the build script at https://github.com/cghyzel/meiri-chengyu/tree/main/data/build.",
+    notice: NOTICE_URL,
+  },
+  data: chars,
+};
+
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, "words.json"), JSON.stringify(words));
-writeFileSync(join(OUT, "answers.json"), JSON.stringify(answers));
-writeFileSync(join(OUT, "chars.json"), JSON.stringify(chars));
+writeFileSync(join(OUT, "words.json"), JSON.stringify(wordsFile));
+writeFileSync(join(OUT, "answers.json"), JSON.stringify(answersFile));
+writeFileSync(join(OUT, "chars.json"), JSON.stringify(charsFile));
 
 const covered = candidates.filter((a) => frequency.has(a.word)).length;
 console.log(`frequency known for ${covered}/${candidates.length} answers; first 10: ${answers.slice(0, 10).map((a) => a.word).join(" ")}`);

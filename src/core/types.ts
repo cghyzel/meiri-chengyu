@@ -40,3 +40,13 @@ export type Dictionary = {
   words: ReadonlySet<string>;
   chars: Chars;
 };
+
+/** R-45: shape of every file in public/data — licence and attribution travel with the data. */
+export type DataLicense = {
+  spdx: string;
+  url?: string;
+  attribution: string[];
+  changes: string;
+  notice: string;
+};
+export type DataFile<T> = { license: DataLicense; data: T };

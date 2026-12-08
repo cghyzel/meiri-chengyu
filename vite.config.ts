@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { licensesPlugin } from "./data/build/licenses-plugin";
 
 // Relative base so the build works at https://<user>.github.io/<repo>/ whatever the repo is called.
 export default defineConfig({
   base: "./",
   plugins: [
+    licensesPlugin(),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg", "icon-192.png", "icon-512.png"],

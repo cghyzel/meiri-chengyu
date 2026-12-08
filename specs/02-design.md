@@ -162,6 +162,24 @@ The UI layer only renders `Game` and calls `src/core`; it holds no game rules.
 - Spoilers (R-44): the answer is only ever in `answers.json`; a test checks that no answer appears in the HTML,
   `llms.txt` or the preview image source.
 
+## Licensing (R-45 – R-47)
+| Distributed item | Licence | Obligations met by |
+|---|---|---|
+| Project code, specs, docs | MIT | `LICENSE` (plain MIT text so GitHub detects it) |
+| `answers.json` (CC-CEDICT meanings + xinhua) | CC BY-SA 4.0 as a whole | NOTICE §1, licence URL, list of changes, ShareAlike statement, embedded `license` block |
+| `chars.json` (Make Me a Hanzi) | LGPL-3.0-or-later | NOTICE §2, LGPL + GPL texts, modification notice, source form = upstream file + `data/build/` |
+| `words.json` (xinhua) | MIT | NOTICE §3 with copyright line, MIT text |
+| Workbox, Vite polyfill, vite-plugin-pwa (in `dist/`) | MIT | NOTICE §5, MIT texts |
+| jieba frequencies | MIT | only used for ordering; credited as a courtesy |
+
+- `NOTICE` (root) is the single source for third-party notices; `LICENSES/` holds full texts.
+- `data/build/licenses-plugin.ts` copies `LICENSE`, `NOTICE` and `LICENSES/*` into `dist/licenses/` and writes an
+  index page, so the site can never be deployed without them.
+- Each `public/data/*.json` file is `{ "license": { spdx, url?, attribution[], changes, notice }, "data": … }`; the
+  app reads `.data`.
+- Known residual risk: chinese-xinhua's explanations and examples appear to be taken from published dictionaries;
+  its MIT licence may not cover them. Acceptable for a free learning game; replace the examples if that changes.
+
 ## Share text (R-32)
 ```
 每日成语 #12 4/6 *H 💡

@@ -128,10 +128,7 @@ ul.history { list-style: none; padding: 0; margin: 0; }
   .top nav button { width: 32px; height: 34px; font-size: 1rem; }
 }
 
-/* intro in How to play, footer, About page (R-42, R-60, R-63, R-64) */
-.intro p { margin: 0 0 6px; }
-.intro p.muted { font-size: .9rem; }
-.sep { border: none; border-top: 1px solid var(--line); margin: 10px 0; }
+/* footer and About page (R-60, R-64) */
 .site-footer { margin: 28px 0 20px; padding-top: 12px; border-top: 1px solid var(--line); }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
 .site-footer a, .site-footer .link-btn { color: var(--muted); font-size: .85rem; text-decoration: none; padding: 4px 10px; }
@@ -144,7 +141,6 @@ ul.history { list-style: none; padding: 0; margin: 0; }
 .about .link { display: inline-block; color: #fff; text-decoration: none; border-radius: 8px; }
 .top .home { color: inherit; text-decoration: none; }
 .nav-link { color: var(--seal); font-weight: 600; text-decoration: none; white-space: nowrap; }
-.small { font-size: .85rem; }
 
 /* tutorial (R-61) */
 .tut-board { display: grid; gap: 6px; justify-content: center; margin: 6px 0 10px; }

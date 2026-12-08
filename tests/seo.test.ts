@@ -49,8 +49,7 @@ describe("discoverability", () => {
   });
 
   it("R-42: static bilingual description is readable without JavaScript", () => {
-    expect(visibleText).toMatch(/共同部件/);
-    expect(visibleText).toMatch(/shares a component/);
+    expect(html).toContain('href="about.html"');
     expect(aboutText).toContain("每日成语是什么");
     expect(aboutText).toContain("What is 每日成语");
     expect(aboutText).toMatch(/shares a component/);
@@ -69,13 +68,10 @@ describe("discoverability", () => {
     expect(readFileSync("vite.config.ts", "utf8")).toMatch(/navigateFallbackDenylist:.*about/);
   });
 
-  it("R-63: the static introduction sits in the How to play dialog and opens above the tutorial", () => {
-    const help = /<dialog id="help">([\s\S]*?)<\/dialog>/.exec(html)?.[1] ?? "";
-    expect(help).toMatch(/<section id="intro"/);
-    expect(help).toMatch(/HSK 5\+/);
-    expect(help).toMatch(/shares a component/);
+  it("R-61: How to play holds only the tutorial", () => {
+    expect(html).toContain('<dialog id="help"><div class="dialog-body"></div></dialog>');
     const main = readFileSync("src/main.ts", "utf8");
-    expect(main).toMatch(/dialogShell\("help", [^,]+, intro,[^\n]*view\.el/);
+    expect(main).toMatch(/dialogShell\("help", "[^"]+", view\.el\);/);
   });
 
   it("R-64: the game page ends with a footer of links and no other text", () => {

@@ -8,6 +8,8 @@ const head = html.slice(0, html.indexOf("</head>"));
 const llms = readFileSync("public/llms.txt", "utf8");
 const sitemap = readFileSync("public/sitemap.xml", "utf8");
 const ogSvg = readFileSync("data/build/og-image.svg", "utf8");
+const about = readFileSync("about.html", "utf8");
+const aboutText = about.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
 
 const meta = (attr: "name" | "property", key: string) =>
   new RegExp(`<meta ${attr}="${key}" content="([^"]+)"`).exec(head)?.[1];
@@ -47,11 +49,24 @@ describe("discoverability", () => {
   });
 
   it("R-42: static bilingual description is readable without JavaScript", () => {
-    expect(html).toMatch(/<article id="about"/);
-    expect(visibleText).toContain("每日成语是什么");
-    expect(visibleText).toContain("What is 每日成语");
+    expect(visibleText).toMatch(/共同部件/);
     expect(visibleText).toMatch(/shares a component/);
-    expect(visibleText).toMatch(/CC-CEDICT/);
+    expect(aboutText).toContain("每日成语是什么");
+    expect(aboutText).toContain("What is 每日成语");
+    expect(aboutText).toMatch(/shares a component/);
+    expect(aboutText).toMatch(/CC-CEDICT/);
+  });
+
+  it("R-60: features, sources and licences live on the About page, linked from the game page", () => {
+    expect(visibleText).not.toMatch(/CC-CEDICT|Data sources|Features/);
+    expect(html).toContain('href="about.html"');
+    expect(aboutText).toMatch(/Features/);
+    expect(aboutText).toMatch(/Data sources/);
+    expect(about).toContain('href="licenses/"');
+    expect(about).toContain(`<link rel="canonical" href="${SITE}about.html" />`);
+    expect(sitemap).toContain(`<loc>${SITE}about.html</loc>`);
+    expect(readFileSync("vite.config.ts", "utf8")).toMatch(/about\.html/);
+    expect(readFileSync("vite.config.ts", "utf8")).toMatch(/navigateFallbackDenylist:.*about/);
   });
 
   it("R-43: sitemap and llms.txt point at the site", () => {
@@ -62,7 +77,7 @@ describe("discoverability", () => {
   });
 
   it("R-44: no answer idiom appears in the page, llms.txt or the preview image", () => {
-    const sources = [html, llms, ogSvg].join("\n");
+    const sources = [html, about, llms, ogSvg].join("\n");
     const leaked = answers.map((a) => a.word).filter((w) => sources.includes(w));
     expect(leaked).toEqual([]);
   });

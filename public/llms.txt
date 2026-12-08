@@ -28,6 +28,7 @@
 
 - Code: MIT License (https://github.com/cghyzel/meiri-chengyu/blob/main/LICENSE)
 - Full third-party notices and licence texts: https://cghyzel.github.io/meiri-chengyu/licenses/
+- About page (rules with a worked example, features, sources): https://cghyzel.github.io/meiri-chengyu/about.html
 
 ## Data sources and licences
 

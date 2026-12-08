@@ -11,7 +11,7 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-33 | Share button copies the emoji grid and shows "已复制"; system share sheet on touch devices not yet tried on a phone | pass (desktop) |
 | R-36 | Service worker active; app shell + words/chars/answers JSON in the cache | pass (install on phone still to try) |
 | R-37 | Board, input and result dialog fit a 375 px wide viewport | pass |
-| R-38 | Settings dialog lists sources and licences | pass |
+| R-38 | About page (linked from Settings and the game page) lists sources and licences | pass |
 
 ### History (2026-12-08, dev server with `?today=2026-12-12`, 375 px viewport)
 
@@ -32,3 +32,10 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-57 | Settings toggle switches board and help legend to orange / sky blue (dark text) / purple / grey; off restores default | pass |
 | R-58 | My-history grid shows 🟪 for a shared tile while the mode is on | pass |
 | R-59 | Setting survives a reload and applies before the board is drawn; can be changed mid-game | pass |
+
+### About page and tutorial (2026-12-08, production preview, 375 px viewport)
+
+| Req | Check | Result |
+|---|---|---|
+| R-60 | Game page shows only the board and a short intro with links; About page has rules, features, sources, licences; Settings links to it; the service worker serves about.html, not the game shell | pass |
+| R-61 | Tutorial opens on first visit and from "?"; arrow keys and buttons step through; the focused tile is highlighted and the rest dimmed; "开始 Start" closes it and focuses the guess box | pass |

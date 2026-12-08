@@ -80,8 +80,9 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-40** THE SYSTEM SHALL give the page a descriptive title, meta description, canonical URL, and Open Graph / Twitter
   card tags with absolute URLs and a 1200×630 preview image.
 - **R-41** THE SYSTEM SHALL describe itself with schema.org JSON-LD (`WebApplication`, free, educational, languages).
-- **R-42** THE SYSTEM SHALL include a static description of the game, its feedback rules and data sources in the HTML,
-  readable without JavaScript, in Chinese and English.
+- **R-42** THE SYSTEM SHALL include a static description of the game, its feedback rules and data sources in HTML,
+  readable without JavaScript, in Chinese and English: a short introduction on the game page and the full text on the
+  About page.
 - **R-43** THE SYSTEM SHALL publish `sitemap.xml` and `llms.txt` next to the page.
 - **R-44** THE SYSTEM SHALL not reveal any answer idiom in metadata, static text, `llms.txt` or the preview image.
 
@@ -120,3 +121,12 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   ⬜ absent) in the share text and history grids.
 - **R-59** THE SYSTEM SHALL save the colour-blind setting, apply it before the board is drawn, and let the player change
   it at any time; settings saved before this change load with it off.
+
+## Page structure and tutorial
+- **R-60** THE SYSTEM SHALL keep the features, data sources and licences on a separate About page (`about.html`),
+  linked from the game page and from Settings, instead of below the board.
+- **R-61** THE SYSTEM SHALL teach the feedback as a step-by-step tutorial: one worked example guess, one tile state per
+  step with that tile highlighted, back and next controls (buttons and arrow keys), shown on the first visit and from
+  the "?" button.
+- **R-62** THE SYSTEM SHALL compute the tutorial's tiles with the real scoring rules, and its example answer SHALL
+  never be a daily answer (nor its example guess, R-44).

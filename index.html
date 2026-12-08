@@ -84,52 +84,16 @@
       <button id="show-result" class="link hidden" type="button">查看结果 · See result</button>
     </main>
 
-    <!-- R-42: static description, readable without JavaScript (search engines, AI crawlers, screen readers) -->
-    <article id="about" class="about">
-      <h2>每日成语是什么？</h2>
-      <p>每天一个四字成语，六次机会。每次输入一个真实的成语，用你自己的中文输入法。反馈不只看字，也看部件：如果你猜的字和答案在同一位置的字有共同部件（比如「清」和「晴」都有「青」），格子会变成蓝色。结束后，用这个成语写一个自己的句子，保存在句子日记里。</p>
-
-      <h2 lang="en">What is 每日成语?</h2>
-      <p lang="en">A free daily game for advanced learners (HSK 5+) of written Simplified Chinese. Each day there is one
-        four-character idiom (成语, chengyu) to guess in six tries. Every guess must be a real idiom, typed with your own
-        Chinese input method.</p>
-
-      <h3 lang="en">How the feedback works</h3>
-      <ul lang="en">
-        <li><b>Green</b>: right character, right position.</li>
-        <li><b>Amber</b>: the character is in the idiom, in another position.</li>
-        <li><b>Blue</b>: a different character that shares a component (部件) with the answer's character in that
-          position, e.g. 清 and 晴 share 青. This trains how characters are built and written.</li>
-        <li><b>Grey</b>: none of the above.</li>
-      </ul>
-      <p lang="en">A colour-blind mode in Settings uses orange, sky blue, purple and grey instead (色盲模式).</p>
-
-      <h3 lang="en">Features</h3>
-      <ul lang="en">
-        <li>Same puzzle for everyone each day; new idiom at midnight Beijing time. Common idioms tend to come first.</li>
-        <li>Hints: the English meaning after guess 3, a radical (部首) after guess 5.</li>
-        <li>After each game: pinyin, English and Chinese meaning, a classical or modern example sentence, and a box to write your own sentence.</li>
-        <li>Streaks, statistics, a spoiler-free share grid, and a hard mode.</li>
-        <li>History: the classical origin (出处) of each idiom after you play, an archive of every past puzzle you can
-          still play, and a log of your own games and sentences.</li>
-        <li>Works offline and installs to your phone's home screen. No account, no tracking; everything stays in your browser.</li>
-      </ul>
-
-      <h3 lang="en">Data sources</h3>
-      <ul lang="en">
-        <li>Idioms, pinyin and examples: <a href="https://github.com/pwxcoo/chinese-xinhua">chinese-xinhua</a>
-          © 2018 PWXCOO, MIT License.</li>
-        <li>English meanings: <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>, published by
-          MDBG, based on CEDICT © 1997, 1998 Paul Andrew Denisowski, licensed under
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Adapted (senses shortened); the
-          adapted meanings are shared under the same licence.</li>
-        <li>Character components: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> by Shaunak
-          Kishore and contributors, <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0</a>, modified.</li>
-        <li>Word frequency for ordering: <a href="https://github.com/fxsjy/jieba">jieba</a> © 2013 Sun Junyi, MIT License.</li>
-        <li>Source code: <a href="https://github.com/cghyzel/meiri-chengyu">github.com/cghyzel/meiri-chengyu</a>, MIT License.</li>
-      </ul>
-      <p lang="en">Full notices, what was changed, and all licence texts: <a href="licenses/">licences</a>.</p>
-    </article>
+    <!-- R-42: short static introduction; the full description, sources and licences are on about.html (R-60) -->
+    <footer id="intro" class="intro">
+      <p>每天一个四字成语，六次机会。反馈不只看字，也看部件：猜的字和答案的字有共同部件（如「清」和「晴」都有「青」）时也会提示。</p>
+      <p lang="en">A free daily game for advanced learners (HSK 5+) of written Simplified Chinese: guess the day's
+        four-character idiom (成语) in six tries. Feedback shows when a character shares a component with the answer's.</p>
+      <p class="intro-links">
+        <button type="button" class="link-btn" data-open="help">玩法 · How to play</button> ·
+        <a href="about.html">关于、数据来源与许可 · About, sources &amp; licences</a>
+      </p>
+    </footer>
 
     <dialog id="result"><div class="dialog-body"></div></dialog>
     <dialog id="history"><div class="dialog-body"></div></dialog>

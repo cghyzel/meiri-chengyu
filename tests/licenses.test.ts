@@ -5,7 +5,7 @@ import { loadFile } from "./fixtures";
 
 const read = (p: string) => readFileSync(p, "utf8");
 const notice = read("NOTICE");
-const html = read("index.html");
+const html = read("about.html");
 const main = read("src/main.ts");
 const llms = read("public/llms.txt");
 
@@ -70,16 +70,14 @@ describe("licensing", () => {
     expect(loadFile("answers.json").license.attribution.join(" ")).toMatch(/MDBG.*Denisowski/);
   });
 
-  it("R-47: page, About dialog and llms.txt credit authors, link licences and say modified", () => {
+  it("R-47: About page and llms.txt credit authors, link licences and say modified", () => {
     expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/4.0/"');
     expect(html).toContain('href="https://www.gnu.org/licenses/lgpl-3.0.html"');
     expect(html).toMatch(/Paul Andrew Denisowski/);
     expect(html).toMatch(/Adapted/);
     expect(html).toMatch(/modified/);
     expect(html).toContain('href="licenses/"');
-    expect(main).toMatch(/Denisowski/);
-    expect(main).toMatch(/licenses\//);
-    expect(main).toMatch(/有改动/);
+    expect(main).toContain('href: "about.html"');
     expect(llms).toContain("/licenses/");
     expect(llms).toMatch(/Denisowski/);
   });

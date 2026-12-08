@@ -221,3 +221,13 @@ grey: minimum ΔE protan 39, deutan 29, tritan 20. `tests/palette.test.ts` runs 
 The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html data-palette="cb">` at boot and on change;
 `style.css` overrides `--exact/--elsewhere/--shared/--absent` and `--on-*` text colours under that attribute.
 `shareText`, `emojiGrid` and `historyRows` take the palette id and use its emoji.
+
+## About page and tutorial (R-60 – R-62)
+- `about.html` is a second Vite entry (`build.rollupOptions.input`), with `src/about.ts` (styles + palette). It holds
+  the full bilingual description, a static worked example of the feedback, features, data sources and the licences
+  link. `index.html` keeps the game and a two-paragraph introduction with links to the tutorial and the About page.
+  Settings links to the About page instead of repeating the credits.
+- `src/ui/tutorial.ts`: `TUTORIAL` = example answer 一片冰心, guess 一门心思 (neither in `answers.json`, so
+  R-44 holds), and steps (goal → 一 exact → 心 elsewhere → 思 shared via 心 → 门 absent → solved, hints and journal). Each step names the tiles
+  to highlight; the rest are dimmed. `tutorialView(onDone)` renders the stepper with dots, ← / → keys, "开始 Start" on
+  the last step. Tile states are stored in the module and checked against `score()` in `tests/tutorial.test.ts`.

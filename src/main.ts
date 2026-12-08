@@ -9,16 +9,15 @@ import { displayedStreak, recordResult, winPercent } from "./core/stats";
 import type { AnswerIdiom, Chars, DataFile, Dictionary, Game } from "./core/types";
 import { createStore } from "./storage";
 import { $, fill, h } from "./ui/dom";
+import { setPalette } from "./ui/palette-dom";
 import { TILE } from "./ui/labels";
+import { tutorialView } from "./ui/tutorial";
 
 const store = createStore(localStorage);
 
 // R-57, R-59: colour-blind palette, applied before anything is drawn.
 const palette = (): PaletteId => (store.loadSettings().colorBlind ? "cb" : "default");
-const applyPalette = () => {
-  if (palette() === "cb") document.documentElement.dataset.palette = "cb";
-  else delete document.documentElement.dataset.palette;
-};
+const applyPalette = () => setPalette(palette());
 applyPalette();
 let dict: Dictionary;
 let answers: AnswerIdiom[];
@@ -361,28 +360,17 @@ function openSettings() {
     h("label", { class: "switch" }, cb, " 色盲模式 Colour-blind mode"),
     h("p", { class: "muted" }, "换用橙、天蓝、紫、灰，红绿色盲和蓝黄色盲都容易分辨，分享的表情也随之改变。 Uses orange, sky blue, purple and grey, which stay distinct for red-green and blue-yellow colour blindness; shared emoji change to match."),
     h("h3", {}, "关于 · About"),
-    h("p", {}, "成语和例句：chinese-xinhua © 2018 PWXCOO (MIT) · 英文释义：CC-CEDICT，MDBG 发布，基于 CEDICT © 1997–1998 Paul Andrew Denisowski (CC BY-SA 4.0，有改动) · 部件：Make Me a Hanzi (LGPL-3.0，有改动) · 词频：jieba © 2013 Sun Junyi (MIT)"),
-    h("p", { class: "muted" }, "Idioms & examples: chinese-xinhua © 2018 PWXCOO (MIT). English: CC-CEDICT, published by MDBG, based on CEDICT © 1997–1998 Paul Andrew Denisowski (CC BY-SA 4.0, adapted). Components: Make Me a Hanzi (LGPL-3.0, modified). Frequency: jieba © 2013 Sun Junyi (MIT)."),
-    h("p", { class: "muted" }, "代码 Code: MIT License · ",
-      h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub"), " · ",
-      h("a", { href: `${import.meta.env.BASE_URL}licenses/`, target: "_blank", rel: "noopener" }, "全部许可 All licences")),
+    h("p", {}, h("a", { href: "about.html" }, "玩法例子、功能、数据来源与许可 · Rules, features, sources & licences"), " · ",
+      h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub")),
   );
 }
 
-function openHelp() {
-  const demo = (ch: string, state: keyof typeof TILE) =>
-    h("span", { class: `tile mini ${state}` }, h("span", { class: "ch" }, ch));
-  dialogShell("help", "玩法 · How to play",
-    h("p", {}, `每天一个四字成语，${MAX_GUESSES}次机会。每次输入一个真实的成语。`),
-    h("p", { class: "muted" }, `Guess today's 4-character idiom in ${MAX_GUESSES} tries. Each guess must be a real idiom.`),
-    h("ul", { class: "legend" },
-      h("li", {}, demo("一", "exact"), " 字对，位置对 · right character, right place"),
-      h("li", {}, demo("意", "elsewhere"), " 字对，位置不对 · in the idiom, another place"),
-      h("li", {}, demo("清", "shared"), " 和这个位置的字有共同部件（如 清/晴 → 青） · shares a component with the character here"),
-      h("li", {}, demo("风", "absent"), " 都不是 · none of the above")),
-    h("p", {}, "第3次后可看英文释义，第5次后可看一个部首。结束后用这个成语写一个句子。"),
-    h("p", { class: "muted" }, "Hints unlock after guesses 3 and 5. Afterwards, write your own sentence with the idiom."),
-  );
+function openHelp() { // R-61
+  const dlg = document.getElementById("help") as HTMLDialogElement;
+  const view = tutorialView(() => { dlg.close(); ($("#guess-input") as HTMLInputElement).focus(); });
+  dialogShell("help", "玩法 · How to play", view.el,
+    h("p", { class: "muted small" }, h("a", { href: "about.html" }, "更多：功能、数据来源与许可 · More: features, sources & licences")));
+  dlg.onkeydown = view.onKey;
 }
 
 // ---------------------------------------------------------------- boot

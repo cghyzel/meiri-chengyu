@@ -72,3 +72,8 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-41 Palette-aware emoji in share text and history — R-58 · `tests/palette.test.ts`
 - [x] T-42 `colorBlind` setting, settings toggle, applied at boot — R-59 · `tests/storage.test.ts`
 - [x] T-43 Browser check and deploy
+
+## Milestone 11 — About page and tutorial
+- [x] T-44 `about.html` with features, sources, licences; short intro on the game page — R-42, R-60 · `tests/seo.test.ts`, `tests/licenses.test.ts`
+- [x] T-45 Step-by-step feedback tutorial in the help dialog — R-61, R-62 · `tests/tutorial.test.ts`
+- [x] T-46 Browser check and deploy

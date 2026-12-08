@@ -23,6 +23,10 @@
 - [Requirements](https://github.com/cghyzel/meiri-chengyu/blob/main/specs/01-requirements.md): numbered requirements R-01…
 - [Design](https://github.com/cghyzel/meiri-chengyu/blob/main/specs/02-design.md): data, scoring algorithm, daily selection, storage, UI
 
+## Licences
+
+- Code: MIT License (https://github.com/cghyzel/meiri-chengyu/blob/main/LICENSE)
+
 ## Data sources and licences
 
 - Idioms, pinyin, Chinese explanations, examples: chinese-xinhua (MIT)

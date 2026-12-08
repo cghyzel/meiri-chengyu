@@ -37,3 +37,8 @@ The generated files in `public/data/` are committed. To rebuild them, put the fo
 
 `public/data/answers.json` contains English definitions derived from CC-CEDICT and is therefore shared under
 CC BY-SA 4.0; `chars.json` is derived from Make Me a Hanzi's `dictionary.txt` (LGPL-3.0).
+
+## Licence
+
+The code, specs and documentation are under the [MIT License](LICENSE). The generated files in `public/data/` keep
+their sources' licences (see the table above and [LICENSE](LICENSE)).

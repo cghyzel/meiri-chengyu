@@ -244,6 +244,8 @@ function openSettings() {
     h("h3", {}, "关于 · About"),
     h("p", {}, "成语和例句：chinese-xinhua (MIT) · 英文释义：CC-CEDICT (CC BY-SA 4.0) · 部件：Make Me a Hanzi (LGPL-3.0) · 词频：jieba (MIT)"),
     h("p", { class: "muted" }, "Idioms & examples: chinese-xinhua (MIT). English: CC-CEDICT (CC BY-SA 4.0). Components: Make Me a Hanzi dictionary.txt (LGPL-3.0). Frequency: jieba (MIT)."),
+    h("p", { class: "muted" }, "代码 Code: MIT License · ",
+      h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub")),
   );
 }
 

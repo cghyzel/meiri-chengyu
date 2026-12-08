@@ -24,7 +24,7 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-13 `src/core/share.ts`: share text — R-21, R-32 · `tests/share.test.ts`
 
 ## Milestone 4 — UI
-- [x] T-14 Board + tiles with colour, symbol and aria-label — R-17, R-37
+- [x] T-14 Board + tiles with colour and aria-label (symbols removed 2026-12-08) — R-17, R-37
 - [x] T-15 IME-safe input, rejection toasts — R-10 (Playwright: Enter during composition doesn't submit)
 - [x] T-16 Hints panel — R-19 – R-21
 - [x] T-17 Result dialog: answer details, shared components, share button — R-18, R-24, R-32, R-33

@@ -46,11 +46,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .tile.elsewhere { background: var(--elsewhere); }
 .tile.shared { background: var(--shared); }
 .tile.absent { background: var(--absent); }
-.tile .sym { position: absolute; top: 3px; right: 5px; font: 700 .8rem system-ui, sans-serif; opacity: .95; }
 .row .tile:nth-child(2) { animation-delay: .08s; } .row .tile:nth-child(3) { animation-delay: .16s; } .row .tile:nth-child(4) { animation-delay: .24s; }
 @keyframes flip { from { transform: rotateX(90deg); } to { transform: none; } }
 .tile.mini { display: inline-grid; width: 34px; font-size: 1.3rem; vertical-align: middle; animation: none; }
-.tile.mini .sym { font-size: .55rem; top: 1px; right: 2px; }
 .shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 

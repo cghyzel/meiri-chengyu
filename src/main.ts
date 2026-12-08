@@ -88,8 +88,7 @@ function renderBoard() {
           const state = g?.tiles[i];
           const label = state ? `${ch}，${TILE[state].zh} · ${TILE[state].en}` : "空 empty";
           return h("div", { class: `tile ${state ?? "empty"}`, role: "gridcell", "aria-label": label },
-            h("span", { class: "ch" }, ch),
-            state && TILE[state].symbol ? h("span", { class: "sym", "aria-hidden": "true" }, TILE[state].symbol) : null);
+            h("span", { class: "ch" }, ch));
         })),
     );
   }
@@ -356,7 +355,7 @@ function openSettings() {
 
 function openHelp() {
   const demo = (ch: string, state: keyof typeof TILE) =>
-    h("span", { class: `tile mini ${state}` }, h("span", { class: "ch" }, ch), h("span", { class: "sym" }, TILE[state].symbol));
+    h("span", { class: `tile mini ${state}` }, h("span", { class: "ch" }, ch));
   dialogShell("help", "玩法 · How to play",
     h("p", {}, `每天一个四字成语，${MAX_GUESSES}次机会。每次输入一个真实的成语。`),
     h("p", { class: "muted" }, `Guess today's 4-character idiom in ${MAX_GUESSES} tries. Each guess must be a real idiom.`),

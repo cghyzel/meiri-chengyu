@@ -34,8 +34,8 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   meaningful component with the answer character in the same position.
 - **R-15** THE SYSTEM SHALL not treat single-stroke components (一 丨 丿 丶 乙 亅 乚 𠃌) as meaningful components.
 - **R-16** THE SYSTEM SHALL mark every other character `absent`.
-- **R-17** THE SYSTEM SHALL show each feedback state with both a colour and a non-colour cue (symbol or pattern), and
-  give each tile an accessible label stating the character and its state.
+- **R-17** THE SYSTEM SHALL show each feedback state as a distinct tile colour (no symbols on the tiles), and give each
+  tile an accessible label stating the character and its state.
 - **R-18** WHEN a tile is `shared`, THE SYSTEM SHALL let the player see which component(s) are shared, after the puzzle ends.
 
 ## Hints

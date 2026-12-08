@@ -135,8 +135,10 @@ load, if `lastWonDate` is older than yesterday, the displayed streak is 0.
 Single page, mobile first (R-37), max width 480 px.
 
 1. **Header:** title, puzzle #, buttons: hints, stats, journal, settings (hard mode), about.
-2. **Board:** 6 rows × 4 tiles. Tile states: exact = green + ✓, elsewhere = amber + ↔, shared = blue + ◐,
+2. **Board:** 6 rows × 4 tiles. Tile states by colour only (decision 2026-12-08: no symbols on tiles): exact = green, elsewhere = amber, shared = blue,
    absent = grey (R-17). `aria-label="清, 共享部件"` etc.
+   Known trade-off: without symbols, green and amber can be hard to tell apart with red-green colour blindness; screen
+   readers still get the state from the aria-label.
 3. **Input:** one `<input lang="zh-CN">` + submit button. Enter submits only when `!event.isComposing`
    (R-10). Rejections show as a toast under the input.
 4. **Hints panel:** locked/unlocked buttons for meaning and radical (R-19 – R-21).

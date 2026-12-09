@@ -169,3 +169,35 @@ ul.history { list-style: none; padding: 0; margin: 0; }
 .actions.more { justify-content: center; border-top: 1px solid var(--line, rgba(127,127,127,.25)); margin-top: 14px; padding-top: 12px; }
 .actions.more .secondary { margin-left: 0; }
 .endless-stats { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); }
+
+/* Known components panel (R-73 – R-75) */
+.play { width: min(100%, 340px); margin: 0 auto; }
+.play .board, .play .guess-form { width: 100%; }
+.parts { margin: 14px 0 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.parts h2 { margin: 0 0 6px; font: 600 .95rem system-ui, sans-serif; }
+.parts h2 .muted { font-weight: 400; font-size: .8rem; }
+.parts-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.parts-row, .parts-elsewhere { display: flex; align-items: center; gap: 8px; min-height: 30px; margin: 0; }
+.parts-elsewhere { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.parts-pos { flex: 0 0 4em; font-size: .8rem; color: var(--muted); }
+.parts-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.part { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 4px; border-radius: 6px;
+  font-family: var(--kai); font-size: 1.2rem; border: 2px solid var(--shared); color: var(--ink); }
+.part.found { background: var(--shared); color: #fff; }
+.part.start { border-style: dashed; background: transparent; }
+.part.solved { background: var(--exact); border-color: var(--exact); color: #fff; }
+.part.elsewhere-ch { background: var(--elsewhere); border-color: var(--elsewhere); color: var(--on-elsewhere, #fff); }
+.parts-key { list-style: none; margin: 8px 0 0; padding: 0; font-size: .75rem; display: flex; gap: 4px 12px; flex-wrap: wrap; }
+.parts-key li { display: flex; align-items: center; gap: 4px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 2px solid var(--shared); }
+.swatch.found { background: var(--shared); }
+.swatch.start { border-style: dashed; }
+/* Wide screens: the panel sits to the right of the board and guess box. */
+@media (min-width: 720px) {
+  body { max-width: 600px; }
+  .play { width: auto; display: grid; grid-template-columns: 340px 190px; grid-template-areas: "board parts" "form parts";
+    column-gap: 20px; justify-content: center; align-items: start; }
+  .play .board { grid-area: board; }
+  .play .guess-form { grid-area: form; }
+  .play .parts { grid-area: parts; margin-top: 18px; }
+}

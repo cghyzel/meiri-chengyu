@@ -3,6 +3,7 @@ import { answerIndex, beijingDate, puzzleNumber } from "./core/daily";
 import { finishEndless, newEndlessGame, pickEndless } from "./core/endless";
 import { availableHints, canGiveUp, giveUp, isArchive, isEndless, MAX_GUESSES, newGame, openHint, radicalHint, setHardMode, submit } from "./core/game";
 import type { PaletteId } from "./core/palette";
+import { displayPart, knownParts } from "./core/parts";
 import { archiveList, historyRows, isFinished, modeFor } from "./core/history";
 import { containsIdiom, deleteEntry, upsertEntry, type JournalEntry } from "./core/journal";
 import { resultText, shareText } from "./core/share";
@@ -115,6 +116,7 @@ function render() {
   if (endless) $("#archive-label").textContent = `∞ 无尽 #${game.puzzleNo} · 连对 ${store.loadEndless().stats.currentRun} run`;
   else if (away) $("#archive-label").textContent = `往期 #${game.puzzleNo} · ${game.date}`;
   renderBoard();
+  renderParts();
   renderHints();
   const over = game.status !== "playing";
   ($("#guess-input") as HTMLInputElement).disabled = over;
@@ -139,6 +141,30 @@ function renderBoard() {
     );
   }
   fill($("#board"), ...rows);
+}
+
+/** R-73 – R-75: what the player knows about each answer character so far. */
+function renderParts() {
+  const k = knownParts(game, dict.chars);
+  const rows = k.positions.map((p, i) =>
+    h("li", { class: "parts-row" },
+      h("span", { class: "parts-pos" }, `第${i + 1}字`),
+      p.solved
+        ? h("span", { class: "part solved", "aria-label": `${p.solved}，位置正确 · right place` }, p.solved)
+        : p.parts.length
+          ? h("span", { class: "parts-list" }, ...p.parts.map((x) =>
+              h("span", { class: `part ${x.start ? "start" : "found"}`, "aria-label": `${displayPart(x.part)}，${x.start ? "开局提示 · starting hint" : "猜出 · found"}` }, displayPart(x.part))))
+          : h("span", { class: "muted" }, "？")));
+  fill($("#parts"),
+    h("h2", {}, "已知部件 ", h("span", { class: "muted" }, "Known 部件")),
+    h("ol", { class: "parts-rows" }, ...rows),
+    k.elsewhere.length
+      ? h("p", { class: "parts-elsewhere" }, h("span", { class: "parts-pos" }, "位置未定"),
+          ...k.elsewhere.map((ch) => h("span", { class: "part elsewhere-ch", "aria-label": `${ch}，在其他位置 · in another position` }, ch)))
+      : null,
+    h("ul", { class: "parts-key muted", "aria-hidden": "true" },
+      h("li", {}, h("span", { class: "swatch start" }), "开局提示 starting hint"),
+      h("li", {}, h("span", { class: "swatch found" }), "猜出 found")));
 }
 
 function renderHints() {
@@ -221,7 +247,7 @@ function sharedNotes(): HTMLElement | null {
   for (const g of game.guesses)
     [...g.word].forEach((ch, i) => {
       if (g.tiles[i] === "shared")
-        items.push(h("li", {}, `${ch} ↔ ${answer[i]}：`, h("b", {}, g.shared[i].join("、"))));
+        items.push(h("li", {}, `${ch} ↔ ${answer[i]}：`, h("b", {}, g.shared[i].map(displayPart).join("、"))));
     });
   return items.length ? h("div", {}, h("h3", {}, "共享部件 · Shared components"), h("ul", { class: "shared" }, ...items)) : null;
 }

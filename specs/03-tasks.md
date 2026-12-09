@@ -90,3 +90,8 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-53 Share text marker — R-71 · `tests/endless.test.ts`
 - [x] T-54 Endless UI: header entry, mode bar, next idiom, stats block, rollover — R-66, R-72
 - [x] T-55 Browser check and deploy
+
+## Milestone 14 — Known components panel
+- [x] T-56 Starting hints and known-parts derivation — R-73 – R-76 · `tests/parts.test.ts`
+- [x] T-57 Panel UI beside / below the board; R-18 shown during the game — R-18, R-73, R-74
+- [x] T-58 Browser check at 375 px and desktop, deploy

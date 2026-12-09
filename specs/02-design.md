@@ -253,6 +253,21 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
   When the game ends: result dialog with "下一题 Next idiom"; the daily result dialog offers "无尽模式 Endless mode".
   Stats dialog: a second block for endless. A Beijing-day rollover updates `today` but keeps the endless game on screen.
 
+## Known components panel (R-73 – R-76) — `src/core/parts.ts`
+- **Why (2026-12-09):** players found the game too hard. Chinese has thousands of characters and hundreds of
+  components, against 26 letters, so a guess rarely lands. Component feedback stays the core of the game; the panel
+  only collects what the player has already learned, plus a small head start.
+- `startingHints(answer, chars, n = 2)`: candidates are each answer character's components other than the character
+  itself. Seeded by an FNV-1a hash of the answer (mulberry32), pick a position with candidates, then one of its
+  components; the second hint comes from another position when one has candidates. 11 of 4,051 answers have no
+  candidate (all characters are atomic, e.g. 一, 心, 片) and get none; 80 have candidates in one position only.
+- `knownParts(game, chars)` → `{ positions: [{ solved?: char, parts: [{ part, start }] }] × 4, elsewhere: char[] }`.
+  Shared components come from `Guess.shared` (already computed when scoring), de-duplicated, starting hints first.
+  Nothing is stored: the panel is derived from the game, so old saves show it too.
+- Layout: board, guess box and panel share a `.play` grid. At ≥ 720 px the panel is a 180 px column to the right of
+  the board; below that it is a strip under the guess box.
+- Starting hints are not `Hint`s: `hintsOpened` and the share text are unchanged (R-76).
+
 ## Hosting decision (2026-12-08): stay on `cghyzel.github.io`
 - Decided to keep every game on GitHub Pages under `https://cghyzel.github.io/<game>/`, with no custom domain.
 - **Why:** the games are mainly a portfolio piece, so a free github.io address fits. Also, a player's progress lives in browser storage, which belongs to one origin (`https://cghyzel.github.io`).

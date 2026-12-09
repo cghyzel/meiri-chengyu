@@ -36,7 +36,8 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-16** THE SYSTEM SHALL mark every other character `absent`.
 - **R-17** THE SYSTEM SHALL show each feedback state as a distinct tile colour (no symbols on the tiles), and give each
   tile an accessible label stating the character and its state.
-- **R-18** WHEN a tile is `shared`, THE SYSTEM SHALL let the player see which component(s) are shared, after the puzzle ends.
+- **R-18** WHEN a tile is `shared`, THE SYSTEM SHALL let the player see which component(s) are shared: during the game in
+  the known-components panel (R-73) and after the puzzle ends. (Changed 2026-12-09: was only after the end.)
 
 ## Hints
 - **R-19** WHEN the third guess has been scored and the puzzle is not solved, THE SYSTEM SHALL make the English meaning
@@ -154,3 +155,14 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   with no daily puzzle number, and still end it with the game's URL (R-65).
 - **R-72** WHILE in endless mode, THE SYSTEM SHALL show that the player is in endless mode with a way back to today's
   puzzle, and a new Beijing day SHALL not interrupt the endless game.
+
+## Known components (部件) panel
+- **R-73** THE SYSTEM SHALL show a panel of the components known to be in the answer, for each of the four character
+  positions, beside the board (below the guess box on narrow screens), updated after every guess: each component
+  shared at that position (R-14), and the answer character itself once a guess has it `exact`.
+- **R-74** THE SYSTEM SHALL list in the panel, apart from the positions, the characters found `elsewhere` (R-13) and not
+  yet placed `exact`.
+- **R-75** WHEN a puzzle starts, THE SYSTEM SHALL reveal up to two components of the answer, from two different
+  characters where possible, each with its position, never a whole character; the choice SHALL depend only on the
+  answer, so every player of a puzzle gets the same ones. They SHALL appear in the panel marked as starting hints.
+- **R-76** THE SYSTEM SHALL not count starting hints as opened hints (R-21): they add no 💡 to the result or share text.

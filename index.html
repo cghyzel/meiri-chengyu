@@ -72,6 +72,7 @@
         <span id="archive-label"></span>
         <button id="back-today" type="button">回到今天 · Back to today</button>
       </p>
+      <div class="play">
       <div id="board" class="board" role="grid" aria-label="猜测 Guesses"></div>
 
       <form id="guess-form" class="guess-form" autocomplete="off">
@@ -79,6 +80,9 @@
                placeholder="输入四字成语" aria-label="输入四字成语 Type a 4-character idiom" />
         <button type="submit">猜</button>
       </form>
+      <!-- R-73: components known to be in the answer -->
+      <aside id="parts" class="parts" aria-label="已知部件 Known components" aria-live="polite"></aside>
+      </div>
       <p id="toast" class="toast" role="status" aria-live="polite"></p>
 
       <section id="hints" class="hints" aria-label="提示 Hints"></section>

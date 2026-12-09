@@ -51,3 +51,12 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-69 | After a win, a give-up: endless stats 2 played, 50%, run 0, best 1 in a separate Stats block; daily stats unchanged by endless games | pass |
 | R-70 | Give-up button shows in endless, not in today's daily; it reveals the idiom | pass |
 | R-72 | Bar shows "∞ 无尽 #n · 连对 run" with "回到今天 Back to today"; header shows only ∞ so the 375 px header doesn't overflow; a new Beijing day during an endless game shows a toast, keeps the game and accepts the guess; Back to today then opens the new day's puzzle | pass |
+
+### Known components panel (2026-12-09, production preview at 1024 px and 375 px)
+
+| Req | Check | Result |
+|---|---|---|
+| R-73 | Panel sits right of the board at 1024 px and under the guess box at 375 px, with no sideways scroll; exact characters show green in their row, shared components solid blue; 艸 is shown as 艹 | pass |
+| R-74 | Characters found elsewhere appear under 位置未定 and leave it once placed | pass |
+| R-75 | A new puzzle shows its starting components with a dashed border before any guess; an answer with one decomposable character (一片冰心) shows one | pass |
+| R-18 | Shared components are visible during the game in the panel, and still listed in the result | pass |

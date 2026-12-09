@@ -272,6 +272,24 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
   about components and add none. Shown after the known ones, small, grey and struck through; solved rows show none.
 - Starting hints are not `Hint`s: `hintsOpened` and the share text are unchanged (R-76).
 
+## Difficulty analysis (2026-12-09) — `data/analysis/difficulty.ts`
+Question: how many starting hints let a player with good character knowledge solve 80% of puzzles?
+Simulated on 400 real answers per cell (results in `data/analysis/difficulty-results.txt`). Every simulated player
+knows the answer idiom and every character's components; the meaning hint is not modelled (people would use it).
+
+| Player model | 80% reached at | Solve rate with 2 部件 (current) |
+|---|---|---|
+| Ideal logician (filters thousands of idioms exactly) | 1 部件 | 98–99% |
+| Casual (uses only the panel's positive facts) | 1–2 部件 | 92–99% |
+| Recall-limited, strong memory | 2 部件 | 92–98% |
+| Recall-limited, medium memory | 2 部件 | 85–86% |
+| Recall-limited, weak memory | not reached by 6 部件 (75%); 1 whole character gives 76–91% | 54–65% |
+
+Without starting hints, recall-limited players solve 18–46%. Ranges are "common" (4,051 answer idioms) to
+"all" (29,502 dictionary idioms) vocabularies. Sampling error is about ±2.5 points. The recall probabilities are
+assumptions, not measurements, so the table shows how results change with memory rather than predicting
+players. Decision: keep 2 starting components (R-75).
+
 ## Hosting decision (2026-12-08): stay on `cghyzel.github.io`
 - Decided to keep every game on GitHub Pages under `https://cghyzel.github.io/<game>/`, with no custom domain.
 - **Why:** the games are mainly a portfolio piece, so a free github.io address fits. Also, a player's progress lives in browser storage, which belongs to one origin (`https://cghyzel.github.io`).

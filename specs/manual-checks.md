@@ -61,3 +61,9 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-75 | A new puzzle shows its starting components with a dashed border before any guess; an answer with one decomposable character (一片冰心) shows one | pass |
 | R-18 | Shared components are visible during the game in the panel, and still listed in the result | pass |
 | R-77 | After four guesses, each unsolved row shows a grey "✕" line of ruled-out components under its known ones (struck-through chips were tried first and were too small to read); solved row shows none; readable at 375 px with no sideways scroll | pass |
+
+### Result dialog on a phone (2026-12-09, production preview at 375 × 812)
+
+| Req | Check | Result |
+|---|---|---|
+| R-78 | Result dialog: × stays at the top while scrolling to the end; the guesses show as a small coloured grid under the pinyin, with no flip animation; "← 回到棋盘 · Back to the board" at the end closes it and the board is visible | pass |

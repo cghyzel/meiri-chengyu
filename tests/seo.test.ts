@@ -74,6 +74,14 @@ describe("discoverability", () => {
     expect(main).toMatch(/dialogShell\("help", "[^"]+", view\.el\);/);
   });
 
+  it("R-78: dialog headers stay in view; the result shows the guesses and a way back to the board", () => {
+    const css = readFileSync("src/style.css", "utf8");
+    expect(css).toMatch(/\.dlg-head \{[^}]*position: sticky;[^}]*top: 0;/);
+    const main = readFileSync("src/main.ts", "utf8");
+    expect(main).toMatch(/resultBoard\(\), \/\/ R-78/);
+    expect(main).toMatch(/class: "link-btn back-board", onclick: \(\) => resultDlg\.close\(\)/);
+  });
+
   it("R-64: the game page ends with a footer of links and no other text", () => {
     const body = html.slice(html.indexOf("</main>"), html.indexOf("<dialog"));
     const footer = /<footer class="site-footer">([\s\S]*?)<\/footer>/.exec(body)?.[1] ?? "";

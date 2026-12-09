@@ -332,6 +332,7 @@ function openResult() {
     endlessStats ? h("p", { class: "muted center" }, `∞ 无尽 #${game.puzzleNo} · 连对 ${endlessStats.currentRun} run · 最长 ${endlessStats.bestRun} best`) : null,
     h("p", { class: "big-idiom" }, idiom.word),
     h("p", { class: "pinyin" }, idiom.pinyin),
+    resultBoard(), // R-78
     h("p", {}, idiom.meaningEn),
     idiom.meaningZh ? h("p", { class: "muted" }, idiom.meaningZh) : null,
     h("blockquote", {}, idiom.example),
@@ -345,7 +346,18 @@ function openResult() {
       h("button", { class: "secondary", onclick: share }, "分享 Share")),
     manualBox,
     h("div", { class: "actions more" }, more),
+    // R-78: an obvious way back to the board, at the end of a long dialog
+    h("button", { class: "link-btn back-board", onclick: () => resultDlg.close() }, "← 回到棋盘 · Back to the board"),
   );
+}
+
+/** R-78: the player's guesses, small, so they can be reviewed without leaving the result. */
+function resultBoard(): HTMLElement {
+  return h("div", { class: "mini-board", role: "grid", "aria-label": "你的猜测 Your guesses" },
+    ...game.guesses.map((g) => h("div", { class: "row", role: "row" },
+      ...[...g.word].map((ch, i) => h("div", {
+        class: `tile ${g.tiles[i]}`, role: "gridcell", "aria-label": `${ch}，${TILE[g.tiles[i]].zh} · ${TILE[g.tiles[i]].en}`,
+      }, h("span", { class: "ch" }, ch))))));
 }
 
 function originBlock(idiom: AnswerIdiom): HTMLElement | null {

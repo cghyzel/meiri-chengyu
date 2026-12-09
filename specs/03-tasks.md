@@ -96,3 +96,7 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 - [x] T-57 Panel UI beside / below the board; R-18 shown during the game — R-18, R-73, R-74
 - [x] T-58 Browser check at 375 px and desktop, deploy
 - [x] T-59 Ruled-out components per position — R-77 · `tests/parts.test.ts`
+
+## Milestone 15 — Phone fixes
+- [x] T-60 Component chips centred on both axes (square, line-height 1, ink-centred)
+- [x] T-61 Result dialog: sticky close, guesses grid, back-to-board button — R-78 · `tests/seo.test.ts`

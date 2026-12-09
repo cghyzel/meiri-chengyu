@@ -50,6 +50,9 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-22** WHEN a guess is all `exact`, THE SYSTEM SHALL end the puzzle as won.
 - **R-23** WHEN the sixth guess is scored and is not all `exact`, THE SYSTEM SHALL end the puzzle as lost and reveal the answer.
 - **R-24** WHEN the puzzle ends, THE SYSTEM SHALL show the idiom with pinyin, English meaning and an example sentence.
+- **R-78** WHILE any dialog is open, THE SYSTEM SHALL keep its close button visible as its content scrolls; the result
+  dialog SHALL also show the player's guesses with their tile colours and end with a "back to the board" button, so
+  the guesses can be reviewed on a phone where the dialog fills the screen.
 - **R-25** WHEN the puzzle ends, THE SYSTEM SHALL offer a "write your own sentence" box for the idiom.
 - **R-26** IF the journal sentence does not contain the idiom, THEN THE SYSTEM SHALL warn the player but still allow saving.
 - **R-27** THE SYSTEM SHALL keep all saved journal sentences, newest first, with date and idiom, and let the player edit or delete them.

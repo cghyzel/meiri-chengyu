@@ -68,12 +68,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .hint { margin: 0; padding: 8px 12px; background: var(--card); border-left: 4px solid var(--elsewhere); border-radius: 4px; }
 .link { display: block; margin: 12px auto; background: var(--seal); color: #fff; border: none; padding: 8px 18px; }
 
-dialog { border: none; border-radius: 12px; padding: 0; width: min(94vw, 460px); max-height: 88vh; background: var(--card); color: var(--ink); box-shadow: 0 10px 40px #0005; }
+dialog { border: none; border-radius: 12px; padding: 0; width: min(94vw, 460px); max-height: 88vh; max-height: 85dvh; background: var(--card); color: var(--ink); box-shadow: 0 10px 40px #0005; }
 dialog::backdrop { background: #0006; }
-.dialog-body { padding: 14px 18px 18px; }
-.dlg-head { display: flex; justify-content: space-between; align-items: center; }
+.dialog-body { padding: 0 18px 18px; }
+/* R-78: the header (title and ×) stays in view while the dialog scrolls */
+.dlg-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 2;
+  background: var(--card); padding: 12px 0 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 .dlg-head h2 { margin: 0; font-size: 1.15rem; }
-.close { border: none; font-size: 1.5rem; padding: 0 8px; background: none; }
+.close { border: none; font-size: 1.6rem; line-height: 1; min-width: 44px; min-height: 44px; padding: 0; background: none; }
 h3 { font-size: .95rem; margin: 16px 0 6px; color: var(--seal); }
 .big-idiom { font-family: var(--kai); font-size: 2.8rem; text-align: center; margin: 8px 0 0; letter-spacing: .1em; color: var(--seal); }
 .pinyin { text-align: center; margin: 0 0 8px; color: var(--muted); }
@@ -209,3 +211,9 @@ ul.history { list-style: none; padding: 0; margin: 0; }
 .parts-row { align-items: flex-start; }
 .parts-row .parts-pos { padding-top: 6px; }
 .part .glyph { display: block; }
+
+/* R-78: guesses inside the result dialog, and the way back to the board */
+.mini-board { display: grid; gap: 4px; width: 152px; margin: 8px auto 4px; }
+.mini-board .row { gap: 4px; }
+.mini-board .tile { font-size: 1.05rem; border-radius: 5px; animation: none; }
+.back-board { display: block; margin: 16px auto 0; font-size: .95rem; padding: 8px 12px; }

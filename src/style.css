@@ -201,3 +201,9 @@ ul.history { list-style: none; padding: 0; margin: 0; }
   .play .guess-form { grid-area: form; }
   .play .parts { grid-area: parts; margin-top: 18px; }
 }
+/* R-77: ruled-out components: one grey line under the row's known ones */
+.parts-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.parts-out { font-family: var(--kai); font-size: 1rem; line-height: 1.35; color: var(--muted); word-spacing: .15em; }
+.parts-out .x, .parts-key .x { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--absent); }
+.parts-row { align-items: flex-start; }
+.parts-row .parts-pos { padding-top: 6px; }

@@ -151,9 +151,17 @@ function renderParts() {
       h("span", { class: "parts-pos" }, `第${i + 1}字`),
       p.solved
         ? h("span", { class: "part solved", "aria-label": `${p.solved}，位置正确 · right place` }, p.solved)
-        : p.parts.length
-          ? h("span", { class: "parts-list" }, ...p.parts.map((x) =>
-              h("span", { class: `part ${x.start ? "start" : "found"}`, "aria-label": `${displayPart(x.part)}，${x.start ? "开局提示 · starting hint" : "猜出 · found"}` }, displayPart(x.part))))
+        : p.parts.length || p.excluded.length
+          ? h("span", { class: "parts-cell" },
+              p.parts.length
+                ? h("span", { class: "parts-list" }, ...p.parts.map((x) =>
+                    h("span", { class: `part ${x.start ? "start" : "found"}`, "aria-label": `${displayPart(x.part)}，${x.start ? "开局提示 · starting hint" : "猜出 · found"}` }, displayPart(x.part))))
+                : null,
+              // R-77: ruled out at this position
+              p.excluded.length
+                ? h("span", { class: "parts-out", "aria-label": `不在这个字里 · not in this character: ${p.excluded.map(displayPart).join(" ")}` },
+                    h("span", { class: "x", "aria-hidden": "true" }, "✕"), " ", p.excluded.map(displayPart).join(" "))
+                : null)
           : h("span", { class: "muted" }, "？")));
   fill($("#parts"),
     h("h2", {}, "已知部件 ", h("span", { class: "muted" }, "Known 部件")),
@@ -164,7 +172,8 @@ function renderParts() {
       : null,
     h("ul", { class: "parts-key muted", "aria-hidden": "true" },
       h("li", {}, h("span", { class: "swatch start" }), "开局提示 starting hint"),
-      h("li", {}, h("span", { class: "swatch found" }), "猜出 found")));
+      h("li", {}, h("span", { class: "swatch found" }), "猜出 found"),
+      h("li", {}, h("span", { class: "x" }, "✕"), "排除 not in")));
 }
 
 function renderHints() {

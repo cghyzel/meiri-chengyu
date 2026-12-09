@@ -16,7 +16,7 @@
 - One puzzle per day for everyone, changing at midnight Beijing time (UTC+8). About 4,000 answer idioms, ordered so that more frequently used idioms tend to come first.
 - Streaks, statistics, a spoiler-free emoji share grid, and a hard mode.
 - History: each idiom's classical origin (出处: source work and quotation) after the game, an archive of every past puzzle (playable, not counted in stats), and a personal log of games played with links to journal sentences.
-- Known components panel: beside the board, the components found so far in each position of the answer, plus up to two components revealed at the start of each puzzle.
+- Known components panel: beside the board, the components found so far in each position of the answer, the components ruled out there, plus up to two components revealed at the start of each puzzle.
 - Endless mode: random idioms one after another without limit, with separate stats (played, wins, guess distribution, current and best run); the daily stats and streak are not affected.
 
 ## Documentation

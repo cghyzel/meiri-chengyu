@@ -86,3 +86,38 @@ describe("component display", () => {
     expect(displayPart("水")).toBe("水");
   });
 });
+
+describe("ruled-out components", () => {
+  it("R-77: every ruled-out component is truly absent from the answer character, over many random games", async () => {
+    const { mulberry32 } = await import("../src/core/random");
+    const rand = mulberry32(42);
+    const pick = <T>(xs: readonly T[]) => xs[Math.floor(rand() * xs.length)];
+    const pool = answers.map((a) => a.word);
+    let listed = 0;
+    for (let n = 0; n < 300; n++) {
+      let g = newGame(1, "2026-12-09", pick(pool));
+      for (let k = 0; k < 5 && g.status === "playing"; k++) g = play(g, pick(pool.filter((w) => !g.guesses.some((x) => x.word === w))));
+      const k = knownParts(g, chars);
+      k.positions.forEach((p, i) => {
+        const real = chars[[...g.answer][i]].components;
+        for (const c of p.excluded) expect(real, `${g.answer}[${i}] ${c}`).not.toContain(c);
+        for (const x of p.parts) expect(p.excluded).not.toContain(x.part);
+        listed += p.excluded.length;
+      });
+    }
+    expect(listed).toBeGreaterThan(1000);
+  });
+
+  it("R-77: absent and shared tiles rule components out; elsewhere and exact tiles do not; solved rows show none", () => {
+    // answer 一片冰心, guess 一门心思: 一 exact, 门 absent, 心 elsewhere, 思 shared (心)
+    const g = play(newGame(1, "2026-12-09", "一片冰心"), "一门心思");
+    const k = knownParts(g, chars);
+    expect(k.positions[0].excluded).toEqual([]);
+    const men = chars["门"].components;
+    expect(k.positions[1].excluded).toEqual(men.length > 1 ? men.filter((c) => c !== "门") : men);
+    expect(k.positions[2].excluded).toEqual([]);
+    const si = chars["思"].components.filter((c) => c !== "思" && !g.guesses[0].shared[3].includes(c));
+    expect(k.positions[3].excluded).toEqual(si);
+    expect(k.positions[3].excluded).not.toContain("思");
+  });
+});

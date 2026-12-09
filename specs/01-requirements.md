@@ -165,4 +165,7 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
 - **R-75** WHEN a puzzle starts, THE SYSTEM SHALL reveal up to two components of the answer, from two different
   characters where possible, each with its position, never a whole character; the choice SHALL depend only on the
   answer, so every player of a puzzle gets the same ones. They SHALL appear in the panel marked as starting hints.
+- **R-77** THE SYSTEM SHALL list in each unsolved position of the panel the components ruled out there: every
+  component of a guessed character marked `absent` at that position, and every component of a `shared` character
+  other than the shared ones. A guessed character is not listed as its own component unless it has no other.
 - **R-76** THE SYSTEM SHALL not count starting hints as opened hints (R-21): they add no 💡 to the result or share text.

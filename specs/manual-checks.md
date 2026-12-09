@@ -60,3 +60,4 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | R-74 | Characters found elsewhere appear under 位置未定 and leave it once placed | pass |
 | R-75 | A new puzzle shows its starting components with a dashed border before any guess; an answer with one decomposable character (一片冰心) shows one | pass |
 | R-18 | Shared components are visible during the game in the panel, and still listed in the result | pass |
+| R-77 | After four guesses, each unsolved row shows a grey "✕" line of ruled-out components under its known ones (struck-through chips were tried first and were too small to read); solved row shows none; readable at 375 px with no sideways scroll | pass |

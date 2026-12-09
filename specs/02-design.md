@@ -266,6 +266,10 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
   Nothing is stored: the panel is derived from the game, so old saves show it too.
 - Layout: board, guess box and panel share a `.play` grid. At ≥ 720 px the panel is a 180 px column to the right of
   the board; below that it is a strip under the guess box.
+- Ruled out (R-77): scoring only marks a tile `absent` after the shared-component check found nothing in common with
+  the answer character at that position, and a `shared` tile records every common component. So the guess
+  character's other components are certainly not in that answer character. `elsewhere` and `exact` tiles say nothing
+  about components and add none. Shown after the known ones, small, grey and struck through; solved rows show none.
 - Starting hints are not `Hint`s: `hintsOpened` and the share text are unchanged (R-76).
 
 ## Hosting decision (2026-12-08): stay on `cghyzel.github.io`

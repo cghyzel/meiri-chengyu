@@ -181,8 +181,9 @@ ul.history { list-style: none; padding: 0; margin: 0; }
 .parts-elsewhere { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
 .parts-pos { flex: 0 0 4em; font-size: .8rem; color: var(--muted); }
 .parts-list { display: flex; flex-wrap: wrap; gap: 4px; }
-.part { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 4px; border-radius: 6px;
-  font-family: var(--kai); font-size: 1.2rem; border: 2px solid var(--shared); color: var(--ink); }
+/* Square chips; line-height 1 keeps the glyph inside the box so it centres on both axes. */
+.part { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  border-radius: 6px; font-family: var(--kai); font-size: 1.2rem; line-height: 1; border: 2px solid var(--shared); color: var(--ink); }
 .part.found { background: var(--shared); color: #fff; }
 .part.start { border-style: dashed; background: transparent; }
 .part.solved { background: var(--exact); border-color: var(--exact); color: #fff; }
@@ -207,3 +208,4 @@ ul.history { list-style: none; padding: 0; margin: 0; }
 .parts-out .x, .parts-key .x { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--absent); }
 .parts-row { align-items: flex-start; }
 .parts-row .parts-pos { padding-top: 6px; }
+.part .glyph { display: block; }

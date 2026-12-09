@@ -174,6 +174,25 @@ function renderParts() {
       h("li", {}, h("span", { class: "swatch start" }), "开局提示 starting hint"),
       h("li", {}, h("span", { class: "swatch found" }), "猜出 found"),
       h("li", {}, h("span", { class: "x" }, "✕"), "排除 not in")));
+  document.querySelectorAll<HTMLElement>("#parts .part").forEach(centreInk);
+}
+
+/**
+ * Centres a chip's glyph by its ink, not its character square: component forms such as 彳 or 氵 are drawn to one
+ * side of the square, so plain centring leaves them visibly off-centre.
+ */
+const inkCtx = document.createElement("canvas").getContext("2d");
+function centreInk(el: HTMLElement) {
+  const text = el.textContent ?? "";
+  if (!inkCtx || !text) return;
+  const cs = getComputedStyle(el);
+  inkCtx.font = `${cs.fontSize} ${cs.fontFamily}`;
+  const m = inkCtx.measureText(text);
+  if (!m.actualBoundingBoxRight && !m.actualBoundingBoxAscent) return;
+  const dx = m.width / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+  const dy = (m.fontBoundingBoxDescent - m.fontBoundingBoxAscent) / 2 - (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2;
+  const glyph = h("span", { class: "glyph", style: `transform: translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` }, text);
+  el.replaceChildren(glyph);
 }
 
 function renderHints() {

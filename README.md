@@ -2,6 +2,8 @@
 
 **Play it: <https://cghyzel.github.io/meiri-chengyu/>**
 
+<img src="docs/demo.gif" width="320" alt="Solving puzzle #1 in four guesses: tiles turn grey, gold and green until 举世闻名 is found, then its meaning and an example sentence appear.">
+
 A daily game for practising written Simplified Chinese: guess the day's four-character idiom (成语) in six tries,
 with feedback on characters **and their components**, then write your own sentence with it.
 

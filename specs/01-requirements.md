@@ -143,8 +143,8 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   archive puzzles, so a shared result leads new players to the game.
 
 ## Endless mode
-- **R-66** THE SYSTEM SHALL offer an endless mode, separate from the daily game and reached from the header and from
-  the result dialog, that serves one randomly chosen answer idiom after another without limit.
+- **R-66** THE SYSTEM SHALL offer an endless mode, separate from the daily game and reached from the mode toggle (R-79)
+  and from the result dialog, that serves one randomly chosen answer idiom after another without limit.
 - **R-67** WHEN choosing an endless idiom, THE SYSTEM SHALL never pick today's daily answer nor an idiom the player has
   already seen (in a daily, archive or endless game); once every idiom has been seen it SHALL start over, still never
   picking today's daily answer.
@@ -156,8 +156,11 @@ Keywords: **THE SYSTEM SHALL** (always), **WHEN** (event), **WHILE** (state), **
   idiom as in R-54.
 - **R-71** THE SYSTEM SHALL mark an endless result in the share text as `无尽 #n` (n = the player's endless game number),
   with no daily puzzle number, and still end it with the game's URL (R-65).
-- **R-72** WHILE in endless mode, THE SYSTEM SHALL show that the player is in endless mode with a way back to today's
-  puzzle, and a new Beijing day SHALL not interrupt the endless game.
+- **R-72** WHILE in endless mode, THE SYSTEM SHALL show the endless game number and current run, and a new Beijing day
+  SHALL not interrupt the endless game.
+- **R-79** THE SYSTEM SHALL show above the board one two-way toggle, 每日 Daily / ∞ 无尽 Endless, marking the current
+  mode (neither side on an archive puzzle); choosing Daily opens today's puzzle (also from an archive puzzle) and choosing Endless resumes or starts the
+  endless game. (Added 2026-12-09: replaces the header ∞ button and the "回到今天 Back to today" button.)
 
 ## Known components (部件) panel
 - **R-73** THE SYSTEM SHALL show a panel of the components known to be in the answer, for each of the four character

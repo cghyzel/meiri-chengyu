@@ -109,12 +109,15 @@ function checkRollover(): boolean {
 function render() {
   const endless = isEndless(game);
   $("#puzzle-no").textContent = endless ? "∞" : `#${game.puzzleNo}`; // the bar carries the endless number
-  // R-52, R-72: archive and endless puzzles are clearly marked, with a way back to today.
-  const away = endless || game.date !== today;
-  $("#archive-bar").classList.toggle("hidden", !away);
-  $("#archive-bar").classList.toggle("endless", endless);
-  if (endless) $("#archive-label").textContent = `∞ 无尽 #${game.puzzleNo} · 连对 ${store.loadEndless().stats.currentRun} run`;
-  else if (away) $("#archive-label").textContent = `往期 #${game.puzzleNo} · ${game.date}`;
+  // R-79: the toggle marks the mode; R-52, R-72: the status says which puzzle this is.
+  const archive = !endless && game.date !== today;
+  // on an archive puzzle neither side is pressed, so "Daily" reads as the way back to today
+  $("#mode-daily").setAttribute("aria-pressed", String(!endless && !archive));
+  $("#mode-endless").setAttribute("aria-pressed", String(endless));
+  $("#mode-status").textContent = endless
+    ? `#${game.puzzleNo} · 连对 ${store.loadEndless().stats.currentRun} run`
+    : archive ? `往期 #${game.puzzleNo} · ${game.date}` : "";
+  $("#mode-daily").title = archive ? "回到今天 · Back to today" : "";
   renderBoard();
   renderParts();
   renderHints();
@@ -473,7 +476,7 @@ function endlessStatsBlock(stat: (n: number | string, label: string) => HTMLElem
   return h("div", { class: "endless-stats" },
     h("h3", {}, "∞ 无尽模式 · Endless mode"),
     e.played === 0
-      ? h("p", { class: "muted" }, "还没玩过。点 ∞ 开始。 Not played yet: tap ∞ to start.")
+      ? h("p", { class: "muted" }, "还没玩过。点棋盘上方的「∞ 无尽」开始。 Not played yet: tap ∞ Endless above the board.")
       : h("div", {},
           h("div", { class: "stat-row" },
             stat(e.played, "已玩 Played"), stat(`${Math.round((100 * e.won) / e.played)}%`, "胜率 Win %"),
@@ -506,6 +509,7 @@ function openSettings() {
     h("h3", {}, "关于 · About"),
     h("p", {}, h("a", { href: "about.html" }, "玩法例子、功能、数据来源与许可 · Rules, features, sources & licenses"), " · ",
       h("a", { href: "https://github.com/cghyzel/meiri-chengyu", target: "_blank", rel: "noopener" }, "GitHub")),
+    h("p", { class: "muted" }, "作者 · Made by ", h("a", { href: "https://cghyzel.github.io/" }, "Chris Ghyzel")),
   );
 }
 
@@ -543,9 +547,10 @@ async function boot() {
 
   const open: Record<string, () => void> = {
     journal: () => openJournal(), stats: openStats, settings: openSettings, help: openHelp, history: () => openHistory(),
-    endless: openEndless,
   };
-  $("#back-today").addEventListener("click", () => openPuzzle(today));
+  // R-79: Daily always opens today's puzzle (also from the archive); Endless resumes or starts endless.
+  $("#mode-daily").addEventListener("click", () => { checkRollover(); openPuzzle(today); });
+  $("#mode-endless").addEventListener("click", () => { if (!isEndless(game)) openEndless(); });
   document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) =>
     b.addEventListener("click", () => open[b.dataset.open!]()));
   $("#show-result").addEventListener("click", openResult);

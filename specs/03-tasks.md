@@ -100,3 +100,5 @@ Tests are named `R-xx: …`; `npm run spec:coverage` (T-03) lists any requiremen
 ## Milestone 15 — Phone fixes
 - [x] T-60 Component chips centred on both axes (square, line-height 1, ink-centred)
 - [x] T-61 Result dialog: sticky close, guesses grid, back-to-board button — R-78 · `tests/seo.test.ts`
+- [x] T-62 Daily / Endless toggle above the board replaces ∞ header button and Back to today — R-66, R-72, R-79
+- [x] T-63 Author homepage (cghyzel.github.io) linked from the About page and Settings · `tests/seo.test.ts`

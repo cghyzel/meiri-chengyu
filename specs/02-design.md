@@ -249,7 +249,9 @@ The setting is `Settings.colorBlind` (missing → off). `main.ts` sets `<html da
 - **Decision (2026-12-08): endless shares the daily pool.** Endless draws from all 4,051 answers, so a future daily
   idiom can turn up early (about 1 in 40 dailies after 100 endless games). The alternatives were to reserve part of
   the pool for endless or to use only past dailies; the owner chose the shared pool.
-- UI: header button `∞` enters endless. A bar above the board shows `无尽 #n · 连对 run`, with "回到今天 Back to today".
+- UI: a segmented toggle above the board, `每日 Daily | ∞ 无尽 Endless` (`aria-pressed`), switches modes (R-79). Beside
+  it a status line: `无尽 #n · 连对 run` in endless, `往期 #n · date` for an archive puzzle (then neither side is pressed;
+  pressing Daily returns to today). Changed 2026-12-09 from a header ∞ button plus a "Back to today" button, which felt awkward.
   When the game ends: result dialog with "下一题 Next idiom"; the daily result dialog offers "无尽模式 Endless mode".
   Stats dialog: a second block for endless. A Beijing-day rollover updates `today` but keeps the endless game on screen.
 

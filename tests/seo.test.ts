@@ -82,6 +82,18 @@ describe("discoverability", () => {
     expect(main).toMatch(/class: "link-btn back-board", onclick: \(\) => resultDlg\.close\(\)/);
   });
 
+  it("R-79: one Daily / Endless toggle above the board; no header ∞ button or Back to today button", () => {
+    expect(html).toMatch(/<div class="mode-toggle" role="group"[^>]*>\s*<button id="mode-daily" type="button" aria-pressed="true">每日 Daily<\/button>\s*<button id="mode-endless" type="button" aria-pressed="false">∞ 无尽 Endless<\/button>/);
+    expect(html.indexOf('class="mode-bar"')).toBeLessThan(html.indexOf('id="board"'));
+    expect(html).not.toContain('data-open="endless"');
+    expect(html).not.toContain("back-today");
+  });
+
+  it("About page and Settings link the author's homepage", () => {
+    expect(readFileSync("about.html", "utf8")).toContain('<a href="https://cghyzel.github.io/">cghyzel.github.io</a>');
+    expect(readFileSync("src/main.ts", "utf8")).toContain('h("a", { href: "https://cghyzel.github.io/" }, "Chris Ghyzel")');
+  });
+
   it("R-64: the game page ends with a footer of links and no other text", () => {
     const body = html.slice(html.indexOf("</main>"), html.indexOf("<dialog"));
     const footer = /<footer class="site-footer">([\s\S]*?)<\/footer>/.exec(body)?.[1] ?? "";

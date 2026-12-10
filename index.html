@@ -59,7 +59,6 @@
       <h1>每日成语 <span id="puzzle-no" class="muted"></span></h1>
       <nav>
         <button data-open="help" aria-label="玩法 How to play" title="玩法 How to play">?</button>
-        <button data-open="endless" aria-label="无尽模式 Endless mode" title="无尽模式 Endless mode">∞</button>
         <button data-open="history" aria-label="历史 History" title="历史 History">📜</button>
         <button data-open="journal" aria-label="日记 Journal" title="日记 Journal">✎</button>
         <button data-open="stats" aria-label="统计 Stats" title="统计 Stats">▤</button>
@@ -68,10 +67,14 @@
     </header>
 
     <main>
-      <p id="archive-bar" class="archive-bar hidden">
-        <span id="archive-label"></span>
-        <button id="back-today" type="button">回到今天 · Back to today</button>
-      </p>
+      <!-- R-79: one toggle between the daily puzzle and endless mode -->
+      <div class="mode-bar">
+        <div class="mode-toggle" role="group" aria-label="模式 Mode">
+          <button id="mode-daily" type="button" aria-pressed="true">每日 Daily</button>
+          <button id="mode-endless" type="button" aria-pressed="false">∞ 无尽 Endless</button>
+        </div>
+        <span id="mode-status" class="mode-status muted"></span>
+      </div>
       <div class="play">
       <div id="board" class="board" role="grid" aria-label="猜测 Guesses"></div>
 

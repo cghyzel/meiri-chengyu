@@ -67,3 +67,10 @@ Last run: 2026-12-08, production build (`vite preview`), Chromium.
 | Req | Check | Result |
 |---|---|---|
 | R-78 | Result dialog: × stays at the top while scrolling to the end; the guesses show as a small coloured grid under the pinyin, with no flip animation; "← 回到棋盘 · Back to the board" at the end closes it and the board is visible | pass |
+
+### Daily / Endless toggle (2026-12-09, production preview at 375 px)
+
+| Req | Check | Result |
+|---|---|---|
+| R-79 | Toggle above the board: Daily pressed on today's puzzle; Endless pressed in endless with "#n · 连对 run" beside it; pressing Endless again keeps the same game; on an archive puzzle neither side is pressed and the status shows "往期 #1 · date"; Daily returns to today from both; no sideways scroll | pass |
+| R-66, R-72 | Endless is reached from the toggle and from the daily result; endless number and run shown beside the toggle | pass |
